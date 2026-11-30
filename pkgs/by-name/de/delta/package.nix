@@ -16,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "delta";
-  version = "0.21.2";
+  version = "0.23.0";
 
   src = fetchFromGitHub {
     owner = "dandavison";
     repo = "delta";
     tag = finalAttrs.version;
-    hash = "sha256-Fnhz+ionnfZEu6TojirLUo1JareRQpy1ZSCSwX/OFYA=";
+    hash = "sha256-RiiLQ6QIGMBR+9QhPwWbjkBtB7NiKJY+TrlxYtu48WU=";
   };
 
-  cargoHash = "sha256-RH36qLMoAySdChGuUn5bXXzHdAYETLBAi+5dp8XWI6o=";
+  cargoHash = "sha256-p4T/Vz6A8MedrLcMHeqkhiiw8htl3tdMI6GzrgrVpUE=";
 
   nativeBuildInputs = [
     installShellFiles

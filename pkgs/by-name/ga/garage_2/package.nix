@@ -12,20 +12,22 @@
   nix-update-script,
   nixosTests,
   stdenv,
+  garage-webadmin,
+  withWebAdmin ? true,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "garage";
-  version = "2.5.0";
+  version = "2.6.0";
 
   src = fetchFromGitea {
     domain = "git.deuxfleurs.fr";
     owner = "Deuxfleurs";
     repo = "garage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5jWgH+hi0Ouqszapw00KOBHFjxlV/y4T7IB22IRaEHE=";
+    hash = "sha256-Tabc1LHCY5vAmRba5YsOPh+bKhU+Xn8Fc3LUdVgIuFE=";
   };
 
-  cargoHash = "sha256-xk1lMNnGp4qWK7BvgdUKIvc+cR5HDw0GFfV6q64yMso=";
+  cargoHash = "sha256-CHOpkA4JZX9ZxLScKW3XsGVp4zFBXHFXmUFcY07tRJg=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -49,6 +51,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     SODIUM_USE_PKG_CONFIG = true;
     LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
     ZSTD_SYS_USE_PKG_CONFIG = true;
+  }
+  // lib.optionalAttrs withWebAdmin {
+    GARAGE_WEBADMIN_DIST = garage-webadmin.override {
+      npmBuildScript = "build:integrated";
+    };
   };
 
   # See https://git.deuxfleurs.fr/Deuxfleurs/garage/src/tag/v2.4.1/nix/compile.nix#L71-L78
@@ -66,7 +73,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "sqlite"
     "syslog"
     "telemetry-otlp"
-  ];
+  ]
+  ++ lib.optional withWebAdmin "webadmin";
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd garage \
