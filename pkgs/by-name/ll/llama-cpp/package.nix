@@ -51,13 +51,14 @@
   vulkan-loader,
   spirv-headers,
   ninja,
+  nixosTests,
 }:
 
 let
   # Upstream reads these from git, which the release tarball does not ship.
   # They are purely informational: `llama-server --version`, `/props`, and the web UI.
-  buildNumber = "12774";
-  buildCommit = "1715275";
+  buildNumber = "12977";
+  buildCommit = "1579b02";
 
   # It's necessary to consistently use backendStdenv when building with CUDA support,
   # otherwise we get libstdc++ errors downstream.
@@ -103,7 +104,7 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "llama-cpp";
-  version = "1.1.0";
+  version = "1.1.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -117,7 +118,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     owner = "ggml-org";
     repo = "llama.cpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0O3An2dgjy3HGF6T3ZDiEPwnv26+6B8os7htE6ocG8I=";
+    hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
   };
 
   nativeBuildInputs = [
@@ -162,7 +163,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   ];
 
   npmRoot = "ui/apps/chat";
-  npmDepsHash = "sha256-5NCbd2NT4xSo5dCaLndj/FVorm82fUN3iv1BTwurMy4=";
+  npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
@@ -272,6 +273,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru.updateScript = ./update.sh;
+  passthru.tests.nixos = nixosTests.llama-cpp;
 
   meta = {
     description =

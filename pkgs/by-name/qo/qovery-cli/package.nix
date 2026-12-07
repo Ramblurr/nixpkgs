@@ -10,16 +10,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "qovery-cli";
-  version = "1.189.0";
+  version = "1.189.2";
 
   src = fetchFromGitHub {
     owner = "Qovery";
     repo = "qovery-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4TCQX22N8jL3ts09TlNvGYlc5t6g1SfhiUXHZZJdPFs=";
+    hash = "sha256-c0Tc6Sk3B1RrPzBCtOosnaijfv1U98U9B1NMJgtW5Fs=";
   };
 
-  vendorHash = "sha256-zGtY8a1BFJ7IMlARovl59A+lzxbqO+NGCz5aZR/N2Hs=";
+  vendorHash = "sha256-5rNs85K1lnvsYjvI2KsgYsw6Fxxe83sf/qX+HAVbDEA=";
 
   env.CGO_ENABLED = 0;
 

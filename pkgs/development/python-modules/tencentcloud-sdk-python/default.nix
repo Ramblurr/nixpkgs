@@ -2,6 +2,8 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  httpx,
+  pytest-asyncio,
   pytestCheckHook,
   requests,
   setuptools,
@@ -9,21 +11,29 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tencentcloud-sdk-python";
-  version = "3.1.216";
+  version = "3.1.222";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "TencentCloud";
     repo = "tencentcloud-sdk-python";
     tag = finalAttrs.version;
-    hash = "sha256-hJQEIL+K0shrCkbCL9EngIQVPRseE7nV9YfzhNLaggs=";
+    hash = "sha256-GGiLC4lJmb/jYG7wgMHD/TTet7cBa0iNu7UDQTIAKBk=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [ requests ];
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  optional-dependencies = {
+    async = [ httpx ];
+  };
+
+  nativeCheckInputs = [
+    pytest-asyncio
+    pytestCheckHook
+  ]
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   pythonImportsCheck = [ "tencentcloud" ];
 

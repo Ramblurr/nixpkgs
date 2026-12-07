@@ -422,9 +422,9 @@
   };
 
   cue = {
-    version = "0.1.0";
+    version = "0.2.0";
     url = "github:eonpatapon/tree-sitter-cue";
-    hash = "sha256-ujSBOwOnjsKuFhHtt4zvj90VcQsak8mEcWYJ0e5/mKc=";
+    hash = "sha256-pi4q9j5DLp3Fi+jW10UKK667waoIU60FEZKfgJWtumI=";
     meta = {
       license = lib.licenses.mit;
     };
@@ -1849,9 +1849,9 @@
   };
 
   markdown = {
-    version = "0.5.3";
+    version = "0.5.4";
     url = "github:tree-sitter-grammars/tree-sitter-markdown";
-    hash = "sha256-WUVN7+lzDI+VC5PuJjhHiS4JpVr1x0Ic30i2tVrI6W8=";
+    hash = "sha256-8T5EiN8t6nMaKndAxff1hl2DIAhTQY/58oavD9ZrJ5c=";
     location = "tree-sitter-markdown";
     meta = {
       license = lib.licenses.mit;
@@ -1860,9 +1860,9 @@
 
   markdown-inline = {
     language = "markdown_inline";
-    version = "0.5.3";
+    version = "0.5.4";
     url = "github:tree-sitter-grammars/tree-sitter-markdown";
-    hash = "sha256-WUVN7+lzDI+VC5PuJjhHiS4JpVr1x0Ic30i2tVrI6W8=";
+    hash = "sha256-8T5EiN8t6nMaKndAxff1hl2DIAhTQY/58oavD9ZrJ5c=";
     location = "tree-sitter-markdown-inline";
     meta = {
       license = lib.licenses.mit;

@@ -5684,9 +5684,12 @@
         ourgroceries
       ];
     "overkiz" =
-      ps: with ps; [
+      ps:
+      with ps;
+      [
         pyoverkiz
-      ]; # missing inputs: pyoverkiz.optional-dependencies.nexity
+      ]
+      ++ pyoverkiz.optional-dependencies.nexity;
     "overseerr" =
       ps: with ps; [
         aiohasupervisor
@@ -6670,7 +6673,8 @@
       ];
     "seafile" =
       ps: with ps; [
-      ]; # missing inputs: aioseafile
+        aioseafile
+      ];
     "search" =
       ps: with ps; [
       ];
@@ -9652,6 +9656,7 @@
     "otp"
     "ouman_eh_800"
     "ourgroceries"
+    "overkiz"
     "overseerr"
     "ovhcloud_ai_endpoints"
     "ovo_energy"
@@ -9793,6 +9798,7 @@
     "scrape"
     "screenlogic"
     "script"
+    "seafile"
     "search"
     "season"
     "select"

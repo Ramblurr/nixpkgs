@@ -7,14 +7,14 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "terminal-space-program";
-  version = "0.70.0";
+  version = "0.72.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jasonfen";
     repo = "terminal-space-program";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j0GBzW6Yz7e2I7LPdjj5c56vlF6FCQ1sIqQ3lEZw2xg=";
+    hash = "sha256-A2YnVGZgZy4tsTYx4xEHwOeO3Gjk+9DKacg0Hyq9+3I=";
   };
 
   vendorHash = "sha256-DtzGzLe5HMasMZdfO3h1VTBKGFuANyQExY/2mireTEE=";
@@ -24,6 +24,10 @@ buildGoModule (finalAttrs: {
   ];
 
   env.CGO_ENABLED = 0;
+
+  # Upstream gates its slow simulation tests behind -short (CI runs them all);
+  # without it internal/sim alone hits Go's 10 min test timeout on Hydra.
+  checkFlags = [ "-short" ];
 
   __darwinAllowLocalNetworking = true; # the server/multiplayer tests need local networking
 
