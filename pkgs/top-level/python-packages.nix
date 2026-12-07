@@ -562,6 +562,8 @@ self: super: with self; {
 
   aiosaj = callPackage ../development/python-modules/aiosaj { };
 
+  aioseafile = callPackage ../development/python-modules/aioseafile { };
+
   aiosendspin = callPackage ../development/python-modules/aiosendspin { };
 
   aiosendspin-mpris = callPackage ../development/python-modules/aiosendspin-mpris { };
@@ -1205,6 +1207,10 @@ self: super: with self; {
 
   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {
     inherit (pkgs) antlr4;
+  };
+
+  antspyx = callPackage ../development/python-modules/antspyx {
+    inherit (pkgs) itk vtk;
   };
 
   anyascii = callPackage ../development/python-modules/anyascii { };
@@ -8816,7 +8822,7 @@ self: super: with self; {
       enablePython = true;
       enableRtk = false;
       stdenv =
-        if stdenv.cc.isGNU then pkgs.stdenvAdapters.useLibsFrom stdenv pkgs.gcc13Stdenv else stdenv;
+        if stdenv.cc.isGNU then pkgs.stdenvAdapters.useLibsFrom stdenv pkgs.gcc15Stdenv else stdenv;
     }
   );
 
@@ -15117,8 +15123,6 @@ self: super: with self; {
   pydeps = callPackage ../development/python-modules/pydeps { inherit (pkgs) graphviz; };
 
   pydes = callPackage ../development/python-modules/pydes { };
-
-  pydevccu = callPackage ../development/python-modules/pydevccu { };
 
   pydevd = callPackage ../development/python-modules/pydevd { };
 
