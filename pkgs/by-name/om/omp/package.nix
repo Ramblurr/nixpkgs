@@ -25,16 +25,13 @@
   pipewireSupport ? stdenv.hostPlatform.isLinux,
 }:
 let
-  addonName =
-    let
-      inherit (stdenv.hostPlatform) node isx86_64;
-      arch = if isx86_64 then "x64-baseline" else node.arch;
-    in
-    "pi_natives.${node.platform}-${arch}.node";
+  inherit (stdenv.hostPlatform) node;
+
+  addonName = "pi_natives.${node.platform}-${node.arch}.node";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "19.4.0";
+  version = "19.4.4";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -43,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "can1357";
     repo = "oh-my-pi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vzQog5Z5s9HjeGSumhxQkq363bowagyXDq7ztUB8eR0=";
+    hash = "sha256-RqE3qXaLBichPp1yF2Rdm7oO3CjMbHjS7W1250R9MFE=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-NtIxxnixHUzuFbym3QcNgLkUxXbh38umuWSiKDrSVRY=";
+    hash = "sha256-VHVcBqNQ6kgh7S2TNNFEHR4brhUIOpy8DZpRw3Wtv/c=";
   };
 
   postPatch = ''
@@ -91,12 +88,14 @@ stdenv.mkDerivation (finalAttrs: {
     buildPhase = ''
       runHook preBuild
 
+      # ensure node_modules is system agnostic
       bun install \
         --cpu="*" \
+        --libc="*" \
+        --os="*" \
         --frozen-lockfile \
         --ignore-scripts \
-        --no-progress \
-        --os="*"
+        --no-progress
 
       runHook postBuild
     '';
@@ -113,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Prevents breaking symlinks in node_modules
     dontFixup = true;
 
-    outputHash = "sha256-gRWIgz0saD5o4QxmbxGytNmQUz0IhBi8rcMTjjB0xIk=";
+    outputHash = "sha256-5UbgYhHncS16QrGnWEW8/9LL5sQsy7W+tMQD/HEvdoo=";
     outputHashMode = "recursive";
   };
 

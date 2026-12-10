@@ -1,26 +1,29 @@
 {
   _experimental-update-script-combinators,
+  aws-lc,
   bash,
+  bubblewrap,
   cmake,
   fetchFromGitHub,
-  pkg-config,
   lib,
+  libGL,
   libevdev,
   libgbm,
-  libGL,
   libopus,
   libx11,
   libxkbcommon,
   libxres,
+  makeBinaryWrapper,
   nix-update-script,
+  pkg-config,
   rustPlatform,
   shaderc,
+  sqlite,
   stdenv,
   versionCheckHook,
   vulkan-loader,
-  aws-lc,
-  sqlite,
   writableTmpDirAsHomeHook,
+  xwayland,
 }:
 
 let
@@ -93,26 +96,32 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "moonshine";
-  version = "0.19.2";
+  version = "0.20.0";
 
   src = fetchFromGitHub {
     owner = "hgaiser";
     repo = "moonshine";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/oF/aM8/NPHGelFEZHajK0VSFAiHr23OicJSj6KPR3s=";
+    hash = "sha256-P0VKPqFolIStYrZtWKRH3jUZAeK51jeW1Z2v6ekQRbs=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-iGU1aAs7tPdsFYZ0juHbF4sAbqLVJeoK4Tg7usQz2zA=";
+  cargoHash = "sha256-Qwi68mC49O40cvtr9WV5F9+Re98d0Nhxpb3/VqNSFxo=";
 
   cargoBuildFlags = [
     "-p"
     "moonshine"
   ];
 
+  checkFlags = [
+    # disk usage is reported differently in the sandbox
+    "--skip=sandbox::profiles::tests::disk_usage_counts_files"
+  ];
+
   nativeBuildInputs = [
     cmake
+    makeBinaryWrapper
     pkg-config
     rustPlatform.bindgenHook
   ];
@@ -152,10 +161,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     # udev rules for input
     install -Dm644 dist/60-moonshine.rules "$out/lib/udev/rules.d/60-moonshine.rules"
+    install -Dm644 dist/72-moonshine-isolation.rules "$out/lib/udev/rules.d/72-moonshine-isolation.rules"
 
     # polkit rule for sleep inhibitor
     install -Dm644 dist/50-moonshine-inhibit-sleep.rules \
       "$out/share/polkit-1/rules.d/50-moonshine-inhibit-sleep.rules"
+
+    # systemd service
+    install -d "$out/lib/systemd/system"
+    substitute \
+      dist/moonshine@.service "$out/lib/systemd/system/moonshine@.service" \
+      --replace-fail /usr/bin/start-moonshine.sh "$out/bin/start-moonshine.sh" \
+      --replace-fail 'Group=%i' 'Group=users'
+
+    # startup script used by the systemd service
+    patchShebangs --host dist
+    substitute \
+      dist/start-moonshine.sh "$out/bin/start-moonshine.sh" \
+      --replace-fail /usr/bin/moonshine "$out/bin/moonshine"
+    chmod 755 "$out/bin/start-moonshine.sh"
   '';
 
   postFixup = ''
@@ -168,6 +192,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
         libxres
       ]
     } "$out/bin/moonshine"
+
+    # xwayland is effectively mandatory; moonshine *can* technically
+    # run without it, but many games won't work.
+    wrapProgram "$out/bin/moonshine" --prefix PATH : ${
+      lib.makeBinPath [
+        bubblewrap
+        xwayland
+      ]
+    }
   '';
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];

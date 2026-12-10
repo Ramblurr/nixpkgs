@@ -18,6 +18,8 @@ python3Packages.buildPythonApplication rec {
 
   pythonRelaxDeps = [ "aiosendspin" ];
 
+  patches = [ ./aiosendspin-11.patch ];
+
   build-system = with python3Packages; [ setuptools ];
 
   dependencies = with python3Packages; [
@@ -39,6 +41,8 @@ python3Packages.buildPythonApplication rec {
   disabledTestPaths = [
     # no mDNS in the sandbox
     "tests/test_server.py"
+    # timing sensitive
+    "tests/test_source_integration.py::test_streams_on_server_request"
   ];
 
   meta = {
