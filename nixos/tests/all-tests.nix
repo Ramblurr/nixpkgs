@@ -775,6 +775,11 @@ in
   gnome-flashback = runTest ./gnome-flashback.nix;
   gns3-server = runTest ./gns3-server.nix;
   gnupg = runTest ./gnupg.nix;
+  gnupg_25_experimental = runTest {
+    imports = [ ./gnupg.nix ];
+    name = lib.mkForce "gnupg_25_experimental";
+    nodes.machine.programs.gnupg.package = pkgs.gnupg_25_experimental;
+  };
   go-camo = runTest ./go-camo.nix;
   go-csp-collector = runTest ./go-csp-collector.nix;
   go-httpbin = runTest ./go-httpbin.nix;
@@ -1339,7 +1344,7 @@ in
   nzbhydra2 = runTest ./nzbhydra2.nix;
   obs-studio = runTest ./obs-studio.nix;
   oci-containers = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./oci-containers.nix { };
-  ocis = recurseIntoAttrs (import ./ocis { inherit evalSystem pkgs runTest; });
+  ocis = runTest ./ocis.nix;
   ocsinventory-agent = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./ocsinventory-agent.nix { };
   octoprint = runTest ./octoprint.nix;
   oddjobd = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./oddjobd.nix { };
@@ -1509,6 +1514,7 @@ in
   plantuml-server = runTest ./plantuml-server.nix;
   plasma6 = runTest ./plasma6.nix;
   plausible = import ./plausible.nix { inherit runTest; };
+  playit = runTest ./playit.nix;
   playwright-python = runTest ./playwright-python.nix;
   please = runTest ./please.nix;
   pleroma = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./pleroma.nix { };
@@ -1522,6 +1528,7 @@ in
     "x86_64-linux"
   ] ./podman/tls-ghostunnel.nix { };
   polaris = runTest ./polaris.nix;
+  policyserv = runTest ./matrix/policyserv.nix;
   pomerium = handleTestOn [ "x86_64-linux" ] ./pomerium.nix { };
   portmaster = runTest ./portmaster.nix;
   portunus = runTest ./portunus.nix;
@@ -2102,7 +2109,7 @@ in
   zipline = runTest ./zipline.nix;
   zoneminder = runTest ./zoneminder.nix;
   zookeeper = runTest ./zookeeper.nix;
-  zoom-us = runTest ./zoom-us.nix;
+  zoom-us = import ./zoom-us { inherit runTest; };
   zram-generator = runTest ./zram-generator.nix;
   zrepl = runTest ./zrepl.nix;
   zwave-js = runTest ./zwave-js.nix;

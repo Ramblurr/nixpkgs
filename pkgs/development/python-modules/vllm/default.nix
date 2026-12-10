@@ -28,6 +28,7 @@
   setuptools-rust,
 
   # buildInputs
+  elfutils,
   oniguruma,
   onednn,
   zstd,
@@ -93,9 +94,11 @@
   # cuda-only
   cupy,
   flashinfer-cubin,
+  flashinfer-jit-cache,
   flashinfer-python,
   nvidia-cudnn-frontend,
   nvidia-ml-py,
+  quack-kernels,
   tokenspeed-mla,
   # cuda or rocm only
   xformers,
@@ -267,7 +270,26 @@ let
         url = "https://github.com/Dao-AILab/flash-attention/commit/dad67c88d4b6122c69d0bed1cebded0cded71cea.patch";
         hash = "sha256-JSgXWItOp5KRpFbTQj/cZk+Tqez+4mEz5kmH5EUeQN4=";
       })
+      # fix build with newer CUTLASS
+      (fetchpatch {
+        url = "https://github.com/Dao-AILab/flash-attention/commit/e26dd28e487117ee3e6bc4908682f41f31e6f83a.patch";
+        hash = "sha256-NkCEowXSi+tiWu74Qt+VPKKavx0H9JeteovSJKToK9A=";
+      })
+      # fix build with newer CUTLASS
+      (fetchpatch {
+        url = "https://github.com/Dao-AILab/flash-attention/commit/c75d019dea9d910312974417bc28f190dfdda6d9.patch";
+        hash = "sha256-1cPuB1nF2Oi8bAkfgxx2tkeHB03ICQjn9SZ+ssnKDkI=";
+      })
     ];
+
+    # Ignore the python version check because it hard-codes minor versions and
+    # is often out-of-date
+    postPatch = ''
+      substituteInPlace CMakeLists.txt \
+        --replace-fail \
+          'set(PYTHON_SUPPORTED_VERSIONS' \
+          'set(PYTHON_SUPPORTED_VERSIONS "${lib.versions.majorMinor python.version}"'
+    '';
 
     dontConfigure = true;
 
@@ -287,6 +309,30 @@ let
   }) vllm-flash-attn;
 
   cpuSupport = !cudaSupport && !rocmSupport && !emptyDevice;
+
+  # On aarch64-linux, vLLM's CPU backend builds oneDNN with the Arm Compute Library (ACL) backend.
+  # Both are pinned in cmake/cpu_extension.cmake (oneDNN v3.13 requires ACL >= 53.1).
+  useAcl = cpuSupport && stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux;
+
+  arm-compute-library-src = fetchFromGitHub {
+    name = "arm-compute-library-source";
+    owner = "ARM-software";
+    repo = "ComputeLibrary";
+    tag = "v52.6.0";
+    hash = "sha256-b2PByi5o2A/Ov9+j7bRUsVCWji8oUQz4CgACVi1isBg=";
+  };
+
+  oneDnnSrc =
+    if useAcl then
+      fetchFromGitHub {
+        name = "onednn-aarch64-source";
+        owner = "uxlfoundation";
+        repo = "oneDNN";
+        rev = "9c5be1cc59e368aebf0909e6cf20f981ea61462a";
+        hash = "sha256-1JfqHTkW03MQgujGmgGN21IgihVtM1dqlV7UZHYzY4g=";
+      }
+    else
+      onednn.src;
 
   # https://github.com/pytorch/pytorch/blob/v2.9.1/torch/utils/cpp_extension.py#L2407-L2410
   supportedTorchCudaCapabilities =
@@ -382,6 +428,35 @@ let
     (lib.getLib p)
     (lib.getDev p)
   ];
+
+  # Minimal CUDA toolkit for the kernels JIT-compiled at runtime (vendored DeepGEMM, FlashInfer
+  # fallback, fmha_sm100), which look for $CUDA_HOME/bin/{nvcc,cuobjdump}, $CUDA_HOME/include and
+  # $CUDA_HOME/lib64.
+  cudaHome = symlinkJoin {
+    name = "vllm-cuda-home";
+    paths = lib.concatMap (p: map (o: p.${o}) (lib.remove "static" p.outputs)) (
+      with cudaPackages;
+      [
+        cccl # include/cuda/std/*, include/cub, include/thrust (libcu++)
+        cuda_crt # include/crt/host_config.h, required by nvcc
+        cuda_cudart # include/cuda_runtime.h, cuda_bf16.h, cuda_fp8.h, -lcudart
+        cuda_cuobjdump # bin/cuobjdump, used by DeepGEMM to check the generated SASS
+        cuda_nvcc # bin/nvcc, bin/ptxas, nvvm/
+      ]
+    );
+    # nvcc reads nvcc.profile next to its resolved binary, and the profile from cuda_nvcc only adds
+    # its own include directories. Copy both and add $CUDA_HOME/include so that the JIT compilers,
+    # which do not pass it themselves, find cuda_runtime.h and friends.
+    postBuild = ''
+      ln -s lib $out/lib64
+
+      rm $out/bin/nvcc $out/bin/nvcc.profile
+      cp ${lib.getBin cudaPackages.cuda_nvcc}/bin/nvcc $out/bin/nvcc
+      cp ${lib.getBin cudaPackages.cuda_nvcc}/bin/nvcc.profile $out/bin/nvcc.profile
+      chmod u+w $out/bin/nvcc.profile
+      echo 'INCLUDES += "-I$(TOP)/include" $(_SPACE_)' >> $out/bin/nvcc.profile
+    '';
+  };
 
 in
 
@@ -492,6 +567,9 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   ]
   ++ lib.optionals cudaSupport (
     mergedCudaLibraries
+    ++ [
+      elfutils
+    ]
     ++ (with cudaPackages; [
       nccl
       cudnn
@@ -536,10 +614,9 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     "fastsafetensors"
     "instanttensor"
 
-    # QuACK and Cutlass DSL seem to be added only for FA4
+    # Cutlass DSL seems to be added only for FA4
     # which in our case handles its own deps
     "nvidia-cutlass-dsl"
-    "quack-kernels"
 
     # Optional Humming kernels for quantization
     "humming-kernels"
@@ -547,6 +624,10 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     # Not packaged in nixpkgs. Fork of openai-harmony (which we use instead) providing the same
     # `openai_harmony` module, but with embedded tiktoken vocabularies.
     "oss-harmony"
+
+    # CUDA-only, not packaged in nixpkgs
+    "PyNvVideoCodec"
+    "nvtx"
 
     # ROCm-only, not packaged in nixpkgs
     "mooncake-transfer-engine-rocm"
@@ -616,9 +697,12 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   ++ lib.optionals cudaSupport [
     cupy
     flashinfer-cubin
+    flashinfer-jit-cache
     flashinfer-python
     nvidia-cudnn-frontend
     nvidia-ml-py
+    # Imported unconditionally by the MiniMax-M3 kernel warmup on CUDA
+    quack-kernels
     tokenspeed-mla
   ]
   ++ lib.optionals (cudaSupport || rocmSupport) [
@@ -647,22 +731,21 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   cmakeFlags = [
   ]
   ++ lib.optionals cudaSupport [
-    (lib.cmakeFeature "DEEPGEMM_SRC_DIR" (lib.getDev deepgemm).outPath)
     (lib.cmakeFeature "DEEPSELECT_SRC_DIR" (lib.getDev deepselect).outPath)
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" (lib.getDev cutlass).outPath)
     (lib.cmakeFeature "FLASH_KDA_SRC_DIR" (lib.getDev flashkda).outPath)
     (lib.cmakeFeature "FLASH_MLA_SRC_DIR" (lib.getDev flashmla).outPath)
     (lib.cmakeFeature "FMHA_SM100_SRC_DIR" (lib.getDev fmha-sm100).outPath)
     (lib.cmakeFeature "VLLM_FLASH_ATTN_SRC_DIR" (lib.getDev vllm-flash-attn').outPath)
-    (lib.cmakeFeature "TORCH_CUDA_ARCH_LIST" "${gpuTargetString}")
-    (lib.cmakeFeature "CUTLASS_NVCC_ARCHS_ENABLED" "${cudaPackages.flags.cmakeCudaArchitecturesString}")
+    (lib.cmakeFeature "TORCH_CUDA_ARCH_LIST" gpuTargetString)
+    (lib.cmakeFeature "CUTLASS_NVCC_ARCHS_ENABLED" cudaPackages.flags.cmakeCudaArchitecturesString)
     (lib.cmakeFeature "CUDA_TOOLKIT_ROOT_DIR" "${symlinkJoin {
       name = "cuda-merged-${cudaPackages.cudaMajorMinorVersion}";
       paths = builtins.concatMap getAllOutputs mergedCudaLibraries;
     }}")
-    (lib.cmakeFeature "CAFFE2_USE_CUDNN" "ON")
-    (lib.cmakeFeature "CAFFE2_USE_CUFILE" "ON")
-    (lib.cmakeFeature "CUTLASS_ENABLE_CUBLAS" "ON")
+    (lib.cmakeBool "CAFFE2_USE_CUDNN" true)
+    (lib.cmakeBool "CAFFE2_USE_CUFILE" true)
+    (lib.cmakeBool "CUTLASS_ENABLE_CUBLAS" true)
   ];
 
   env = {
@@ -687,7 +770,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   // lib.optionalAttrs cpuSupport {
     VLLM_TARGET_DEVICE = "cpu";
     VLLM_VERSION_OVERRIDE = "${finalAttrs.version}+cpu";
-    FETCHCONTENT_SOURCE_DIR_ONEDNN = "${onednn.src}";
+    FETCHCONTENT_SOURCE_DIR_ONEDNN = oneDnnSrc.outPath;
   }
   // lib.optionalAttrs emptyDevice {
     VLLM_TARGET_DEVICE = "empty";
@@ -697,6 +780,16 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     # See: https://github.com/vllm-project/vllm/blob/v0.7.1/setup.py#L75-L109
     # There's also NVCC_THREADS but Nix/Nixpkgs doesn't really have this concept.
     export MAX_JOBS="$NIX_BUILD_CORES"
+  ''
+  # ACL is built in-tree (into $ACL_ROOT_DIR/build), so it needs a writable copy
+  + lib.optionalString useAcl ''
+    cp -r --no-preserve=mode ${arm-compute-library-src} "$NIX_BUILD_TOP/arm_compute-src"
+    export ACL_ROOT_DIR="$NIX_BUILD_TOP/arm_compute-src"
+  ''
+  # DeepGEMM is built in-place, so need to copy it into src
+  + lib.optionalString cudaSupport ''
+    cp -r --no-preserve=mode ${(lib.getDev deepgemm).outPath} deepgemm-src
+    export DEEPGEMM_SRC_DIR=deepgemm-src
   '';
 
   pythonImportsCheck = [ "vllm" ];
@@ -709,6 +802,15 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
       "--set"
       "VLLM_NCCL_SO_PATH"
       "${cudaPackages.nccl}/lib/libnccl.so"
+    ]
+    ++ lib.optionals cudaSupport [
+      "--set"
+      "CUDA_HOME"
+      "${cudaHome}"
+
+      "--set"
+      "CUDA_PATH"
+      "${cudaHome}"
     ]
     ++ lib.optionals rocmSupport [
       "--set"
@@ -724,6 +826,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
   passthru = {
     # make internal dependency available to overlays
     vllm-flash-attn = vllm-flash-attn';
+    inherit cudaHome;
     # updates the cutlass fetcher instead
     skipBulkUpdate = true;
   };
@@ -741,14 +844,10 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
       LunNova # esp. for ROCm
     ];
     badPlatforms = [
-      # error: could not find git for clone of arm_compute-populate
-      "aarch64-linux"
-
       # CMake Error at cmake/cpu_extension.cmake:188 (message):
       #   vLLM CPU backend requires AVX512, AVX2, Power9+ ISA, S390X ISA, ARMv8 or
       #   RISC-V support.
       "aarch64-darwin"
     ];
-    broken = cudaSupport;
   };
 })

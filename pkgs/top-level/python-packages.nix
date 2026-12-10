@@ -105,6 +105,8 @@ self: super: with self; {
 
   adguardhome = callPackage ../development/python-modules/adguardhome { };
 
+  adidnsdump = callPackage ../development/python-modules/adidnsdump { };
+
   adios2 = toPythonModule (
     pkgs.adios2.override {
       python3Packages = self;
@@ -499,8 +501,6 @@ self: super: with self; {
   aiopinboard = callPackage ../development/python-modules/aiopinboard { };
 
   aiopnsense = callPackage ../development/python-modules/aiopnsense { };
-
-  aiopowerwall = callPackage ../development/python-modules/aiopowerwall { };
 
   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
 
@@ -3860,6 +3860,8 @@ self: super: with self; {
   crcelk = callPackage ../development/python-modules/crcelk { };
 
   crcmod = callPackage ../development/python-modules/crcmod { };
+
+  crcmod-plus = callPackage ../development/python-modules/crcmod-plus { };
 
   credstash = callPackage ../development/python-modules/credstash { };
 
@@ -9348,6 +9350,16 @@ self: super: with self; {
 
   keepalive = callPackage ../development/python-modules/keepalive { };
 
+  keeper-mlkem = callPackage ../development/python-modules/keeper-mlkem { };
+
+  keeper-pam-webrtc-rs = callPackage ../development/python-modules/keeper-pam-webrtc-rs {
+    inherit (pkgs) zstd;
+  };
+
+  keeper-secrets-manager-core =
+    callPackage ../development/python-modules/keeper-secrets-manager-core
+      { };
+
   keepkey = callPackage ../development/python-modules/keepkey { };
 
   kegtron-ble = callPackage ../development/python-modules/kegtron-ble { };
@@ -10679,6 +10691,8 @@ self: super: with self; {
   mailchimp = callPackage ../development/python-modules/mailchimp { };
 
   mailmanclient = callPackage ../development/python-modules/mailmanclient { };
+
+  mailmerge = callPackage ../development/python-modules/mailmerge { };
 
   mailsuite = callPackage ../development/python-modules/mailsuite { };
 
@@ -12079,6 +12093,8 @@ self: super: with self; {
   myst-nb = callPackage ../development/python-modules/myst-nb { };
 
   myst-parser = callPackage ../development/python-modules/myst-parser { };
+
+  mythic = callPackage ../development/python-modules/mythic { };
 
   myuplink = callPackage ../development/python-modules/myuplink { };
 
@@ -14382,6 +14398,12 @@ self: super: with self; {
 
   properdocs = callPackage ../development/python-modules/properdocs { };
 
+  properdocs-theme-mkdocs = callPackage ../development/python-modules/properdocs-theme-mkdocs { };
+
+  properdocs-theme-readthedocs =
+    callPackage ../development/python-modules/properdocs-theme-readthedocs
+      { };
+
   property-cached = callPackage ../development/python-modules/property-cached { };
 
   property-manager = callPackage ../development/python-modules/property-manager { };
@@ -16055,6 +16077,10 @@ self: super: with self; {
       { };
 
   pyobjc-framework-CoreText = callPackage ../development/python-modules/pyobjc-framework-CoreText { };
+
+  pyobjc-framework-LocalAuthentication =
+    callPackage ../development/python-modules/pyobjc-framework-LocalAuthentication
+      { };
 
   pyobjc-framework-MediaPlayer =
     callPackage ../development/python-modules/pyobjc-framework-MediaPlayer
@@ -18396,6 +18422,8 @@ self: super: with self; {
   regress = callPackage ../development/python-modules/regress { };
 
   reikna = callPackage ../development/python-modules/reikna { };
+
+  reinkpy = callPackage ../development/python-modules/reinkpy { };
 
   related = callPackage ../development/python-modules/related { };
 
@@ -20803,9 +20831,7 @@ self: super: with self; {
 
   systembridgeconnector = callPackage ../development/python-modules/systembridgeconnector { };
 
-  systemd-python = callPackage ../development/python-modules/systemd-python {
-    inherit (pkgs) systemd;
-  };
+  systemd-python = callPackage ../development/python-modules/systemd-python { };
 
   systemdunitparser = callPackage ../development/python-modules/systemdunitparser { };
 
@@ -21157,6 +21183,10 @@ self: super: with self; {
   thttp = callPackage ../development/python-modules/thttp { };
 
   tianshou = callPackage ../development/python-modules/tianshou { };
+
+  tibs = callPackage ../development/python-modules/tibs {
+    inherit (pkgs) zstd;
+  };
 
   tidalapi = callPackage ../development/python-modules/tidalapi { };
 
