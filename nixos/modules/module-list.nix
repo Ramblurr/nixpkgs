@@ -325,6 +325,7 @@
   ./programs/quark-goldleaf.nix
   ./programs/renderdoc.nix
   ./programs/rog-control-center.nix
+  ./programs/rpcs3.nix
   ./programs/rush.nix
   ./programs/rust-motd.nix
   ./programs/ryzen-monitor-ng.nix
@@ -863,6 +864,8 @@
   ./services/matrix/mautrix-whatsapp.nix
   ./services/matrix/mjolnir.nix
   ./services/matrix/pantalaimon.nix
+  ./services/matrix/policyserv-setup-bot.nix
+  ./services/matrix/policyserv.nix
   ./services/matrix/rust-federation-tester.nix
   ./services/matrix/synapse-auto-compressor.nix
   ./services/matrix/synapse.nix
