@@ -166,8 +166,8 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
 /nixos/modules/services/monitoring/fluent-bit.nix @arianvp
 /nixos/tests/fluent-bit.nix                       @arianvp
 
-# nixos-rebuild-ng
-/pkgs/by-name/ni/nixos-rebuild-ng                 @thiagokokada
+# nixos-rebuild
+/pkgs/by-name/ni/nixos-rebuild                 @thiagokokada
 
 # Updaters
 ## update.nix
@@ -533,7 +533,7 @@ pkgs/by-name/wa/warp-terminal/  @emilytrau @imadnyc @4evy @johnrtitor
 /nixos/lib/testing                                          @NixOS/test-driver
 /nixos/tests/nixos-test-driver                              @NixOS/test-driver
 /nixos/modules/virtualisation/nspawn-container/run-nspawn   @NixOS/test-driver
-/nixos/modules/virtualisation/run-virtiofsd-qemu            @NixOS/test-driver
+/nixos/modules/virtualisation/run-qemu                      @NixOS/test-driver
 
 # Boot security
 /pkgs/by-name/au/autopen    @NixOS/boot-security

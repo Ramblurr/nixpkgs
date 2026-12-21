@@ -71,14 +71,14 @@ let
 in
 flutter329.buildFlutterApplication (finalAttrs: {
   pname = "rustdesk";
-  version = "1.5.4";
+  version = "1.5.5";
 
   src = fetchFromGitHub {
     owner = "rustdesk";
     repo = "rustdesk";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-S1/U2H8RSXdYafN42/8qF7QUKLyIbLqoYWZ8c0InrN4=";
+    hash = "sha256-B/sdmBqUIIAGLlZnMAp1RsktebXVLO8JcA6F9wjwgqQ=";
   };
 
   env.VCPKG_ROOT = "/homeless-shelter"; # idk man, makes the build go since https://github.com/21pages/hwcodec/commit/1873c34e3da070a462540f61c0b782b7ab15dc84
@@ -106,7 +106,7 @@ flutter329.buildFlutterApplication (finalAttrs: {
       src
       patches
       ;
-    hash = "sha256-HU873gn0Yw3ADQjWyqiK8yemct/GBIA4ii70390CJjI=";
+    hash = "sha256-RyMqyp5PvXKJgiJIVEC8ebSwX5ijmEaj6l4/E/e4GuU=";
   };
 
   dontCargoBuild = true;
@@ -217,6 +217,7 @@ flutter329.buildFlutterApplication (finalAttrs: {
     mkdir -p $out/share/polkit-1/actions $out/share/icons/hicolor/{256x256,scalable}/apps
     cp ../res/128x128@2x.png $out/share/icons/hicolor/256x256/apps/rustdesk.png
     cp ../res/scalable.svg $out/share/icons/hicolor/scalable/apps/rustdesk.svg
+    install -Dm644 ../flatpak/com.rustdesk.RustDesk.metainfo.xml -t $out/share/metainfo
   '';
 
   extraWrapProgramArgs = [

@@ -105,6 +105,8 @@ self: super: with self; {
 
   adguardhome = callPackage ../development/python-modules/adguardhome { };
 
+  adidnsdump = callPackage ../development/python-modules/adidnsdump { };
+
   adios2 = toPythonModule (
     pkgs.adios2.override {
       python3Packages = self;
@@ -2523,6 +2525,10 @@ self: super: with self; {
 
   bitstring = callPackage ../development/python-modules/bitstring { };
 
+  # Only for pyln-proto and pyvex, which still use the bitstring 4 API; remove once
+  # they support bitstring 5.
+  bitstring_4 = callPackage ../development/python-modules/bitstring/4.nix { };
+
   bitstruct = callPackage ../development/python-modules/bitstruct { };
 
   bittensor = callPackage ../development/python-modules/bittensor { };
@@ -3661,6 +3667,8 @@ self: super: with self; {
 
   compressed-tensors = callPackage ../development/python-modules/compressed-tensors { };
 
+  comrak = callPackage ../development/python-modules/comrak { };
+
   concord232 = callPackage ../development/python-modules/concord232 { };
 
   concurrent-log-handler = callPackage ../development/python-modules/concurrent-log-handler { };
@@ -3858,6 +3866,8 @@ self: super: with self; {
   crcelk = callPackage ../development/python-modules/crcelk { };
 
   crcmod = callPackage ../development/python-modules/crcmod { };
+
+  crcmod-plus = callPackage ../development/python-modules/crcmod-plus { };
 
   credstash = callPackage ../development/python-modules/credstash { };
 
@@ -4333,6 +4343,8 @@ self: super: with self; {
   decora-wifi = callPackage ../development/python-modules/decora-wifi { };
 
   decorator = callPackage ../development/python-modules/decorator { };
+
+  dedalus = callPackage ../development/python-modules/dedalus { };
 
   dedupe = callPackage ../development/python-modules/dedupe { };
 
@@ -6818,6 +6830,8 @@ self: super: with self; {
   gcal-sync = callPackage ../development/python-modules/gcal-sync { };
 
   gcodepy = callPackage ../development/python-modules/gcodepy { };
+
+  gcovr = callPackage ../development/python-modules/gcovr { };
 
   gcp-storage-emulator = callPackage ../development/python-modules/gcp-storage-emulator { };
 
@@ -9346,6 +9360,16 @@ self: super: with self; {
 
   keepalive = callPackage ../development/python-modules/keepalive { };
 
+  keeper-mlkem = callPackage ../development/python-modules/keeper-mlkem { };
+
+  keeper-pam-webrtc-rs = callPackage ../development/python-modules/keeper-pam-webrtc-rs {
+    inherit (pkgs) zstd;
+  };
+
+  keeper-secrets-manager-core =
+    callPackage ../development/python-modules/keeper-secrets-manager-core
+      { };
+
   keepkey = callPackage ../development/python-modules/keepkey { };
 
   kegtron-ble = callPackage ../development/python-modules/kegtron-ble { };
@@ -11032,6 +11056,10 @@ self: super: with self; {
 
   meteofrance-api = callPackage ../development/python-modules/meteofrance-api { };
 
+  meteorjson = callPackage ../development/python-modules/meteorjson { };
+
+  meteorjson-orjson = callPackage ../development/python-modules/meteorjson-orjson { };
+
   meteoswiss-async = callPackage ../development/python-modules/meteoswiss-async { };
 
   methodtools = callPackage ../development/python-modules/methodtools { };
@@ -12079,6 +12107,8 @@ self: super: with self; {
   myst-nb = callPackage ../development/python-modules/myst-nb { };
 
   myst-parser = callPackage ../development/python-modules/myst-parser { };
+
+  mythic = callPackage ../development/python-modules/mythic { };
 
   myuplink = callPackage ../development/python-modules/myuplink { };
 
@@ -13202,8 +13232,6 @@ self: super: with self; {
   openwrt-ubus-rpc = callPackage ../development/python-modules/openwrt-ubus-rpc { };
 
   opower = callPackage ../development/python-modules/opower { };
-
-  opsdroid-get-image-size = callPackage ../development/python-modules/opsdroid-get-image-size { };
 
   opt-einsum = callPackage ../development/python-modules/opt-einsum { };
 
@@ -16062,6 +16090,10 @@ self: super: with self; {
 
   pyobjc-framework-CoreText = callPackage ../development/python-modules/pyobjc-framework-CoreText { };
 
+  pyobjc-framework-LocalAuthentication =
+    callPackage ../development/python-modules/pyobjc-framework-LocalAuthentication
+      { };
+
   pyobjc-framework-MediaPlayer =
     callPackage ../development/python-modules/pyobjc-framework-MediaPlayer
       { };
@@ -18403,6 +18435,8 @@ self: super: with self; {
 
   reikna = callPackage ../development/python-modules/reikna { };
 
+  reinkpy = callPackage ../development/python-modules/reinkpy { };
+
   related = callPackage ../development/python-modules/related { };
 
   relatorio = callPackage ../development/python-modules/relatorio { };
@@ -20060,6 +20094,8 @@ self: super: with self; {
   sphinx-last-updated-by-git =
     callPackage ../development/python-modules/sphinx-last-updated-by-git
       { };
+
+  sphinx-lint = callPackage ../development/python-modules/sphinx-lint { };
 
   sphinx-llm = callPackage ../development/python-modules/sphinx-llm { };
 
@@ -22715,6 +22751,8 @@ self: super: with self; {
   vehicle = callPackage ../development/python-modules/vehicle { };
 
   velbus-aio = callPackage ../development/python-modules/velbus-aio { };
+
+  venngram = callPackage ../development/python-modules/venngram { };
 
   venstarcolortouch = callPackage ../development/python-modules/venstarcolortouch { };
 

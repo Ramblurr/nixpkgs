@@ -31,7 +31,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "19.4.9";
+  version = "19.7.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -40,12 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "can1357";
     repo = "oh-my-pi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zJj/R+18UlEyg1BL8lw6mJgPfhJKfV9oLgw5KHss2ok=";
+    hash = "sha256-boTTS6Y9ZhNMQYoZVz8BOzJHTlGIkPQz2SFevGBkRFg=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-QPPXijrCVURQjUqXZBUVf6C/N+urgpjkhoU/pd89zHI=";
+    hash = "sha256-cskKX4hpunw/BJNL3FsUGfKTRclMhqW+CLPzy3/tUVQ=";
   };
 
   postPatch = ''
@@ -65,7 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'rust-version = "1.101"' 'rust-version = "1.99"'
 
     substituteInPlace crates/shell/src/bash/vm/proc.rs \
-      --replace-fail 'pub const fn has_work(&self)' 'pub fn has_work(&self)'
+      --replace-fail 'pub const fn has_work(&self)' 'pub fn has_work(&self)' \
+      --replace-fail 'pub const fn has_code(&self)' 'pub fn has_code(&self)'
 
     substituteInPlace crates/natives/src/desktop/macos/session.rs \
       --replace-fail \
@@ -112,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Prevents breaking symlinks in node_modules
     dontFixup = true;
 
-    outputHash = "sha256-5UbgYhHncS16QrGnWEW8/9LL5sQsy7W+tMQD/HEvdoo=";
+    outputHash = "sha256-aPUsOs+XL4T9HQLUL+XSbh1oh0l7/8YyCCYvZZdS1CU=";
     outputHashMode = "recursive";
   };
 

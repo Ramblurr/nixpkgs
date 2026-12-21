@@ -61,13 +61,13 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rapidraw";
-  version = "1.7.2";
+  version = "1.7.3";
 
   src = fetchFromGitHub {
     owner = "CyberTimon";
     repo = "RapidRAW";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mKxYpq8Z+DFyLt8TQtyRhJScDZgRxoUZBSELYaoXHSg=";
+    hash = "sha256-pbnXF6aCZlHL1EG7OtHMxA2uu7lD3t9Xe/meaBU/9B4=";
   };
 
   cargoHash = "sha256-JRq7IdNsrL+vpVP23Q/ONDFgBVm4T+79+DbW/OaVYB8=";
@@ -159,6 +159,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     lib.optionalString stdenv.hostPlatform.isLinux ''
       # Patch the .desktop file to set the Categories field
       sed -i '/^Categories=/c\Categories=Graphics;Photography' "$out/share/applications/RapidRAW.desktop"
+
+      install -Dm644 data/io.github.CyberTimon.RapidRAW.metainfo.xml -t $out/share/metainfo
 
       # Ensure the resources directory exists before linking
       mkdir -p $out/lib/RapidRAW/resources

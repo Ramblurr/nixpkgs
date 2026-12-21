@@ -253,7 +253,9 @@ let
           git-binary = pkgs.git;
         };
 
-        cascade = callPackage ../development/ocaml-modules/cascade { };
+        cascade = callPackage ../development/ocaml-modules/cascade {
+          inherit (pkgs) git;
+        };
 
         cbor = callPackage ../development/ocaml-modules/cbor { };
 
@@ -1305,8 +1307,6 @@ let
         mew = callPackage ../development/ocaml-modules/mew { };
 
         mew_vi = callPackage ../development/ocaml-modules/mew_vi { };
-
-        mezzo = callPackage ../development/compilers/mezzo { };
 
         middleware = callPackage ../development/ocaml-modules/middleware { };
 
@@ -2428,6 +2428,7 @@ let
           version = "0.5.12";
           __intentionallyOverridingVersion = true;
         });
+        mezzo = throw "mezzo has been removed because it is incompatible with OCaml >= 4.06 since 2018"; # Added 2026-12-01
         mirage-bootvar-unix = throw "ocamlPackages.mirage-bootvar-unix has been removed, superseded by ocamlPackages.mirage-bootvar"; # Added 2026-08-18
         mirage-bootvar-xen = throw "ocamlPackages.mirage-bootvar-xen has been removed, superseded by ocamlPackages.mirage-bootvar"; # Added 2026-08-18
         notty = throw "2026-05-05: notty is no longer maintained, use notty-community instead";
