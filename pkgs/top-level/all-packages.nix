@@ -324,8 +324,6 @@ with pkgs;
     practiceMod = true;
   };
 
-  coolercontrol = recurseIntoAttrs (callPackage ../applications/system/coolercontrol { });
-
   dhallDirectoryToNix = callPackage ../build-support/dhall/directory-to-nix.nix { };
 
   dhallPackageToNix = callPackage ../build-support/dhall/package-to-nix.nix { };
@@ -335,16 +333,6 @@ with pkgs;
   dinghy = with python3Packages; toPythonApplication dinghy;
 
   djgpp = djgpp_i586;
-  djgpp_i586 = callPackage ../development/compilers/djgpp {
-    targetArchitecture = "i586";
-    stdenv = gcc14Stdenv;
-  };
-  djgpp_i686 = lowPrio (
-    callPackage ../development/compilers/djgpp {
-      targetArchitecture = "i686";
-      stdenv = gcc14Stdenv;
-    }
-  );
 
   dnf-plugins-core = with python3Packages; toPythonApplication dnf-plugins-core;
 
@@ -365,16 +353,6 @@ with pkgs;
   };
 
   deviceTree = callPackage ../os-specific/linux/device-tree { };
-
-  inherit (callPackage ../servers/ocis-bin { })
-    ocis_5-bin
-    ocis_70-bin
-    ocis_71-bin
-    ocis_72-bin
-    ocis_73-bin
-    ocis_80-bin
-    ocis_81-bin
-    ;
 
   octodns-providers = octodns.providers;
 
@@ -1083,11 +1061,6 @@ with pkgs;
   git-revise = with python3Packages; toPythonApplication git-revise;
 
   ### APPLICATIONS/EMULATORS
-
-  _86box-with-roms = _86box.override {
-    unfreeEnableRoms = true;
-    unfreeEnableDiscord = true;
-  };
 
   box64 = callPackage ../applications/emulators/box64 {
     hello-x86_64 = if stdenv.hostPlatform.isx86_64 then hello else pkgsCross.gnu64.hello;
@@ -1905,6 +1878,7 @@ with pkgs;
     godotPackages_4_5
     godotPackages_4_6
     godotPackages_4_7
+    godotPackages_4_8
     godotPackages_4
     godotPackages
     godot_4_3
@@ -1922,6 +1896,9 @@ with pkgs;
     godot_4_7
     godot_4_7-mono
     godot_4_7-export-templates-bin
+    godot_4_8
+    godot_4_8-mono
+    godot_4_8-export-templates-bin
     godot_4
     godot_4-mono
     godot_4-export-templates-bin
@@ -2114,7 +2091,6 @@ with pkgs;
 
   netdata = callPackage ../tools/system/netdata {
     go = go_1_27;
-    buildGoModule = buildGo127Module;
   };
   netdataCloud = netdata.override {
     withCloudUi = true;
@@ -2282,6 +2258,7 @@ with pkgs;
   openrgb-with-all-plugins = openrgb.withPlugins [
     openrgb-plugin-effects
     openrgb-plugin-hardwaresync
+    openrgb-plugin-visualmap
   ];
 
   openscadPackages = lib.recurseIntoAttrs (callPackage ../top-level/openscad-packages.nix { });
@@ -3683,15 +3660,14 @@ with pkgs;
         stdenv = stdenvNoCC; # Some build targets without libc will fail to evaluate with a normal stdenv.
       }
       // (
-        if targetAlreadyIncluded then
+        let
           # Optimization
-          {
-            inherit (pkgsBuildBuild) rustc cargo;
-          }
-        else
-          {
-            inherit (pkgsBuildHost) rustc cargo;
-          }
+          pkgsRust = if targetAlreadyIncluded then pkgsBuildBuild else pkgsBuildHost;
+        in
+        {
+          rustc = pkgsRust.rustc;
+          cargo = pkgsRust.cargo;
+        }
       )
     );
   buildRustCrateHelpers = callPackage ../build-support/rust/build-rust-crate/helpers.nix { };
@@ -4710,6 +4686,7 @@ with pkgs;
     opteeAllwinnerA64
     opteeQemuAarch64
     opteeQemuArm
+    opteeQemuRiscv64
     opteeRockchipRK3399
     opteeRockchipRK3588
     ;
@@ -4903,24 +4880,14 @@ with pkgs;
 
   inherit (callPackages ../development/libraries/bashup-events { }) bashup-events32 bashup-events44;
 
-  # TODO(@Ericson2314): Build bionic libc from source
-  bionic =
-    if stdenv.hostPlatform.useAndroidPrebuilt then
-      pkgs."androidndkPkgs_${stdenv.hostPlatform.androidNdkVersion}".libraries
-    else
-      callPackage ../os-specific/linux/bionic-prebuilt { };
-
   inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
     boost178
     boost179
-    boost180
     boost181
-    boost182
     boost183
     boost186
     boost187
     boost188
-    boost189
     boost190
     boost191
     boost192
@@ -6222,6 +6189,9 @@ with pkgs;
   # the unversioned attributes should always point to the same go version
   go = go_1_27;
   buildGoModule = buildGo127Module;
+  fetchGoModules = callPackage ../build-support/go/fetchGoModules.nix {
+    go = buildPackages.go;
+  };
 
   go_latest = go_1_27;
   buildGoLatestModule = buildGo127Module;
@@ -8169,12 +8139,10 @@ with pkgs;
     pythonPackages = python3Packages;
   };
 
-  obs-studio = callPackage ../applications/video/obs-studio { };
-
   obs-studio-plugins = recurseIntoAttrs (
-    callPackage ../applications/video/obs-studio/plugins.nix { }
+    callPackage ../by-name/ob/obs-studio-plugin-set/plugins.nix { }
   );
-  wrapOBS = callPackage ../applications/video/obs-studio/wrapper.nix { };
+  wrapOBS = callPackage ../by-name/ob/obs-studio/wrapper.nix { };
 
   open-music-kontrollers = recurseIntoAttrs {
     eteroj = callPackage ../applications/audio/open-music-kontrollers/eteroj.nix { };
@@ -8284,7 +8252,6 @@ with pkgs;
   ringboard-wayland = callPackage ../by-name/ri/ringboard/package.nix { displayServer = "wayland"; };
 
   inherit (callPackage ../applications/networking/cluster/rke2 { })
-    rke2_1_34
     rke2_1_35
     rke2_1_36
     rke2_1_37
@@ -8880,10 +8847,6 @@ with pkgs;
     backend = "tensorrt";
   };
 
-  koboredux-free = callPackage ../by-name/ko/koboredux/package.nix {
-    useProprietaryAssets = false;
-  };
-
   ldmud-full = callPackage ../by-name/ld/ldmud/package.nix {
     ipv6Support = true;
     mccpSupport = true;
@@ -9069,8 +9032,6 @@ with pkgs;
     ;
 
   ### SCIENCE/CHEMISTY
-
-  molbar = with python3Packages; toPythonApplication molbar;
 
   pdb2pqr = with python3Packages; toPythonApplication pdb2pqr;
 
@@ -9565,7 +9526,7 @@ with pkgs;
     );
 
   nix-eval-jobs = callPackage ../tools/package-management/nix-eval-jobs {
-    nixComponents = nixVersions.nixComponents_2_35;
+    nixComponents = nixVersions.nixComponents_2_36;
   };
 
   nix-delegate = haskell.lib.compose.justStaticExecutables haskellPackages.nix-delegate;
@@ -9640,6 +9601,8 @@ with pkgs;
   sane-backends = callPackage ../applications/graphics/sane/backends (config.sane or { });
 
   sane-drivers = callPackage ../applications/graphics/sane/drivers.nix { };
+
+  sc-controller = sc-controller_0;
 
   selinuxPackages = recurseIntoAttrs (callPackage ../os-specific/linux/selinux { });
 
@@ -9837,5 +9800,4 @@ with pkgs;
     enableX11 = true;
   };
 
-  feishin-web = feishin.override { webVersion = true; };
 }

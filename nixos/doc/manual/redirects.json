@@ -203,21 +203,6 @@
   "module-services-onedrive": [
     "index.html#module-services-onedrive"
   ],
-  "module-services-ocis": [
-    "index.html#module-services-ocis"
-  ],
-  "module-services-ocis-basic-usage": [
-    "index.html#module-services-ocis-basic-usage"
-  ],
-  "module-services-ocis-configuration-via-environment-variables": [
-    "index.html#module-services-ocis-configuration-via-environment-variables"
-  ],
-  "module-services-ocis-maintainer-info": [
-    "index.html#module-services-ocis-maintainer-info"
-  ],
-  "module-services-ocis-upgrading": [
-    "index.html#module-services-ocis-upgrading"
-  ],
   "module-services-rnsd": [
     "index.html#module-services-rnsd"
   ],
@@ -1261,9 +1246,6 @@
   ],
   "module-services-davis-basic-usage": [
     "index.html#module-services-davis-basic-usage"
-  ],
-  "module-services-davis-webdav": [
-    "index.html#module-services-davis-webdav"
   ],
   "module-services-draupnir": [
     "index.html#module-services-draupnir"
@@ -2560,11 +2542,9 @@
   "sec-nixos-test-interactive-graphical": [
     "index.html#sec-nixos-test-interactive-graphical"
   ],
-  "sec-nixos-test-shell-access": [
-    "index.html#sec-nixos-test-shell-access"
-  ],
   "sec-nixos-test-ssh-access": [
-    "index.html#sec-nixos-test-ssh-access"
+    "index.html#sec-nixos-test-ssh-access",
+    "index.html#sec-nixos-test-shell-access"
   ],
   "sec-nixos-test-port-forwarding": [
     "index.html#sec-nixos-test-port-forwarding"
