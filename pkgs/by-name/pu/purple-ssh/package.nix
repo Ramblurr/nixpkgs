@@ -14,7 +14,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "purple-ssh";
-  version = "3.35.0";
+  version = "3.38.0";
 
   __structuredAttrs = true;
   # mockito's tests bind a local socket.
@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "erickochen";
     repo = "purple";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VaAlNwoylHwqZb8n9a5q88ZipPb533M0Dmsk5d4jpL8=";
+    hash = "sha256-nuK14wiYQgoeiM+ma7ALnvUzZpnjcGuv2fZ1doqN178=";
   };
 
-  cargoHash = "sha256-fp3cILjkDFWj0ouhebbwEejceNGc9uRR2JO0OwlGLWg=";
+  cargoHash = "sha256-tlCIuawrraqxMbD4LYv8oyrPwCM4dJ82OUgU4s70ql8=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -40,6 +40,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # nix-darwin's /etc/zshenv replaces PATH, hiding the test's fake docker.
   preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
     export __NIX_DARWIN_SET_ENVIRONMENT_DONE=1
+  '';
+
+  preBuild = ''
+    unset AWS_LC_SYS_USE_SYSTEM
   '';
 
   nativeCheckInputs = [
