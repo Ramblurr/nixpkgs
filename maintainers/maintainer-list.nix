@@ -15682,6 +15682,11 @@
     githubId = 59027018;
     name = "Andrey Khorokhorin";
   };
+  kholdrex = {
+    github = "kholdrex";
+    githubId = 6562485;
+    name = "Alex Kholodniak";
+  };
   khumba = {
     email = "bog@khumba.net";
     github = "khumba";
@@ -30422,6 +30427,12 @@
     github = "tholoo";
     githubId = 42005990;
     name = "Ali Mohammadzadeh";
+  };
+  thomas-zahner = {
+    email = "thomas.zahner@protonmail.ch";
+    github = "thomas-zahner";
+    githubId = 26435820;
+    name = "Thomas Zahner";
   };
   thomasdesr = {
     email = "git@hive.pw";
