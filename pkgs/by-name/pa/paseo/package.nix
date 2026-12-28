@@ -14,7 +14,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "paseo";
-  version = "0.22.0";
+  version = "0.22.4";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -23,13 +23,13 @@ buildNpmPackage (finalAttrs: {
     owner = "getpaseo";
     repo = "paseo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CB+gBpF3A3IsqBpYuJmY0xVEDJYF9CVdcpsmiJ50UG4=";
+    hash = "sha256-VAvPVEfpJxt+1iOPOGrpZCbGtD+1HdnvSl5Li3sTR3c=";
   };
 
   nodejs = nodejs_26;
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-lL5E99eLe3YtGZCmb5MzCdgOK3iz0uJ08JLfFq+EpyQ=";
+  npmDepsHash = "sha256-aOguiIDlmPC1+qQ5M8bsI3ZKpRCo/G4eX9/FRwcQCBA=";
 
   npmRebuildFlags = [ "--ignore-scripts" ];
 

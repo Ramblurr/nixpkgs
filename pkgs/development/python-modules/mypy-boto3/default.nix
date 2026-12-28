@@ -47,8 +47,8 @@ in
       "sha256-4EsTnbG6nWpV/DZkK/FTC3SPKoKJ0XIW/SlvyRD1iDo=";
 
   mypy-boto3-account =
-    buildMypyBoto3Package "account" "1.45.0"
-      "sha256-r8UbUjYlVhzmuPG7YutN2dpcvo+dUbYBlCrTf5RBEOA=";
+    buildMypyBoto3Package "account" "1.45.7"
+      "sha256-h9G68Gb5slyBPSnvZev4OyAr11WkyUfu1YFj7ospv8s=";
 
   mypy-boto3-acm =
     buildMypyBoto3Package "acm" "1.45.2"
@@ -223,8 +223,8 @@ in
       "sha256-RLs9o+ADOzY2iC1U9btcxxP4Pw2R35dRSxsXyaKMKuk=";
 
   mypy-boto3-cloudformation =
-    buildMypyBoto3Package "cloudformation" "1.45.0"
-      "sha256-b+UG5/DicKxEW60MSg4NP7N1zYRVCf8+IsNYGbhKQcc=";
+    buildMypyBoto3Package "cloudformation" "1.45.4"
+      "sha256-5Hd+BZrnnGDHF+2jRAXh1LwQ+YzpN8nHQqA4HYGQz0s=";
 
   mypy-boto3-cloudfront =
     buildMypyBoto3Package "cloudfront" "1.45.3"
@@ -311,8 +311,8 @@ in
       "sha256-tnZxRlI8K7FF1UuUlxsIY2e+NZhxMh+FIa2zIVQROyc=";
 
   mypy-boto3-cognito-idp =
-    buildMypyBoto3Package "cognito-idp" "1.45.0"
-      "sha256-dkMja1rYSJ6WVjhpk6ow8HurKq+I1Z6YZBTg1J+As64=";
+    buildMypyBoto3Package "cognito-idp" "1.45.8"
+      "sha256-B6C6qRAMwFziw8p1Mh41p84zQDYz21p4tNetJp7cDeo=";
 
   mypy-boto3-cognito-sync =
     buildMypyBoto3Package "cognito-sync" "1.45.0"
@@ -335,8 +335,8 @@ in
       "sha256-eKsDX1i1XT+zLZwOAgFFTGUdiaKCRDHnvb4IlSRCs78=";
 
   mypy-boto3-connect =
-    buildMypyBoto3Package "connect" "1.45.1"
-      "sha256-fV6Jrqb5q6dGGhy8tem3+04Q76imATkdQFgLnDMK0Us=";
+    buildMypyBoto3Package "connect" "1.45.7"
+      "sha256-4io47WzM7L3KNN/pVpz1S8WW/R6TCM9LKdF2QasJC0I=";
 
   mypy-boto3-connect-contact-lens =
     buildMypyBoto3Package "connect-contact-lens" "1.45.0"
@@ -443,8 +443,8 @@ in
       "sha256-HnNGmldE2iyY4EwLRGC+hi/ObDAK3j5JOfWM43yMhdE=";
 
   mypy-boto3-ec2 =
-    buildMypyBoto3Package "ec2" "1.45.2"
-      "sha256-5yYdo8m1F1G5m5NL2lxQC2YemqM9XiYM3gHNeSRAFrQ=";
+    buildMypyBoto3Package "ec2" "1.45.8"
+      "sha256-26mjQ+XT2H58+72Hr9oOoU0+EyGJfIqw0RHpmFRRvWE=";
 
   mypy-boto3-ec2-instance-connect =
     buildMypyBoto3Package "ec2-instance-connect" "1.45.0"
@@ -758,8 +758,8 @@ in
       "sha256-FJZGihHoPbjXFDfTvjNFqqJUA7i9TOUdbN9oc6Bx4FM=";
 
   mypy-boto3-kms =
-    buildMypyBoto3Package "kms" "1.45.0"
-      "sha256-iFrBkzolJgTISg52vvzgItUAXESV1Zi75af6LiVLkDU=";
+    buildMypyBoto3Package "kms" "1.45.7"
+      "sha256-QpOhF2SEbLnJQg6hunVKyTHpoNAqLAb7B/rGaHpIJXU=";
 
   mypy-boto3-lakeformation =
     buildMypyBoto3Package "lakeformation" "1.45.0"
@@ -798,8 +798,8 @@ in
       "sha256-YXyV8GzdPxC7s9vg+LJiGOO8uQPUQxfVrFx1RRhAOfM=";
 
   mypy-boto3-lightsail =
-    buildMypyBoto3Package "lightsail" "1.45.0"
-      "sha256-kro6Ual/lwfBEgiCxup3HhJgVnRZM6ig5ExiwpgmnM4=";
+    buildMypyBoto3Package "lightsail" "1.45.8"
+      "sha256-ng0/nrQC0DQSmlNEYb/J3PkYyBY2A12Jv6IpZzRdLPU=";
 
   mypy-boto3-location =
     buildMypyBoto3Package "location" "1.45.0"
@@ -862,8 +862,8 @@ in
       "sha256-mYwsq6a/NkdyjpI3ZO5uvVTnceHpBJAbu8nZCbDjHiY=";
 
   mypy-boto3-medialive =
-    buildMypyBoto3Package "medialive" "1.45.0"
-      "sha256-g3VzCalqkm9cIkFPZ7p1iX78Z2kiCAeyQBEJfUgKYiQ=";
+    buildMypyBoto3Package "medialive" "1.45.8"
+      "sha256-TW22robMFeJqp3v2I+VEfOnW8DR+QDZiDuv/bFzFnhs=";
 
   mypy-boto3-mediapackage =
     buildMypyBoto3Package "mediapackage" "1.45.0"
@@ -886,8 +886,8 @@ in
       "sha256-y7DzEcTMhKxDBmueYObfcsqagvul2iXQM2Uwj3z4ibg=";
 
   mypy-boto3-mediatailor =
-    buildMypyBoto3Package "mediatailor" "1.45.0"
-      "sha256-kedEWS/7Dytq05C5Af99pP8k0Anxatn3l5Jd3QEwXzM=";
+    buildMypyBoto3Package "mediatailor" "1.45.8"
+      "sha256-ALux8sSIpzLkK8jBTjklvU2f/fQoJ6OaLCStAZMLiKQ=";
 
   mypy-boto3-medical-imaging =
     buildMypyBoto3Package "medical-imaging" "1.45.0"
@@ -962,8 +962,8 @@ in
       "sha256-dnLcsqZNOJ3veadvH3B9WRZkLu4Q9ARlpBIov0YLP/c=";
 
   mypy-boto3-omics =
-    buildMypyBoto3Package "omics" "1.45.0"
-      "sha256-8UvXjdaliKxKTB3iSNHLFTB6gpe9QRwdHcpT3DtfGhE=";
+    buildMypyBoto3Package "omics" "1.45.6"
+      "sha256-Na5sWe7hZR+PRw0RbbuBNAp7ejfL1I+hRyMUuS2PgeA=";
 
   mypy-boto3-opensearch =
     buildMypyBoto3Package "opensearch" "1.45.0"
@@ -1046,8 +1046,8 @@ in
       "sha256-+QmR87O7TBPP5WMtwcnUFRAczsk7Q4XCKLIXQ4FcWx4=";
 
   mypy-boto3-polly =
-    buildMypyBoto3Package "polly" "1.45.0"
-      "sha256-EePvpKeM3CmiPM789jhKucn8IKgWRtfbY9mXSJHSBzg=";
+    buildMypyBoto3Package "polly" "1.45.4"
+      "sha256-9lFoQJi83fPTJhD4S2WL+KlS69Mq+NA3xS+qVXoE4PM=";
 
   mypy-boto3-pricing =
     buildMypyBoto3Package "pricing" "1.45.0"
@@ -1150,8 +1150,8 @@ in
       "sha256-GalcfOuvS5DdWo0/zIiyUD4T52tDoqml3chHv5KePrk=";
 
   mypy-boto3-route53resolver =
-    buildMypyBoto3Package "route53resolver" "1.45.0"
-      "sha256-/SHQRrqIehRp3x8ypI/GLTSnY6t7FG9G4lzZiYy04eU=";
+    buildMypyBoto3Package "route53resolver" "1.45.6"
+      "sha256-P14+7hJrXYt/kvViKHwk+24JZ2/zx/BMOOlf4ggV6EA=";
 
   mypy-boto3-rum =
     buildMypyBoto3Package "rum" "1.45.0"
@@ -1170,8 +1170,8 @@ in
       "sha256-NK91kpDqy99fC88oO38PA6o3y/dI1it+JwzEvCnG0xw=";
 
   mypy-boto3-sagemaker =
-    buildMypyBoto3Package "sagemaker" "1.45.2"
-      "sha256-UB12dY6XuNzSXYnHwevw+K15mvZdI4uBsUXrLWECXn8=";
+    buildMypyBoto3Package "sagemaker" "1.45.8"
+      "sha256-lA/f4X6EXaKvVL28kQSM3+v05+Z8MOSHxX2SiPk7/Mw=";
 
   mypy-boto3-sagemaker-a2i-runtime =
     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.45.0"
@@ -1218,8 +1218,8 @@ in
       "sha256-WwVyXmqgvhEHNGhevqaDsNlr94B0RjKBWnfTCu8AY/I=";
 
   mypy-boto3-securityhub =
-    buildMypyBoto3Package "securityhub" "1.45.1"
-      "sha256-8BhpMLMpH6hzAMaDY3cYptJjp/h/W1yUXdZZ+86x9P4=";
+    buildMypyBoto3Package "securityhub" "1.45.6"
+      "sha256-aKJO6z1OFvRHwkWD/F96rr9qICCvjcMVNzBbTTzBxBw=";
 
   mypy-boto3-securitylake =
     buildMypyBoto3Package "securitylake" "1.45.0"
@@ -1422,8 +1422,8 @@ in
       "sha256-AaHFaLhBzjTjCCzohGiuMpGnJgmr8OKAJGX4qT48RB4=";
 
   mypy-boto3-workspaces =
-    buildMypyBoto3Package "workspaces" "1.45.0"
-      "sha256-aN8dj0Jzf/bu4jFRsIeHLoi19ElcNG1NkhinwtHjZ/E=";
+    buildMypyBoto3Package "workspaces" "1.45.6"
+      "sha256-QqjGODDBskrVN4lU+EOxv+fuwbCEZn6ITf9bp4mliVc=";
 
   mypy-boto3-workspaces-web =
     buildMypyBoto3Package "workspaces-web" "1.45.0"
