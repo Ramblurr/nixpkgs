@@ -27,7 +27,6 @@
   ncurses,
   withOpenssl ? !withMinimalDeps,
   openssl,
-  openssl_3_5,
   withSqlite ? !withMinimalDeps,
   sqlite,
   xz,
@@ -282,7 +281,7 @@ let
       libxcrypt
     ]
     ++ optionals withOpenssl [
-      (if passthru.pythonAtLeast "3.15" then openssl else openssl_3_5)
+      openssl
     ]
     ++ optionals withSqlite [
       sqlite
@@ -397,12 +396,15 @@ stdenv.mkDerivation (finalAttrs: {
     # errors.
     ./virtualenv-permissions.patch
   ]
-  ++ optionals isPy313 [
+  ++ optionals (pythonAtLeast "3.13") [
     ./3.13/virtualenv-permissions.patch
   ]
-  ++ optionals mimetypesSupport [
+  ++ optionals (mimetypesSupport && pythonAtLeast "3.16") [
     # Make the mimetypes module refer to the right file
     ./mimetypes.patch
+  ]
+  ++ optionals (mimetypesSupport && pythonOlder "3.16") [
+    ./3.14/mimetypes.patch
   ]
   ++ optionals (hasDistutilsCxxPatch && pythonOlder "3.12") [
     # Fix for http://bugs.python.org/issue1222585
@@ -499,7 +501,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-system-libmpdec"
   ]
   ++ optionals withOpenssl [
-    "--with-openssl=${if passthru.pythonAtLeast "3.15" then openssl.dev else openssl_3_5.dev}"
+    "--with-openssl=${openssl.dev}"
   ]
   ++ optionals tzdataSupport [
     "--with-tzpath=${tzdata}/share/zoneinfo"
@@ -796,7 +798,7 @@ stdenv.mkDerivation (finalAttrs: {
   # explicitly specify in our configure flags above.
   disallowedReferences =
     lib.optionals (withOpenssl && !static && !enableFramework) [
-      (if passthru.pythonAtLeast "3.15" then openssl.dev else openssl_3_5.dev)
+      openssl.dev
     ]
     ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
       # Ensure we don't have references to build-time packages.
@@ -840,9 +842,6 @@ stdenv.mkDerivation (finalAttrs: {
         sphinxHook
         python-docs-theme
       ];
-
-      # Workaround for https://github.com/NixOS/nixpkgs/issues/607229
-      preBuildSphinx = if (passthru.pythonAtLeast "3.14") then "ln -s Doc/tools tools" else null;
 
       strictDeps = true;
       __structuredAttrs = true;

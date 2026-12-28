@@ -2,27 +2,32 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  uv-build,
+  setuptools,
   loguru,
   pytest-asyncio,
-  pytest-cov-stub,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   typing-extensions,
 }:
 
 buildPythonPackage rec {
   pname = "python-utils";
-  version = "4.2.0";
+  version = "3.9.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "WoLpH";
     repo = "python-utils";
     tag = "v${version}";
-    hash = "sha256-09srwxTzDJ12MB8qCyt9SXa9zB+nWRx+x9wWjEUIngE=";
+    hash = "sha256-lzLzYI5jShfIwQqvfA8UtPjGawXE80ww7jb/gPzpeDo=";
   };
 
-  build-system = [ uv-build ];
+  postPatch = ''
+    sed -i pytest.ini \
+      -e '/--cov/d' \
+      -e '/--mypy/d'
+  '';
+
+  build-system = [ setuptools ];
 
   dependencies = [ typing-extensions ];
 
@@ -32,8 +37,7 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     pytest-asyncio
-    pytest-cov-stub
-    pytest9_1CheckHook
+    pytestCheckHook
   ]
   ++ optional-dependencies.loguru;
 

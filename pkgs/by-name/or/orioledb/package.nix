@@ -40,7 +40,6 @@ let
           broken
           ;
         description = "Cloud-native storage engine for PostgreSQL";
-        homepage = "https://www.orioledb.com";
         maintainers = [
           lib.maintainers.wolfgangwalther
         ];

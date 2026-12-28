@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   pytest-asyncio,
   pytest-cov-stub,
   pytest-timeout,
@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
   build-system = [ setuptools ];
 
   nativeCheckInputs = [
-    pytest9_1CheckHook
+    pytestCheckHook
     pytest-asyncio
     pytest-cov-stub
     pytest-timeout

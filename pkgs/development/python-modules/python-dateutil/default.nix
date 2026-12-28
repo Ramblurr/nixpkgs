@@ -1,62 +1,32 @@
 {
   lib,
-  attrs,
   buildPythonPackage,
-  fetchFromGitHub,
-  freezegun,
-  hatch-fancy-pypi-readme,
-  hatch-vcs,
-  hatchling,
-  hypothesis,
-  pytest-cov,
-  pytestCheckHook,
-  tzdata,
+  fetchPypi,
+  setuptools-scm,
+  six,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "python-dateutil";
-  version = "4.0.0";
+  version = "2.9.0.post0";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "dateutil";
-    repo = "dateutil";
-    tag = "${finalAttrs.version}";
-    hash = "sha256-rd49RRes+SeY1CLgGzLaj0uCfAMQ3FyWIQef6s1hzRs=";
+  src = fetchPypi {
+    inherit pname version;
+    hash = "sha256-N91UII2n4c2HU4ghfV4A69QXkkn5D7ckN+kaNUWaCtM=";
   };
 
-  build-system = [
-    hatch-fancy-pypi-readme
-    hatch-vcs
-    hatchling
-  ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "setuptools_scm<8.0" "setuptools_scm"
+  '';
 
-  dependencies = [
-    tzdata
-  ];
+  nativeBuildInputs = [ setuptools-scm ];
+
+  propagatedBuildInputs = [ six ];
 
   # cyclic dependency: tests need freezegun, which depends on python-dateutil
   doCheck = false;
-
-  nativeCheckInputs = [
-    attrs
-    freezegun
-    hypothesis
-    pytest-cov
-    pytestCheckHook
-  ];
-
-  disabledTests = [
-    # the sandbox breaks timezone assumptions
-    "test_gettz_local_abbreviation_without_time_zone_data"
-    "test_tzlocal_local_time_trim_colon"
-  ];
-
-  passthru.tests = {
-    pytest = finalAttrs.finalPackage.overrideAttrs {
-      doInstallCheck = true;
-    };
-  };
 
   pythonImportsCheck = [
     "dateutil.easter"
@@ -69,7 +39,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   meta = {
-    changelog = "https://github.com/dateutil/dateutil/blob/${finalAttrs.src.tag}/NEWS";
+    changelog = "https://github.com/dateutil/dateutil/blob/${version}/NEWS";
     description = "Powerful extensions to the standard datetime module";
     homepage = "https://github.com/dateutil/dateutil/";
     license = with lib.licenses; [
@@ -78,4 +48,4 @@ buildPythonPackage (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [ dotlambda ];
   };
-})
+}

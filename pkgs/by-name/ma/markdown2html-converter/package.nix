@@ -6,16 +6,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "markdown2html-converter";
-  version = "2.1.1";
+  version = "1.1.12";
 
   src = fetchFromGitHub {
     owner = "magiclen";
     repo = "markdown2html-converter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZreAI4MsOPep1qu2rBw9LoYOPbVD2pRhLDExEL6zyPY=";
+    hash = "sha256-C35TCmcskhK3sHbkUp3kEaTA4P7Ls5Rn6ahUbzy7KXY=";
   };
 
-  cargoHash = "sha256-A37FKJCBVmABeDZCOSL1Ra9WD1sZdedSbdt5KVLo/OM=";
+  cargoLock.lockFile = ./Cargo.lock;
+
+  postPatch = ''
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
+  '';
 
   meta = {
     changelog = "https://github.com/magiclen/markdown2html-converter/releases/tag/v${finalAttrs.version}";

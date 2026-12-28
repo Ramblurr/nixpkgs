@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "google";
     repo = "libultrahdr";
-    tag = "v${finalAttrs.version}";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-SLhHiwuyHzVx/Kv+eBy8LzHTnShKXlJoszxZNPATbhs=";
   };
 
@@ -96,8 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
     ctestCheckHook
   ];
 
-  strictDeps = true;
-
   doCheck = true;
 
   nativeInstallCheckInputs = [
@@ -109,8 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Reference codec for the Ultra HDR format";

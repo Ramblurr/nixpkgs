@@ -4,7 +4,7 @@
   buildPythonPackage,
 
   # build-system
-  hatchling,
+  poetry-core,
 
   # dependencies
   beautifulsoup4,
@@ -12,46 +12,36 @@
   pbkdf2,
   pillow,
   pyaes,
-  pyasn1,
   rsa,
 
   # test dependencies
-  git-cliff,
-  gitMinimal,
   pytestCheckHook,
 }:
 
 buildPythonPackage rec {
   pname = "audible";
-  version = "0.13.1";
+  version = "0.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mkb79";
     repo = "Audible";
     tag = "v${version}";
-    hash = "sha256-fXy9DNDguZgVklm8oG0iP9gaFfFGsjTdUpFMBt2arUc=";
+    hash = "sha256-ILGhjuPIxpRxu/dVDmz531FUgMWosk4P+onPJltuPIs=";
   };
 
-  pythonRelaxDeps = [ "rsa" ];
+  nativeBuildInputs = [ poetry-core ];
 
-  build-system = [ hatchling ];
-
-  dependencies = [
+  propagatedBuildInputs = [
+    pillow
     beautifulsoup4
     httpx
     pbkdf2
-    pillow
     pyaes
-    pyasn1
     rsa
   ];
 
-  nativeCheckInputs = [
-    git-cliff
-    gitMinimal
-    pytestCheckHook
-  ];
+  nativeCheckInputs = [ pytestCheckHook ];
 
   pythonImportsCheck = [ "audible" ];
 

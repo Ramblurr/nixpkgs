@@ -11,16 +11,14 @@
   zlib,
   libxml2,
 }:
-rustPlatform.buildRustPackage (finalAttrs: {
+rustPlatform.buildRustPackage rec {
   pname = "bpf-linker";
   version = "0.13.0";
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "aya-rs";
     repo = "bpf-linker";
-    tag = "v${finalAttrs.version}";
+    tag = "v${version}";
     hash = "sha256-7zyOEviraFND2/GdEi0J+BBmn8WgYdpDdwSFixszSUo=";
   };
 
@@ -51,4 +49,4 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [ nickcao ];
   };
-})
+}

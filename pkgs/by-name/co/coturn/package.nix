@@ -8,7 +8,7 @@
   libmicrohttpd,
   sqlite,
   nixosTests,
-  systemdLibs,
+  systemdMinimal,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -32,8 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
     libmicrohttpd
     sqlite.dev
   ]
-  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [
-    systemdLibs
+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdMinimal) [
+    systemdMinimal
   ];
 
   patches = [

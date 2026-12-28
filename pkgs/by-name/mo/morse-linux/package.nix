@@ -6,7 +6,7 @@
   pulseaudio,
   pkg-config,
   xmlto,
-  docbook-xsl-nons,
+  docbook_xsl,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     pkg-config
     xmlto
-    docbook-xsl-nons
+    docbook_xsl
   ];
 
   postPatch = ''

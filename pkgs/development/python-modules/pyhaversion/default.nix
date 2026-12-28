@@ -7,7 +7,7 @@
   fetchFromGitHub,
   poetry-core,
   pytest-asyncio,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   pythonOlder,
 }:
 
@@ -41,7 +41,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     aresponses
     pytest-asyncio
-    pytest9_1CheckHook
+    pytestCheckHook
   ];
 
   pythonImportsCheck = [ "pyhaversion" ];

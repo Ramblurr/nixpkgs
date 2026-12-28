@@ -1,7 +1,7 @@
 {
   lib,
   fetchFromGitLab,
-  nettle_3,
+  nettle,
   nix-update-script,
   rustPlatform,
   pkg-config,
@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    nettle_3
+    nettle
   ];
   # Install shell completion files and manual pages. Unfortunately it is hard to
   # predict the paths to all of these files generated during the build, and it

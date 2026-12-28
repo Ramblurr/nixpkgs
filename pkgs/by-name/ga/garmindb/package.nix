@@ -19,7 +19,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonRelaxDeps = [
     "sqlalchemy"
-    "python-dateutil"
     "cached-property"
     "garminconnect"
     "tqdm"

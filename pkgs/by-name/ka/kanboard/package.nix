@@ -10,13 +10,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "kanboard";
-  version = "1.2.60";
+  version = "1.2.58";
 
   src = fetchFromGitHub {
     owner = "kanboard";
     repo = "kanboard";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CVNWHLtBFcOvY2ZF5uRsz6Vgi00ezPhAsHT3qXkUWPA=";
+    hash = "sha256-KLuaisx2DmAl2zpSgiv+AjP36+CtnBV91U33J5q1VHg=";
   };
 
   # CVE-2026-56774 / NIXPKGS-2026-2001: scope remember-me session removal to

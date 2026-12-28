@@ -37,29 +37,17 @@
   libxcursor,
   libxrandr,
   libxi,
-  nix-update-script,
 }:
 
 let
   pname = "anomaly-hex";
-  version = "3.9.1";
+  version = "3.4.0";
 
   alsaPlugins = symlinkJoin {
     name = "anomaly-hex-alsa-plugins";
     paths = [
       "${pipewire}/lib/alsa-lib"
       "${alsa-plugins}/lib/alsa-lib"
-    ];
-  };
-
-  # Run from Linux. The darwin subpackage is evaluated for the same system, so
-  # nix-update can prefetch its zip without a Darwin builder.
-  updateScript = nix-update-script {
-    extraArgs = [
-      "--system"
-      "x86_64-linux"
-      "--subpackage"
-      "darwin"
     ];
   };
 
@@ -89,7 +77,7 @@ let
 
     src = fetchurl {
       url = "https://github.com/anomalyco/hex/releases/download/v${version}/hex-${version}-macos-arm64.zip";
-      hash = "sha256-X/EhwUOHENhYMJBMzwxxALYHrL3KBychZuYjX/JQ4nc=";
+      hash = "sha256-GrAkLcO7ARyIVokDy/Hp0wMQhnpG9RaDCYU9b4tMplA=";
     };
 
     nativeBuildInputs = [
@@ -114,7 +102,7 @@ let
       runHook postInstall
     '';
 
-    passthru = { inherit updateScript; };
+    passthru.updateScript = ./update.sh;
 
     meta = meta // {
       description = "Local-first voice dictation (prebuilt macOS app)";
@@ -131,10 +119,10 @@ let
       owner = "anomalyco";
       repo = "hex";
       tag = "v${version}";
-      hash = "sha256-/ft91arVLUUlNCcN6pXO+CSjQE9Va6NkVre3MqVfjww=";
+      hash = "sha256-SF0ZHokSzko63aoa3VvFtLhsQBg5XqZoqaG3TjMdqdw=";
     };
 
-    cargoHash = "sha256-G86V+27QEFF0TYk8Lh0DcH95N8fd8hueXxyzYeWppRI=";
+    cargoHash = "sha256-KoWOxFIrf0JlgPJoRkAH/zACMvzpkZtjRmu3UmHwAuo=";
 
     nativeBuildInputs = [
       pkg-config
@@ -170,19 +158,6 @@ let
     ];
 
     dontUseCmakeConfigure = true;
-
-    # The test suite shares process-global state, so we run it one test at a time.
-    dontUseCargoParallelTests = true;
-
-    # Rune crates read files from sibling crates of a rune checkout: rune-text
-    # embeds fonts from ../../../rune/assets and rune-paint's build script reads
-    # shaders from ../rune-render. In the vendored tree these crates are named
-    # <crate>-<version>, so add unversioned symlinks next to them.
-    postPatch = ''
-      for dir in "$cargoDepsCopy"/source-git-*/{rune,rune-render}-0.0.1; do
-        ln -sfn "$(basename "$dir")" "''${dir%-0.0.1}"
-      done
-    '';
 
     env = {
       OPENSSL_NO_VENDOR = "1";
@@ -222,11 +197,6 @@ let
             wayland
             libxkbcommon
             fontconfig
-            # Loaded with dlopen by the X11 window and its XWayland overlay
-            libxcb
-            libx11
-            libxcursor
-            libxi
             pipewire
             libva
           ]
@@ -234,7 +204,7 @@ let
         --set ALSA_PLUGIN_DIR ${alsaPlugins}
     '';
 
-    passthru = { inherit updateScript darwin; };
+    passthru.updateScript = ./update.sh;
 
     inherit meta;
   };

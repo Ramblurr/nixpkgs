@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -15,9 +14,6 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "liburing-${finalAttrs.version}";
     hash = "sha256-bSq4M28JRND4bdaIv/KXcCDB35cYM7gra1GVO3poWfc=";
   };
-
-  strictDeps = true;
-  __structuredAttrs = true;
 
   separateDebugInfo = true;
   enableParallelBuilding = true;
@@ -55,8 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
   meta = {
     description = "Userspace library for the Linux io_uring API";
     homepage = "https://github.com/axboe/liburing";
@@ -65,10 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       thoughtpolice
       nickcao
-    ];
-    pkgConfigModules = [
-      "liburing"
-      "liburing-ffi"
     ];
   };
 })

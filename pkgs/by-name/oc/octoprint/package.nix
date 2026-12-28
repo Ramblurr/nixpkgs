@@ -103,7 +103,7 @@ let
               flask-login
               flask-limiter
               frozendict
-              passlib
+              libpass
               limits
               markdown
               markupsafe

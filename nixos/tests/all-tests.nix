@@ -1036,7 +1036,7 @@ in
   lavalink = runTest ./lavalink.nix;
   leaps = runTest ./leaps.nix;
   legit = runTest ./legit.nix;
-  lemmy = import ./lemmy.nix { inherit lib runTest; };
+  lemmy = runTest ./lemmy.nix;
   lemurs = runTest ./lemurs/lemurs.nix;
   lemurs-wayland = runTest ./lemurs/lemurs-wayland.nix;
   lemurs-wayland-script = runTest ./lemurs/lemurs-wayland-script.nix;
@@ -1066,7 +1066,6 @@ in
   linkding-postgres = runTest ./web-apps/linkding-postgres.nix;
   linkwarden = runTest ./web-apps/linkwarden.nix;
   linux-builder-vz-store-gc = runTest ./linux-builder-vz-store-gc.nix;
-  lirc = runTest ./lirc.nix;
   listmonk = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./listmonk.nix { };
   litellm = runTest ./litellm.nix;
   litestream = runTest ./litestream.nix;
@@ -1116,7 +1115,6 @@ in
   mailhog = runTest ./mailhog.nix;
   mailman = runTest ./mailman.nix;
   mailpit = runTest ./mailpit.nix;
-  makima = runTest ./makima.nix;
   man = runTest ./man.nix;
   mariadb-galera = handleTest ./mysql/mariadb-galera.nix { };
   marytts = runTest ./marytts.nix;
@@ -1542,6 +1540,9 @@ in
   portunus = runTest ./portunus.nix;
   porxie = runTest ./porxie.nix;
   postfix = handleTest ./postfix.nix { };
+  postfix-raise-smtpd-tls-security-level =
+    handleTest ./postfix-raise-smtpd-tls-security-level.nix
+      { };
   postfix-tlspol = runTest ./postfix-tlspol.nix;
   postgres-websockets = runTest ./postgres-websockets.nix;
   postgresql = import ./postgresql {
@@ -1557,7 +1558,6 @@ in
   prefect = runTest ./prefect.nix;
   pretalx = runTest ./web-apps/pretalx.nix;
   pretix = runTest ./web-apps/pretix.nix;
-  printing-firefox-remote = runTest ./printing-firefox-remote.nix;
   printing-service = runTest {
     imports = [ ./printing.nix ];
     _module.args.testName = "printing-service";
@@ -2042,7 +2042,6 @@ in
   vscode-remote-ssh = handleTestOn [ "x86_64-linux" ] ./vscode-remote-ssh.nix { };
   vscodium = import ./vscodium.nix { inherit runTest; };
   vsftpd = runTest ./vsftpd.nix;
-  w3m = runTest ./w3m.nix;
   waagent = runTest ./waagent.nix;
   wakapi = runTest ./wakapi.nix;
   wanderer = runTest ./wanderer.nix;
@@ -2051,7 +2050,6 @@ in
   wastebin = runTest ./wastebin.nix;
   watchdogd = runTest ./watchdogd.nix;
   watt = runTest ./watt.nix;
-  webdav = runTest ./webdav.nix;
   webhook = runTest ./webhook.nix;
   weblate = runTest ./web-apps/weblate.nix;
   whisparr_2 = runTest {

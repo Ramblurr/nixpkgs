@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  rustPlatform,
+  rustPackages_1_100,
   fetchFromGitHub,
   pkg-config,
   sqlite,
@@ -17,7 +17,7 @@
   nix-update-script,
 }:
 
-rustPlatform.buildRustPackage (finalAttrs: {
+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cuenv";
   version = "0.94.0";
   __structuredAttrs = true;

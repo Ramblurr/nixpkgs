@@ -7,7 +7,7 @@
   # buildInputs
   libogg,
   opusfile,
-  sox_ng,
+  sox,
 
   # nativeBuildInputs
   makeWrapper,
@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
   buildInputs = [
     libogg
     opusfile
-    sox_ng
+    sox
   ];
 
   nativeBuildInputs = [
@@ -69,7 +69,7 @@ buildGoModule (finalAttrs: {
 
   postInstall = ''
     wrapProgram "$out"/bin/vors-client \
-        --prefix PATH : ${lib.makeBinPath [ sox_ng ]}
+        --prefix PATH : ${lib.makeBinPath [ sox ]}
   '';
 
   enableParallelBuilding = true;

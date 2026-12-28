@@ -58,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
     # The install script assumes this path is relative to CMAKE_INSTALL_PREFIX
     "-DCMAKE_INSTALL_LIBDIR=lib"
     (cmakeBool "NEO_LEGACY_PLATFORMS_SUPPORT" true)
-    (cmakeBool "NEO_DISABLE_LD_GOLD" true)
   ];
 
   outputs = [

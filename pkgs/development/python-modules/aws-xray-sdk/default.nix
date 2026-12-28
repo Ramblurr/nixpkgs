@@ -11,7 +11,7 @@
   pymysql,
   pytest-asyncio_0,
   pynamodb,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   requests,
   setuptools,
   sqlalchemy,
@@ -48,7 +48,7 @@ buildPythonPackage rec {
     pymysql
     pynamodb
     pytest-asyncio_0
-    pytest9_1CheckHook
+    pytestCheckHook
     sqlalchemy
     webtest
   ];

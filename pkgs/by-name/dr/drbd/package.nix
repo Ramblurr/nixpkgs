@@ -3,7 +3,7 @@
   stdenv,
   docbook_xml_dtd_44,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   asciidoctor,
   fetchurl,
   flex,
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     flex
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
     asciidoctor
     keyutils
     udevCheckHook

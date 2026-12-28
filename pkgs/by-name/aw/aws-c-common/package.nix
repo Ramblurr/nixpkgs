@@ -9,18 +9,16 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "aws-c-common";
   # nixpkgs-update: no auto update
-  version = "1.0.7";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "awslabs";
     repo = "aws-c-common";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-TuTqEzF+YhxHPVOkmP1avEt7pUw2Frnpp8jqoXgaQCs=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-m3CZwGUDnI+DIrxMPGpjVszZ0UI2aSQ18afbscafW6o=";
   };
 
   nativeBuildInputs = [ cmake ];
-
-  strictDeps = true;
 
   cmakeFlags = [
     "-DBUILD_SHARED_LIBS=ON"
@@ -55,8 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     inherit nix;
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "AWS SDK for C common core";

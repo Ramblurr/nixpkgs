@@ -8,10 +8,9 @@
   python-dateutil,
   requests,
   setuptools,
-  six,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "adal";
   version = "1.2.7";
   pyproject = true;
@@ -19,9 +18,13 @@ buildPythonPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "AzureAD";
     repo = "azure-activedirectory-library-for-python";
-    tag = finalAttrs.version;
+    rev = version;
     hash = "sha256-HE8/P0aohoZNeMdcQVKdz6M31FMrjsd7oVytiaD0idI=";
   };
+
+  postPatch = ''
+    sed -i '/cryptography/d' setup.py
+  '';
 
   build-system = [ setuptools ];
 
@@ -31,18 +34,9 @@ buildPythonPackage (finalAttrs: {
     requests
   ];
 
-  pythonRelaxDeps = [
-    "python-dateutil"
-  ];
-
-  pythonRemoveDeps = [
-    "cryptography"
-  ];
-
   nativeCheckInputs = [
     httpretty
     pytestCheckHook
-    six
   ];
 
   disabledTests = [
@@ -58,4 +52,4 @@ buildPythonPackage (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = [ ];
   };
-})
+}

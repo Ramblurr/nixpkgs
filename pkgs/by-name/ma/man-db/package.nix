@@ -13,7 +13,6 @@
   libiconv,
   libiconvReal,
   libpipeline,
-  libseccomp,
   libtool,
   makeWrapper,
   nix-update-script,
@@ -30,13 +29,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "man-db";
-  version = "2.13.3";
+  version = "2.13.1";
 
   src = fetchFromGitLab {
     owner = "man-db";
     repo = "man-db";
     tag = finalAttrs.version;
-    hash = "sha256-D1exPmBR/EOxOxrZ3g2FLnvvGJkn9RashixddqWKgfM=";
+    hash = "sha256-o85IJCsP5NA4AUhr6SNLOSnAoIEWoEejVG8w08jfyqQ=";
   };
 
   outputs = [
@@ -60,10 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libpipeline
     gdbm
-    groff # (Yes, 'groff' is both native and build input)
+    groff
     libiconv'
-  ]
-  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libseccomp) [ libseccomp ];
+  ]; # (Yes, 'groff' is both native and build input)
   nativeCheckInputs = [ libiconv' ]; # for 'iconv' binary; make very sure it matches buildinput libiconv
 
   patches = [

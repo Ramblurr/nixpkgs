@@ -12,32 +12,25 @@
   pyopenssl,
   python-dateutil,
   pytz,
-  six,
   urllib3,
   setuptools,
 }:
 
 buildPythonPackage rec {
   pname = "oci";
-  version = "2.195.1";
+  version = "2.192.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "oracle";
     repo = "oci-python-sdk";
     tag = "v${version}";
-    hash = "sha256-o40zem+rksQyZCK4XnQ0PLMSZiRI2mILg9wQkjB7KJY=";
+    hash = "sha256-fHs86ecOIvAwHldU8JjTICgzVFv2eIbv4lgLY4R2miU=";
   };
-
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "setuptools>=78.1.1,<84" setuptools
-  '';
 
   pythonRelaxDeps = [
     "cryptography"
     "pyOpenSSL"
-    "python-dateutil"
     "urllib3"
   ];
 
@@ -54,7 +47,6 @@ buildPythonPackage rec {
     pyopenssl
     python-dateutil
     pytz
-    six
     urllib3
   ];
 

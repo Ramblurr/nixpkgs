@@ -6,7 +6,7 @@
   fetchpatch,
   pytest-aiohttp,
   pytest-asyncio_0,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   setuptools,
   webtest,
 }:
@@ -47,7 +47,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     pytest-asyncio_0
     pytest-aiohttp
-    pytest9_1CheckHook
+    pytestCheckHook
   ];
 
   pythonImportsCheck = [ "webtest_aiohttp" ];

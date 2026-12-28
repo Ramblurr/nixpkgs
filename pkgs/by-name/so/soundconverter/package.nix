@@ -45,7 +45,7 @@ python3Packages.buildPythonApplication rec {
 
   dependencies = with python3Packages; [
     gst-python
-    python-distutils-extra
+    distutils-extra
     setuptools
     pygobject3
   ];

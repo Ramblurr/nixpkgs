@@ -8,7 +8,7 @@
   pytest-asyncio,
   pytest-cov-stub,
   pytest-freezer,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   syrupy,
   uv-build,
   yarl,
@@ -44,7 +44,7 @@ buildPythonPackage rec {
     pytest-asyncio
     pytest-cov-stub
     pytest-freezer
-    pytest9_1CheckHook
+    pytestCheckHook
     syrupy
   ];
 

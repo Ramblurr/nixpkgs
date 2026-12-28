@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-socks";
-  version = "3.2.2";
+  version = "3.1.1";
   pyproject = true;
 
   __darwinAllowLocalNetworking = true;
@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
     owner = "romis2012";
     repo = "python-socks";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2ST8MjpY6GvbvwmYEOaB7981Hs+rLtwdZCieTIu5e5A=";
+    hash = "sha256-4+3z/n8DTVRK0/f/MNy8gvnRwA69WwPvLSCFEN/dOvk=";
   };
 
   build-system = [ setuptools ];

@@ -44,8 +44,6 @@ buildGoModule (finalAttrs: {
     installShellCompletion --bash hetzner-kube
   '';
 
-  __structuredAttrs = true;
-
   meta = {
     description = "CLI tool for provisioning Kubernetes clusters on Hetzner Cloud";
     mainProgram = "hetzner-kube";

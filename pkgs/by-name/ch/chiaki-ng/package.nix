@@ -11,7 +11,7 @@
   SDL2,
   libevdev,
   udev,
-  curl,
+  curlFull,
   hidapi,
   json_c,
   fftw,
@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.qtwebengine
     protobuf
     SDL2
-    curl
+    curlFull
     hidapi
     json_c
     fftw

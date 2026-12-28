@@ -15,7 +15,7 @@
   gtk-doc,
   libxml2,
   libxslt,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_42,
   docbook_xml_dtd_43,
   gperf,
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk-doc
     libxml2
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
     docbook_xml_dtd_42
     docbook_xml_dtd_43
   ];

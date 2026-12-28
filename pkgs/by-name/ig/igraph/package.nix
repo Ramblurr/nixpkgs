@@ -13,7 +13,7 @@
   libxml2,
   libxslt,
   docbook_xml_dtd_43,
-  docbook-xsl-nons,
+  docbook_xsl,
   llvmPackages,
   pkg-config,
   plfit,
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     libxslt
     docbook_xml_dtd_43
-    docbook-xsl-nons
+    docbook_xsl
     pkg-config
     python3
     source-highlight

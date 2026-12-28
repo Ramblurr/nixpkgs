@@ -61,12 +61,7 @@ let
 
         configurePlatforms = [ ];
 
-        makeFlags = [
-          "dictdir=$(out)/lib/aspell"
-          "datadir=$(out)/lib/aspell"
-        ];
-
-        __structuredAttrs = true;
+        preBuild = "makeFlagsArray=(dictdir=$out/lib/aspell datadir=$out/lib/aspell)";
 
         meta = {
           description = "Aspell dictionary for ${fullName}";

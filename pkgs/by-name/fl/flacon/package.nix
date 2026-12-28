@@ -15,7 +15,7 @@
   wavpack,
   vorbisgain,
   monkeys-audio,
-  sox_ng,
+  sox,
   gtk3,
   qt6,
   ttaenc,
@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
       wavpack
       monkeys-audio
       vorbisgain
-      sox_ng
+      sox
     ]
     ++ lib.optional withFaac faac
   );

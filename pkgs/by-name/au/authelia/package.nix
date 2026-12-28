@@ -96,8 +96,6 @@ buildGoModule (finalAttrs: {
     tests = { inherit (nixosTests) authelia; };
   };
 
-  __structuredAttrs = true;
-
   meta = {
     homepage = "https://www.authelia.com/";
     changelog = "https://github.com/authelia/authelia/releases/tag/v${finalAttrs.version}";

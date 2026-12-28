@@ -73,9 +73,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "nototools" ];
 
-  # Python project is called notofonttools
-  dontCheckPythonMetadata = true;
-
   meta = {
     description = "Noto fonts support tools and scripts plus web site generation";
     homepage = "https://github.com/notofonts/nototools";

@@ -7,7 +7,7 @@
   flex,
   bison,
   xmlto,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_44,
   swig,
   perl,
@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     swig
     xmlto
     docbook_xml_dtd_44
-    docbook-xsl-nons
+    docbook_xsl
     python3
     perl
     udevCheckHook

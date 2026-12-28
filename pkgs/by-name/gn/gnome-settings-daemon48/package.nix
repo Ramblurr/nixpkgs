@@ -31,7 +31,7 @@
   networkmanager,
   gnome-desktop,
   geocode-glib_2,
-  docbook-xsl-nons,
+  docbook_xsl,
   wrapGAppsHook3,
   python3,
   tzdata,
@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     libxml2
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
     wrapGAppsHook3
     python3
     udevCheckHook

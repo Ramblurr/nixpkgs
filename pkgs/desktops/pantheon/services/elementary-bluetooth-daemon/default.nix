@@ -6,22 +6,21 @@
   ninja,
   pkg-config,
   vala,
-  wrapGAppsHook4,
-  granite7,
-  gtk4,
-  systemdLibs,
+  wrapGAppsHook3,
+  granite,
+  gtk3,
   nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "elementary-bluetooth-daemon";
-  version = "8.0.0";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "bluetooth-daemon";
     rev = finalAttrs.version;
-    hash = "sha256-pTUBn6rBn0wdvdPckGjCf5QtTWUNcr9qAGxf7ofgMa4=";
+    hash = "sha256-Qr4hg2OY7l/LpGB+/yfIXCnjCXsjQLFZX9f4CoYRtLo=";
   };
 
   nativeBuildInputs = [
@@ -29,13 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     pkg-config
     vala
-    wrapGAppsHook4
+    wrapGAppsHook3
   ];
 
   buildInputs = [
-    granite7
-    gtk4
-    systemdLibs
+    granite
+    gtk3
   ];
 
   passthru = {

@@ -22,11 +22,7 @@ buildPythonPackage rec {
 
   build-system = [ hatchling ];
 
-  pythonRelaxDeps = [
-    "pycryptodomex"
-  ];
-
-  dependencies = [
+  propagatedBuildInputs = [
     pysnmp-pysmi
     pysnmp-pyasn1
     pycryptodomex

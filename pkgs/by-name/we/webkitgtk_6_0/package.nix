@@ -38,6 +38,7 @@
   icu,
   libsysprof-capture,
   libpthread-stubs,
+  nettle,
   libtasn1,
   p11-kit,
   libedit,
@@ -175,6 +176,7 @@ clangStdenv.mkDerivation (finalAttrs: {
     libxml2
     libxslt
     libbacktrace
+    nettle
     p11-kit
     sqlite
   ]

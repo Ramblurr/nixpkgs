@@ -6,7 +6,6 @@
 
   # build-system
   flit-scm,
-  flit-core_3,
   wheel,
 
   # dependencies
@@ -38,7 +37,6 @@ buildPythonPackage rec {
   ];
 
   nativeBuildInputs = [
-    flit-core_3
     flit-scm
     wheel
   ];

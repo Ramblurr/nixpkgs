@@ -18,7 +18,7 @@ let
     ];
     rss = [ curl ];
     mediainfo = [ mediainfo ];
-    spectrogram = [ sox_ng ];
+    spectrogram = [ sox ];
     screenshots = [ ffmpeg ];
   };
 

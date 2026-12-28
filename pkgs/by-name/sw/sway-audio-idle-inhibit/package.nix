@@ -7,7 +7,7 @@
   nix-update-script,
   pkg-config,
   stdenv,
-  systemdLibs,
+  systemdMinimal,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libpulseaudio
-    systemdLibs
+    systemdMinimal
   ];
 
   passthru.updateScript = nix-update-script { };

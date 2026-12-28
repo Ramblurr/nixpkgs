@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core_3,
+  flit-core,
 }:
 
 buildPythonPackage {
@@ -17,7 +17,7 @@ buildPythonPackage {
     hash = "sha256-RgTs17TxLhmexkWjPTWMcERVrmPkhMZfVL195JVToU0=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   # Circular dependency with aocd
 

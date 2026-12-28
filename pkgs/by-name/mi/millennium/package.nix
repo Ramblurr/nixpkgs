@@ -12,6 +12,7 @@
   lib,
   stdenvNoCC,
   stdenv,
+  pkgsi686Linux,
   libx11,
   libxi,
   libxtst,
@@ -29,7 +30,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "millennium";
-  version = "3.8.0";
+  version = "3.7.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -38,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "SteamClientHomebrew";
     repo = "Millennium";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SOkDlY1MXYbGr9AWO0iB3zcxl4SJ6w4A8kuIazCVMMY=";
+    hash = "sha256-W7QYDRVxsAAxHIDlwDmDrpIiS3jAGiDT52vkL9Ji1pY=";
   };
 
   nativeBuildInputs = [
@@ -68,26 +69,29 @@ stdenv.mkDerivation (finalAttrs: {
       bun
     ];
 
-    dontFixup = true;
-
     buildPhase = ''
       bun install  --frozen-lockfile \
         --ignore-scripts \
         --no-progress \
-        --linker=hoisted \
-        --os=linux \
-        --cpu=x64
+        --os="*" \
+        --cpu="*"
+
+      (cd ttc && bun node_modules/.bin/rollup -c)
     '';
 
     installPhase = ''
-      mkdir -p $out/src/typescript
-      find . -name node_modules -type d -prune \
-        -exec cp -r --parents -t $out/src/typescript {} +
+      mkdir -p $out
+      for dir in "./." "ttc"  "sdk" "frontend"; do
+          mkdir -p "$out/src/typescript/$dir"
+          cp -r "$dir/node_modules" "$out/src/typescript/$dir/node_modules"
+      done
+
+      cp -r "ttc/dist" "$out/src/typescript/ttc/dist"
     '';
 
     outputHashMode = "recursive";
     outputHashAlgo = "sha256";
-    outputHash = "sha256-YcjAZViriKVFePLq8BTdsdCnWxVlJpRW3CJlUJoki+g=";
+    outputHash = "sha256-HrgEEmrBjirAkOv6v2qe3XWsNlNuCUOTbOkUfUuCRP4=";
   };
 
   cargoRoot = "src/instrumentation/loopback";
@@ -119,8 +123,9 @@ stdenv.mkDerivation (finalAttrs: {
                    '#define MILLENNIUM_DEFAULT_LIBRARY_DIR "${placeholder "out"}/lib"'
 
      cp -r ${finalAttrs.typescript-deps}/src .
+     chmod -R u+w src/typescript/ttc/dist
 
-     patchShebangs src/typescript/node_modules src/typescript/ttc/node_modules
+     patchShebangs src/typescript/node_modules
      for dir in "ttc/" "sdk/" "frontend/"; do
          (cd "src/typescript/$dir" && bun run build)
      done

@@ -69,13 +69,13 @@ assert libraqmSupport -> freetypeSupport;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "imagemagick";
-  version = "7.1.2-38";
+  version = "7.1.2-37";
 
   src = fetchFromGitHub {
     owner = "ImageMagick";
     repo = "ImageMagick";
     tag = finalAttrs.version;
-    hash = "sha256-pmVlfiIUVwFRDA8/H8aXTsErP31rlmjiv1QTJkbVH0E=";
+    hash = "sha256-pHnh/LzyxTYIkvrBu4L4ZsnWA1ZmnSPNyVjNYSvwLas=";
   };
 
   outputs = [

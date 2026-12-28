@@ -1,7 +1,7 @@
 {
   lib,
   fetchFromGitLab,
-  nettle_3,
+  nettle,
   nix-update-script,
   installShellFiles,
   rustPlatform,
@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    nettle_3
+    nettle
     sqlite
   ];
 

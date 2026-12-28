@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   nix-update-script,
-  flit-core_3,
+  flit-core,
 }:
 
 buildPythonPackage {
@@ -18,7 +18,7 @@ buildPythonPackage {
     hash = "sha256-TzhiZ4LCFZX75h3YRrEFO5kRVc5VwTOJd+1VFW3LsaQ=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   doCheck = false; # no tests
 

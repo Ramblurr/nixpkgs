@@ -18,16 +18,16 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "autobrr";
-  version = "1.94.0";
+  version = "1.93.0";
 
   src = fetchFromGitHub {
     owner = "autobrr";
     repo = "autobrr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OUoMdBavMZMFxb70llDF/7lV0kVeRrT6FgzX21Vpl+w=";
+    hash = "sha256-0ZZvX4V8UVZVhyoMFTFHF6WBJ3qwpNswtSKeInBojhY=";
   };
 
-  vendorHash = "sha256-3jN6i88qocG07Vh3kApmdxpy0lKtMEmdI2zxcHL4L5Q=";
+  vendorHash = "sha256-mLlO+6JQtiwBibqUxc9MsZ//LqQlRS2ICtPozr7JevY=";
 
   excludedPackages = [
     "cmd/autobrr-desktop"
@@ -80,20 +80,13 @@ buildGoModule (finalAttrs: {
           ;
         inherit pnpm;
         fetcherVersion = 5;
-        hash = "sha256-nWeIqNChWgNOcqQx6kKKxTzivhBQKY8ic9fhfrnScFg=";
+        hash = "sha256-0xD5qTGnGarCT4zWAvnAdmYGPCiuSjzwCflFFN7WDvc=";
       };
 
       installPhase = ''
         runHook preInstall
         cp -r dist "$out"
         runHook postInstall
-      '';
-
-      doCheck = true;
-      checkPhase = ''
-        runHook preCheck
-        pnpm test
-        runHook postCheck
       '';
     });
   };

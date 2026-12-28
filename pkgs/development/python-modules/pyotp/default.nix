@@ -4,20 +4,19 @@
   fetchFromGitHub,
   hatch-vcs,
   hatchling,
-  home-assistant,
   unittestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyotp";
-  version = "2.12.5";
+  version = "2.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyauth";
     repo = "pyotp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6uKuPLQmcm0AUdtrelF0GwrzCR7YpOWXVf2ozcYwPWw=";
+    hash = "sha256-Ol7I3bj2bffKnO0r4VBOy/NvvK4pKbIul4FFlmF+wQU=";
   };
 
   build-system = [
@@ -28,10 +27,6 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [ unittestCheckHook ];
 
   pythonImportsCheck = [ "pyotp" ];
-
-  passthru.tests = {
-    home-assistant = home-assistant.tests.components.otp;
-  };
 
   meta = {
     changelog = "https://github.com/pyauth/pyotp/blob/v${finalAttrs.version}/Changes.rst";

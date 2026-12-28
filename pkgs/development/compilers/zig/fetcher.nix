@@ -1,58 +1,41 @@
 {
   lib,
   zig,
-  stdenvNoCC,
+  runCommand,
 }:
-lib.extendMkDerivation {
-  constructDrv = stdenvNoCC.mkDerivation;
+{
+  pname,
+  version,
+  name ? "${pname}-${version}",
+  src,
+  fetchAll ? false,
+  hash ? lib.fakeHash,
+}:
+runCommand "${name}-zig-deps"
+  {
+    inherit src fetchAll;
 
-  excludeDrvArgNames = [
-    "hash"
-    "fetchAll"
-  ];
+    nativeBuildInputs = [ zig ];
 
-  extendDrvArgs =
-    finalAttrs:
-    {
-      pname,
-      version,
-      name ? "${pname}-${version}",
-      fetchAll ? false,
-      hash ? lib.fakeHash,
-      nativeBuildInputs ? [ ],
-      ...
-    }:
-    {
-      name = "${name}-zig-deps";
+    outputHashAlgo = if hash == "" then "sha256" else null;
+    outputHashMode = "recursive";
+    outputHash = hash;
+  }
+  (
+    ''
+      export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
+    ''
+    # work around: https://codeberg.org/ziglang/zig/issues/31964 and https://codeberg.org/ziglang/zig/issues/35264
+    # fixes builds for zig 0.16.0
+    + lib.optionalString (
+      lib.versions.majorMinor zig.version == "0.16"
+    ) "mkdir -p $ZIG_GLOBAL_CACHE_DIR/tmp\n"
+    + ''
+      runHook unpackPhase
 
-      nativeBuildInputs = [ zig ] ++ nativeBuildInputs;
+      cd $sourceRoot
+      zig build --fetch''${fetchAll:+=all}
 
-      outputHashMode = "recursive";
-      outputHash = if hash == "" then lib.fakeHash else hash;
-
-      dontConfigure = true;
-      dontFixup = true;
-
-      buildPhase = ''
-        runHook preBuild
-
-        export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
-
-        # work around: https://codeberg.org/ziglang/zig/issues/31964 and https://codeberg.org/ziglang/zig/issues/35264
-        # fixes builds for zig 0.16.0
-        ${lib.optionalString (lib.versions.majorMinor zig.version == "0.16") ''
-          mkdir -p "$ZIG_GLOBAL_CACHE_DIR/tmp"
-        ''}
-
-        zig build --fetch${lib.optionalString fetchAll "=all"}
-
-        runHook postBuild
-      '';
-
-      installPhase = ''
-        runHook preInstall
-        mv "$ZIG_GLOBAL_CACHE_DIR/p" "$out"
-        runHook postInstall
-      '';
-    };
-}
+      mv $ZIG_GLOBAL_CACHE_DIR/p $out
+    ''
+  )

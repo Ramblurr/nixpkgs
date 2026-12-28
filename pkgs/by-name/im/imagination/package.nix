@@ -3,14 +3,14 @@
   stdenv,
   fetchurl,
   autoreconfHook,
-  docbook-xsl-nons,
+  docbook_xsl,
   ffmpeg-full,
   glib,
   gtk3,
   intltool,
   libxslt,
   pkg-config,
-  sox_ng,
+  sox,
   wrapGAppsHook3,
 }:
 
@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     autoreconfHook
-    docbook-xsl-nons
+    docbook_xsl
     intltool
     libxslt
     pkg-config
@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     ffmpeg-full
     glib
     gtk3
-    sox_ng
+    sox
   ];
 
   preBuild = ''
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
        --prefix PATH : "${
          lib.makeBinPath [
            ffmpeg-full
-           sox_ng
+           sox
          ]
        }"
     )

@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core_3,
+  flit-core,
   sphinx,
 }:
 
@@ -18,9 +18,9 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-aHsTdCVu/e9uaM4ayOfY3IBjjivZwDiHoWA0W2vyvNA=";
   };
 
-  build-system = [ flit-core_3 ];
+  nativeBuildInputs = [ flit-core ];
 
-  dependencies = [ sphinx ];
+  propagatedBuildInputs = [ sphinx ];
 
   # no tests, see https://github.com/pradyunsg/sphinx-inline-tabs/issues/6
   doCheck = false;

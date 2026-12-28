@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru = {
-    updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
+    updateScript = nix-update-script { };
     tests = {
       cross =
         let

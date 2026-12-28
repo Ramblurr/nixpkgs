@@ -7,7 +7,7 @@
   gtk3,
   gobject-introspection,
   copyDesktopItems,
-  sox_ng,
+  sox,
   pulseaudio,
 }:
 
@@ -38,7 +38,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   buildInputs = [
     gtk3
-    sox_ng
+    sox
   ];
 
   dontWrapGApps = true;
@@ -46,7 +46,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     makeWrapperArgs+=(
       '--prefix' 'PATH' ':' '${
         lib.makeBinPath [
-          sox_ng
+          sox
           pulseaudio
         ]
       }'

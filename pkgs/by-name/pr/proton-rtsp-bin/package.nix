@@ -40,8 +40,5 @@ mkProtonBinDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       mistyttm
     ];
-    teams = with lib.teams; [
-      xr
-    ];
   };
 })

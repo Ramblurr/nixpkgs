@@ -581,7 +581,6 @@ in
           Type = "dbus";
           ExecStart = "${cfg.package}/sbin/avahi-daemon --syslog -f ${avahiDaemonConf} ${lib.optionalString cfg.debug "--debug"}";
           ConfigurationDirectory = "avahi/services";
-          ReadWritePaths = [ "/run/avahi-daemon" ];
 
           # Hardening
           CapabilityBoundingSet = [

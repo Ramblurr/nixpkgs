@@ -19,7 +19,6 @@
   libgcrypt,
   libkrb5,
   libgbm,
-  nettle_3,
   nss,
   libxdamage,
   libssh2,
@@ -60,7 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
     libgcrypt
     libkrb5
     libgbm
-    nettle_3
     nss
     libxdamage
   ];

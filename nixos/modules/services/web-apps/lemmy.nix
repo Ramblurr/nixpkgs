@@ -246,45 +246,42 @@ in
 
       services.nginx = lib.mkIf cfg.nginx.enable {
         enable = lib.mkDefault true;
-        virtualHosts."${cfg.settings.hostname}" =
+        virtualHosts."${cfg.settings.hostname}".locations =
           let
             ui = "http://127.0.0.1:${toString cfg.ui.port}";
             backend = "http://127.0.0.1:${toString cfg.settings.port}";
           in
           {
-            # mixed frontend and backend requests, based on the request headers
-            extraConfig = ''
-              set $lemmy_proxypass "${ui}";
-              if ($http_accept = "application/activity+json") {
-                set $lemmy_proxypass "${backend}";
-              }
-              if ($http_accept = "application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\"") {
-                set $lemmy_proxypass "${backend}";
-              }
-              if ($request_method = POST) {
-                set $lemmy_proxypass "${backend}";
-              }
-            '';
-            locations = {
-              "~ ^/(api|pictrs|feeds|nodeinfo|.well-known)" = {
-                # backend requests
-                proxyPass = backend;
-                proxyWebsockets = true;
-                recommendedProxySettings = true;
-              };
-              "/" = {
-                extraConfig = ''
-                  # Cuts off the trailing slash on URLs to make them valid
-                  rewrite ^(.+)/+$ $1 permanent;
+            "~ ^/(api|pictrs|feeds|nodeinfo|.well-known)" = {
+              # backend requests
+              proxyPass = backend;
+              proxyWebsockets = true;
+              recommendedProxySettings = true;
+            };
+            "/" = {
+              # mixed frontend and backend requests, based on the request headers
+              extraConfig = ''
+                set $proxpass "${ui}";
+                if ($http_accept = "application/activity+json") {
+                  set $proxpass "${backend}";
+                }
+                if ($http_accept = "application/ld+json; profile=\"https://www.w3.org/ns/activitystreams\"") {
+                  set $proxpass "${backend}";
+                }
+                if ($request_method = POST) {
+                  set $proxpass "${backend}";
+                }
 
-                  proxy_pass $lemmy_proxypass;
-                  # Proxied `Host` header is required to validate ActivityPub HTTP signatures for incoming events.
-                  # The other headers are optional, for the sake of better log data.
-                  proxy_set_header X-Real-IP $remote_addr;
-                  proxy_set_header Host $host;
-                  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-                '';
-              };
+                # Cuts off the trailing slash on URLs to make them valid
+                rewrite ^(.+)/+$ $1 permanent;
+
+                proxy_pass $proxpass;
+                # Proxied `Host` header is required to validate ActivityPub HTTP signatures for incoming events.
+                # The other headers are optional, for the sake of better log data.
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header Host $host;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+              '';
             };
           };
       };

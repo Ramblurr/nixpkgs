@@ -2,7 +2,7 @@
   lib,
   stdenv,
   buildPackages,
-  docbook-xsl-nons,
+  docbook_xsl,
   fetchFromGitHub,
   glib,
   gobject-introspection,
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    docbook-xsl-nons
+    docbook_xsl
     gobject-introspection
     gtk-doc
     meson

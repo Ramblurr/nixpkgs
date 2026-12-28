@@ -33,13 +33,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "emilua";
-  version = "0.12.5";
+  version = "0.12.2";
 
   src = fetchFromGitLab {
     owner = "emilua";
     repo = "emilua";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZRy4kQQhZDA0UfdRnChUDOauHpPy5Yx/C8lapCqsCi8=";
+    hash = "sha256-OrgHBDuPBqqo2enaiuhrFPRK06LsEo1xuQLKOHpHZDI=";
   };
 
   propagatedBuildInputs = [

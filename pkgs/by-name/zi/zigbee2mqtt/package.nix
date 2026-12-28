@@ -7,10 +7,10 @@
   pnpm_10,
   fetchPnpmDeps,
   pnpmConfigHook,
-  systemdLibs,
+  systemdMinimal,
   nixosTests,
   nix-update-script,
-  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "zigbee2mqtt";
@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = lib.optionals withSystemd [
-    systemdLibs
+    systemdMinimal
   ];
 
   buildPhase = ''

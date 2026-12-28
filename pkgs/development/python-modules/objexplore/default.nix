@@ -2,23 +2,25 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  hatchling,
+  setuptools,
   blessed,
   rich,
   pytestCheckHook,
   pandas,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage {
   pname = "objexplore";
-  version = "1.7.0";
+  version = "1.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kylepollina";
     repo = "objexplore";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-dd4ByjSKikYQuegM0VBECzq87Wi1a5IH3PS3AX4dxVQ=";
+    # tags for >1.5.4 are not availables on github
+    # see: https://github.com/kylepollina/objexplore/issues/25
+    rev = "3c2196d26e5a873eed0a694cddca66352ea7c81e";
+    hash = "sha256-BgeuRRuvbB4p99mwCjNxm3hYEZuGua8x2GdoVssQ7eI=";
   };
 
   pythonRelaxDeps = [
@@ -26,7 +28,7 @@ buildPythonPackage (finalAttrs: {
     "rich"
   ];
 
-  build-system = [ hatchling ];
+  build-system = [ setuptools ];
 
   dependencies = [
     blessed
@@ -52,7 +54,6 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Terminal UI to interactively inspect and explore Python objects";
-    changelog = "https://github.com/kylepollina/objexplore/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     homepage = "https://github.com/kylepollina/objexplore";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
@@ -60,4 +61,4 @@ buildPythonPackage (finalAttrs: {
       sigmanificient
     ];
   };
-})
+}

@@ -4,7 +4,7 @@
   fetchFromGitHub,
 
   # build-system
-  flit-core_3,
+  flit-core,
 
   # tests
   pytestCheckHook,
@@ -24,7 +24,7 @@ buildPythonPackage rec {
     hash = "sha256-A6lESmVogypit0SDeG4g9axn3+welSqTt1A17BNLmvU=";
   };
 
-  nativeBuildInputs = [ flit-core_3 ];
+  nativeBuildInputs = [ flit-core ];
 
   nativeCheckInputs = [
     pytestCheckHook

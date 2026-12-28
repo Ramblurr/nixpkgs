@@ -82,10 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/flamingspaz/framework-settings";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [
-      LRFLEW
-      nolith
-    ];
   }
   // lib.optionalAttrs withGui {
     mainProgram = "framework-settings";

@@ -17,7 +17,7 @@
   which,
   expat,
   libxslt,
-  docbook-xsl-nons,
+  docbook_xsl,
   util-linux,
   mdadm,
   libgudev,
@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     docbook_xml_dtd_412
     docbook_xml_dtd_43
-    docbook-xsl-nons
+    docbook_xsl
     udevCheckHook
   ];
 

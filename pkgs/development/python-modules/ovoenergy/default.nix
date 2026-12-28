@@ -10,24 +10,22 @@
   typer,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "ovoenergy";
-  version = "3.0.3";
+  version = "3.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "timmo001";
     repo = "ovoenergy";
-    tag = finalAttrs.version;
-    hash = "sha256-xtqIrhJJ1Zuhva/AQ7B05rtYGqx+ohAXVONolWqwNzY=";
+    tag = version;
+    hash = "sha256-oWJxpiC83C/ghs/Ik8+DrPWtP/j5jWEZ3+9Nqg4ARKU=";
   };
 
   postPatch = ''
     substituteInPlace setup.py \
       --replace-fail .dev0 ""
   '';
-
-  pythonRelaxDeps = [ "typer" ];
 
   build-system = [
     incremental
@@ -51,8 +49,8 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Python client for getting data from OVO's API";
     homepage = "https://github.com/timmo001/ovoenergy";
-    changelog = "https://github.com/timmo001/ovoenergy/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/timmo001/ovoenergy/releases/tag/${src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };
-})
+}

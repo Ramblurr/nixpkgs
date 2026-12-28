@@ -1,7 +1,8 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
+  pythonAtLeast,
   stdenv,
 
   # sets various thread limit env vars for packages
@@ -15,9 +16,7 @@
   # build-system
   setuptools,
 
-  # dependencies
-  cloudpickle,
-
+  # propagates (optional, but unspecified)
   # https://github.com/joblib/joblib#dependencies
   lz4,
   psutil,
@@ -27,22 +26,19 @@
   threadpoolctl,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "joblib";
-  version = "1.6.0";
+  version = "1.5.3";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "joblib";
-    repo = "joblib";
-    tag = finalAttrs.version;
-    hash = "sha256-z8zXp6fDz7BMraQiN/6OJUayc5ONNzieutFrjvauYQA=";
+  src = fetchPypi {
+    inherit pname version;
+    hash = "sha256-hWGjJp5oARBoY/0NbYS7c3vp52MeM6rtP7nOWVNojaM=";
   };
 
-  build-system = [ setuptools ];
+  nativeBuildInputs = [ setuptools ];
 
-  dependencies = [
-    cloudpickle
+  propagatedBuildInputs = [
     lz4
     psutil
   ];
@@ -73,12 +69,10 @@ buildPythonPackage (finalAttrs: {
   ];
 
   meta = {
-    changelog = "https://github.com/joblib/joblib/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/joblib/joblib/releases/tag/${version}";
     description = "Lightweight pipelining: using Python functions as pipeline jobs";
     homepage = "https://joblib.readthedocs.io/";
     license = lib.licenses.bsd3;
-    maintainers = [
-      lib.maintainers.Filippo-Galli
-    ];
+    maintainers = [ ];
   };
-})
+}

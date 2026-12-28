@@ -1,11 +1,9 @@
 {
   lib,
-  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
 
   # build-system
-  hatch-fancy-pypi-readme,
   hatch-vcs,
   hatchling,
 
@@ -21,18 +19,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-discovery";
-  version = "1.9.0";
+  version = "1.6.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "python-discovery";
     tag = finalAttrs.version;
-    hash = "sha256-pbBtcNLlBBc5DoseD1sMkNfvNjFy/rvihPfOp1xceXg=";
+    hash = "sha256-9CHK00PQ1x5L1OntVTSCmq08zFIR9FhHwEI+3jUobL4=";
   };
 
   build-system = [
-    hatch-fancy-pypi-readme
     hatch-vcs
     hatchling
   ];
@@ -49,15 +46,6 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
     vermin
   ];
-
-  disabledTests =
-    if stdenv.hostPlatform.isDarwin then
-      [
-        # PermissionError: [Errno 13] Permission denied
-        "test_shim_unsearchable_directory_is_skipped"
-      ]
-    else
-      null;
 
   meta = {
     description = "Python interpreter discovery";

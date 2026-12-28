@@ -20,10 +20,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/src/git/";
 
-  nativeBuildInputs = with python3Packages; [
-    pyprojectVersionPatchHook
-  ];
-
   build-system = with python3Packages; [
     hatchling
   ];

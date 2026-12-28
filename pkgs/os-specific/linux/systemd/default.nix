@@ -181,7 +181,7 @@
   pname ? "systemd",
 
   libxslt,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_42,
   docbook_xml_dtd_45,
   withLogTrace ? false,
@@ -319,7 +319,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withMan [
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
     docbook_xml_dtd_42
     docbook_xml_dtd_45
   ]

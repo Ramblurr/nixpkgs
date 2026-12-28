@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  flit-core_3,
+  flit-core,
   freezegun,
   pytestCheckHook,
 }:
@@ -17,7 +17,7 @@ buildPythonPackage rec {
     hash = "sha256-4AUMC32h7qU/+vFJwM+7XG4uK2nEvvIsgfputz5fYXM=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   nativeCheckInputs = [
     freezegun

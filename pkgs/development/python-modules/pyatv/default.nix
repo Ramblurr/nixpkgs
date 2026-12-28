@@ -16,7 +16,8 @@
   pytest-asyncio_0,
   pytest-httpserver,
   pytest-timeout,
-  pytest9_1CheckHook,
+  pytestCheckHook,
+  pythonAtLeast,
   requests,
   setuptools,
   srptools,
@@ -78,14 +79,11 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     deepdiff
     pyfakefs
-    (pytest-aiohttp.override {
-      pytest-asyncio = pytest-asyncio_0;
-      pytestCheckHook = pytest9_1CheckHook;
-    })
+    (pytest-aiohttp.override { pytest-asyncio = pytest-asyncio_0; })
     pytest-asyncio_0
     pytest-httpserver
     pytest-timeout
-    pytest9_1CheckHook
+    pytestCheckHook
   ];
 
   disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin) [

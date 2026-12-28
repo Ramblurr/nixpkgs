@@ -24,6 +24,7 @@
   lz4,
   makeBinaryWrapper,
   net-tools,
+  nettle,
   nix-update-script,
   openresolv,
   openssl,
@@ -108,6 +109,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # used for vendored openconnect
     libxml2
     lz4
+    nettle
     openssl
     p11-kit
     zlib

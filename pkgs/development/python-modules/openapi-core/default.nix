@@ -20,7 +20,7 @@
   poetry-core,
   pytest-aiohttp,
   pytest-cov-stub,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   responses,
   requests,
   starlette,
@@ -79,7 +79,7 @@ buildPythonPackage rec {
     httpx
     pytest-aiohttp
     pytest-cov-stub
-    pytest9_1CheckHook
+    pytestCheckHook
     responses
     webob
   ]

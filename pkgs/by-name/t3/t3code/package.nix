@@ -65,6 +65,10 @@ let
     ++ lib.optionals enableJujutsu [ jujutsu ]
     ++ lib.optionals enableOpencode [ opencode ];
 
+  # The resource monitor sidecar is a separate Rust binary that upstream only
+  # builds in its electron-builder pipeline, not in `build:desktop`. The server
+  # checks this variable before any bundled location, and the desktop app's
+  # server child inherits it.
   wrapperArgs =
     lib.optionals (runtimePackages != [ ]) [
       "--prefix"
@@ -72,18 +76,19 @@ let
       ":"
       (lib.makeBinPath runtimePackages)
     ]
+    # Use nixpkgs cloudflared for T3 Connect instead of downloading a copy at runtime.
     ++ [
-      # Use nixpkgs cloudflared for T3 Connect instead of downloading a copy at runtime.
       "--set-default"
       "T3CODE_CLOUDFLARED_PATH"
       (lib.getExe cloudflared)
-      # Opt out by default until upstream provides a setting.
-      # https://github.com/pingdotgg/t3code/issues/1397
+    ]
+    # Upstream has no setting to turn telemetry off, so opt out by default.
+    # https://github.com/pingdotgg/t3code/issues/1397
+    ++ [
       "--set-default"
       "T3CODE_TELEMETRY_ENABLED"
       (lib.boolToString enableTelemetry)
     ]
-    # Both launchers use the separately built resource monitor.
     ++ lib.optionals enableResourceMonitor [
       "--set-default"
       "T3CODE_RESOURCE_MONITOR_PATH"
@@ -109,10 +114,10 @@ symlinkJoin (finalAttrs: {
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 
-  postBuild = ''
-    wrapProgram "$out/bin/t3" ${lib.escapeShellArgs wrapperArgs}
-    wrapProgram "$out/bin/t3code-desktop" ${lib.escapeShellArgs wrapperArgs} \
-      --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop"
+  postBuild = lib.optionalString (wrapperArgs != [ ]) ''
+    for program in "$out/bin"/*; do
+      wrapProgram "$program" ${lib.escapeShellArgs wrapperArgs}
+    done
   '';
 
   passthru = {
@@ -136,10 +141,8 @@ symlinkJoin (finalAttrs: {
       downloadPage
       changelog
       license
-      sourceProvenance
       maintainers
       mainProgram
-      mainDarwinApp
       platforms
       ;
   };

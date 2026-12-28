@@ -9,7 +9,7 @@
   pkg-config,
   which,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   gtkmm3,
   libgig,
   libsndfile,
@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
     gtkmm3
     libgig
     libsndfile

@@ -21,13 +21,7 @@ let
     hash = "sha256-szE89Pbndaqkl0zoFY+xqqYAYhbKij20N2p8L9Z/JDM=";
   };
 
-  passthru = {
-    updateScript = ./update.sh;
-    sources = {
-      linux = linuxSrc;
-      darwin = darwinSrc;
-    };
-  };
+  passthru.updateScript = ./update.sh;
 
   meta = {
     description = "Tuta official desktop client";
@@ -43,47 +37,37 @@ let
     platforms = lib.platforms.darwin ++ [ "x86_64-linux" ];
   };
 
-  linux =
-    let
-      appimageContents = appimageTools.extract {
-        inherit pname version;
-        src = linuxSrc;
+  linux = appimageTools.wrapType2 {
+    inherit
+      pname
+      version
+      passthru
+      meta
+      ;
+    src = linuxSrc;
 
-        # This disables Tuta's own autoupdater.
-        postExtract = ''
-          rm $out/resources/app-update.yml
-        '';
-      };
-    in
-    appimageTools.wrapAppImage {
-      inherit
-        pname
-        version
-        passthru
-        meta
-        ;
-      src = appimageContents;
+    extraPkgs = pkgs: [ pkgs.libsecret ];
 
-      extraPkgs = pkgs: [ pkgs.libsecret ];
+    nativeBuildInputs = [ makeWrapper ];
 
-      nativeBuildInputs = [ makeWrapper ];
-
-      # Tuta's desktop integration writes $APPIMAGE (falling back to the
-      # versioned store path of the electron binary) into the Exec= line of the
-      # .desktop/autostart entries and into its "do not ask again" list. Point
-      # this at the stable command name so these survive package updates.
-      extraInstallCommands = ''
+    extraInstallCommands =
+      let
+        appimageContents = appimageTools.extract {
+          inherit pname version;
+          src = linuxSrc;
+        };
+      in
+      ''
         install -Dm 444 ${appimageContents}/tutanota-desktop.desktop -t $out/share/applications
         cp -r ${appimageContents}/usr/share/icons/. $out/share/icons
 
         substituteInPlace $out/share/applications/tutanota-desktop.desktop \
-          --replace-fail 'Exec=AppRun' 'Exec=${pname}'
+          --replace 'Exec=AppRun' 'Exec=${pname}'
 
         wrapProgram $out/bin/tutanota-desktop \
-          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-          --set APPIMAGE ${pname}
+          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
       '';
-    };
+  };
 
   darwin = stdenvNoCC.mkDerivation {
     inherit

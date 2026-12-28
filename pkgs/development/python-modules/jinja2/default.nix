@@ -4,7 +4,7 @@
   python,
   buildPythonPackage,
   fetchPypi,
-  flit-core_3,
+  flit-core,
   babel,
   markupsafe,
   pytestCheckHook,
@@ -37,7 +37,7 @@ buildPythonPackage rec {
       --replace-fail ", \"trio\"" ""
   '';
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [ markupsafe ];
 

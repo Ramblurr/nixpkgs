@@ -11,7 +11,7 @@
   pytestCheckHook,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "actron-neo-api";
   version = "0.5.17";
   pyproject = true;
@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "kclif9";
     repo = "actronneoapi";
-    tag = "v${finalAttrs.version}";
+    tag = "v${version}";
     hash = "sha256-H4pT6gQXsjuM3fTQ1VUvg9HpZwlaAH+sTth2l2fE4yo=";
   };
 
@@ -42,10 +42,10 @@ buildPythonPackage (finalAttrs: {
   ];
 
   meta = {
-    changelog = "https://github.com/kclif9/actronneoapi/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/kclif9/actronneoapi/releases/tag/${src.tag}";
     description = "Communicate with Actron Air systems via the Actron Neo API";
     homepage = "https://github.com/kclif9/actronneoapi";
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.dotlambda ];
   };
-})
+}

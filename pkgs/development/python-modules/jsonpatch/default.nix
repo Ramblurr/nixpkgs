@@ -5,12 +5,11 @@
   jsonpointer,
   pytestCheckHook,
   setuptools,
-  simplejson,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "jsonpatch";
-  version = "1.42";
+  version = "1.33";
 
   pyproject = true;
 
@@ -18,17 +17,14 @@ buildPythonPackage (finalAttrs: {
     owner = "stefankoegl";
     repo = "python-json-patch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VMRxdemWx9SeGhAWIe+YVAA6wfnJZ4in6l28428Q6aI=";
+    hash = "sha256-JHBB64LExzHQVoFF2xcsqGlNWX/YeEBa1M/TmfeQLWI=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [ jsonpointer ];
 
-  nativeCheckInputs = [
-    pytestCheckHook
-    simplejson
-  ];
+  nativeCheckInputs = [ pytestCheckHook ];
 
   pythonImportsCheck = [ "jsonpatch" ];
 

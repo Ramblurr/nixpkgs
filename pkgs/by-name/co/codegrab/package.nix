@@ -35,10 +35,8 @@ buildGoModule (finalAttrs: {
 
   # ldflags based on metadata from git and source
   preBuild = ''
-    ldflags+=("-X=github.com/epilande/codegrab/internal/utils.CommitSHA=$(cat COMMIT)")
+    ldflags+=" -X=github.com/epilande/codegrab/internal/utils.CommitSHA=$(cat COMMIT)"
   '';
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Interactive CLI tool for selecting and bundling code into a single, LLM-ready output file";

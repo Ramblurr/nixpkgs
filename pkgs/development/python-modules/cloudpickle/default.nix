@@ -4,29 +4,27 @@
   fetchFromGitHub,
 
   # build-system
-  flit-core_3,
+  flit-core,
 
   # tests
-  psutil,
   pytestCheckHook,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "cloudpickle";
-  version = "3.1.3";
+  version = "3.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cloudpipe";
     repo = "cloudpickle";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-3GEmsJ/tFaVCcXsldYrItZJ2gE7Z2tPYrzdk+zVzlnU=";
+    tag = "v${version}";
+    hash = "sha256-BsCOEpNCNqq8PS+SdbzF1wq0LXEmtcHJs0pdt2qFw/w=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   nativeCheckInputs = [
-    psutil
     pytestCheckHook
   ];
 
@@ -39,12 +37,10 @@ buildPythonPackage (finalAttrs: {
   ];
 
   meta = {
-    changelog = "https://github.com/cloudpipe/cloudpickle/blob/${finalAttrs.src.rev}/CHANGES.md";
+    changelog = "https://github.com/cloudpipe/cloudpickle/blob/${src.tag}/CHANGES.md";
     description = "Extended pickling support for Python objects";
     homepage = "https://github.com/cloudpipe/cloudpickle";
     license = lib.licenses.bsd3;
-    maintainers = [
-      lib.maintainers.Filippo-Galli
-    ];
+    maintainers = [ ];
   };
-})
+}

@@ -4,7 +4,7 @@
   fetchFromGitHub,
   fetchpatch,
   aiohttp,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   pytest-aiohttp,
   setuptools,
 }:
@@ -37,7 +37,7 @@ buildPythonPackage rec {
   pythonImportsCheck = [ "aiohttp_cors" ];
 
   nativeCheckInputs = [
-    pytest9_1CheckHook
+    pytestCheckHook
     pytest-aiohttp
   ];
 

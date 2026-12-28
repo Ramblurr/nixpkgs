@@ -9,16 +9,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "hred";
-  version = "2.0.1";
+  version = "1.5.1";
 
   src = fetchFromGitHub {
     owner = "danburzo";
     repo = "hred";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-klOgJlIeCnOxfqM0DwgggEtue7MQl5Lk03lkfA3Zh4w=";
+    hash = "sha256-+0+WQRI8rdIMbPN0eBUdsWUMWDCxZhTRLiFo1WRd2xc=";
   };
 
-  npmDepsHash = "sha256-8GuHCmexLyMwjbWirDE7E559cL/JsOaDulTc+XzDisY=";
+  npmDepsHash = "sha256-kNNvSxZqN6cDZIG+lvqxgjAVCJUJrCvZThxrur5kozU=";
 
   dontNpmBuild = true;
 

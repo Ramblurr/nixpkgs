@@ -75,8 +75,18 @@ in
             "lirc/lock"
           ];
 
-          # Keep the socket in the shared runtime directory when lircd stops or restarts.
+          # Service runtime directory and socket share same folder.
+          # Following hacks are necessary to get everything right:
+
+          # 1. prevent socket deletion during stop and restart
           RuntimeDirectoryPreserve = true;
+
+          # 2. fix runtime folder owner-ship, happens when socket activation
+          #    creates the folder
+          PermissionsStartOnly = true;
+          ExecStartPre = [
+            "${pkgs.coreutils}/bin/chown lirc /run/lirc/"
+          ];
 
           ExecStart = ''
             ${pkgs.lirc}/bin/lircd --nodaemon \

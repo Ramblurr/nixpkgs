@@ -10,7 +10,7 @@
   libxslt,
   libxml2,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   dbus-glib,
   libcap_ng,
   libqb,
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt # xsltproc
     libxml2 # xmllint
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
     dbus-glib # gdbus-codegen
     protobuf # protoc
   ];

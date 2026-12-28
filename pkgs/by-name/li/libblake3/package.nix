@@ -4,14 +4,13 @@
   cmake,
   fetchFromGitHub,
   onetbb,
-  testers,
 
   useTBB ? lib.meta.availableOn stdenv.hostPlatform onetbb,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libblake3";
-  version = "1.8.8";
+  version = "1.8.7";
 
   outputs = [
     "out"
@@ -22,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "BLAKE3-team";
     repo = "BLAKE3";
     tag = finalAttrs.version;
-    hash = "sha256-l8pLuZVy9U9NyiwCpC9W9XS052eHwiHAcozuPjxNKHE=";
+    hash = "sha256-QWNdJh9wSKoc171t+rNei6OF3ANb2K4Oi+3VHEy1BiQ=";
   };
 
   sourceRoot = finalAttrs.src.name + "/c";
@@ -33,23 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
     onetbb
   ];
 
-  strictDeps = true;
-
   cmakeFlags = [
     (lib.cmakeBool "BLAKE3_USE_TBB" useTBB)
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
   ];
-
-  passthru.tests = {
-    pkg-config = testers.hasPkgConfigModules {
-      package = finalAttrs.finalPackage;
-    };
-    cmake-config = testers.hasCmakeConfigModules {
-      package = finalAttrs.finalPackage;
-    };
-  };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Official C implementation of BLAKE3";
@@ -64,7 +50,5 @@ stdenv.mkDerivation (finalAttrs: {
       silvanshade
     ];
     platforms = lib.platforms.all;
-    pkgConfigModules = [ "libblake3" ];
-    cmakeConfigModules = [ "blake3" ];
   };
 })

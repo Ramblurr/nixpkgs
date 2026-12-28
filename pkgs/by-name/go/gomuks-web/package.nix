@@ -78,8 +78,6 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = ./update.sh;
 
-  __structuredAttrs = true;
-
   meta = {
     mainProgram = "gomuks-web";
     description = "Matrix client written in Go";

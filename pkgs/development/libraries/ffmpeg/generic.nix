@@ -67,7 +67,6 @@
     # Clang for our ppc64 targets needs cc-wrapper to work
     && !(stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isBigEndian),
   withCudaNVCC ? withFullDeps && withUnfree && config.cudaSupport,
-  withCurl ? withHeadlessDeps && lib.versionAtLeast version "9.1", # remote fetching via curl
   withCuvid ? withHeadlessDeps && withNvcodec,
   withDav1d ? withHeadlessDeps, # AV1 decoder (focused on speed and correctness)
   withDavs2 ? withFullDeps && withGPL, # AVS2 decoder
@@ -76,7 +75,6 @@
   withDvdnav ? withHeadlessDeps && withGPL && lib.versionAtLeast version "7", # needed for DVD demuxing
   withDvdread ? withHeadlessDeps && withGPL && lib.versionAtLeast version "7", # needed for DVD demuxing
   withFdkAac ? withFullDeps && (!withGPL || withUnfree), # Fraunhofer FDK AAC de/encoder
-  withFdkXheAac ? withFullDeps && (!withGPL || withUnfree) && lib.versionAtLeast version "9.1", # Fraunhofer FDK XHE AAC de/encoder
   withNvcodec ?
     withHeadlessDeps
     && (
@@ -94,6 +92,8 @@
   withFrei0r ? withFullDeps && withGPL, # frei0r video filtering
   withFribidi ? withHeadlessDeps, # Needed for drawtext filter
   withGme ? withFullDeps, # Game Music Emulator
+  withGmp ? withHeadlessDeps && withVersion3, # rtmp(t)e support
+  withGnutls ? withHeadlessDeps,
   withGsm ? withFullDeps, # GSM de/encoder
   withHarfbuzz ? withHeadlessDeps && lib.versionAtLeast version "6.1", # Needed for drawtext filter
   withIconv ? withHeadlessDeps,
@@ -124,11 +124,10 @@
   withOpenColorIO ? withFullDeps && lib.versionAtLeast version "8.1", # Color Management
   withOpencoreAmrnb ? withFullDeps && withVersion3, # AMR-NB de/encoder
   withOpencoreAmrwb ? withFullDeps && withVersion3, # AMR-WB decoder
-  withOpengl ? withFullDeps && !stdenv.hostPlatform.isDarwin && lib.versionOlder version "9.1", # OpenGL rendering
+  withOpengl ? withFullDeps && !stdenv.hostPlatform.isDarwin, # OpenGL rendering
   withOpenh264 ? withFullDeps, # H.264/AVC encoder
   withOpenjpeg ? withHeadlessDeps, # JPEG 2000 de/encoder
   withOpenmpt ? withHeadlessDeps, # Tracked music files decoder
-  withOpenssl ? withHeadlessDeps, # rtmp(t)e and https support
   withOpus ? withHeadlessDeps, # Opus de/encoder
   withPlacebo ? withFullDeps && !stdenv.hostPlatform.isDarwin, # libplacebo video processing library
   withPulse ? withSmallDeps && stdenv.hostPlatform.isLinux, # Pulseaudio input support
@@ -265,7 +264,6 @@
   celt,
   chromaprint,
   codec2,
-  curl,
   dav1d,
   davs2,
   fdk_aac,
@@ -275,7 +273,8 @@
   frei0r,
   fribidi,
   game-music-emu,
-  openssl,
+  gmp,
+  gnutls,
   gsm,
   harfbuzz,
   intel-media-sdk,
@@ -490,8 +489,8 @@ stdenv.mkDerivation (
           hash = "sha256-DbH6ieJwDwTjKOdQ04xvRcSLeeLP2Z2qEmqeo8HsPr4=";
         })
       ]
-      ++ optionals (lib.versionAtLeast version "8" && lib.versionOlder version "8.1.4") [
-        # compatibility with openapv 1.1. Fixed in 8.1.4 and 9.1
+      ++ optionals (lib.versionAtLeast version "8") [
+        # compatibility with openapv 1.1. remove when >8.1.3 and >9.0.2
         # https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24663
         (fetchpatch2 {
           name = "openapv-1.1-compat.patch";
@@ -619,11 +618,6 @@ stdenv.mkDerivation (
       (enableFeature withCuda "cuda")
       (enableFeature withCudaLLVM "cuda-llvm")
       (enableFeature withCudaNVCC "cuda-nvcc")
-    ]
-    ++ optionals (versionAtLeast version "9.1") [
-      (enableFeature withCurl "libcurl")
-    ]
-    ++ [
       (enableFeature withCuvid "cuvid")
       (enableFeature withDav1d "libdav1d")
       (enableFeature withDavs2 "libdavs2")
@@ -636,11 +630,6 @@ stdenv.mkDerivation (
     ]
     ++ [
       (enableFeature withFdkAac "libfdk-aac")
-    ]
-    ++ optionals (versionAtLeast version "9.1") [
-      (enableFeature withFdkXheAac "libfdk_xhe_aac")
-    ]
-    ++ [
       (enableFeature withNvcodec "ffnvcodec")
       (enableFeature withFlite "libflite")
       (enableFeature withFontconfig "fontconfig")
@@ -649,8 +638,9 @@ stdenv.mkDerivation (
       (enableFeature withFrei0r "frei0r")
       (enableFeature withFribidi "libfribidi")
       (enableFeature withGme "libgme")
+      (enableFeature withGmp "gmp")
+      (enableFeature withGnutls "gnutls")
       (enableFeature withGsm "libgsm")
-      (enableFeature withOpenssl "openssl")
     ]
     ++ optionals (versionAtLeast version "6.1") [
       (enableFeature withHarfbuzz "libharfbuzz")
@@ -707,11 +697,7 @@ stdenv.mkDerivation (
     ++ [
       (enableFeature withOpencoreAmrnb "libopencore-amrnb")
       (enableFeature withOpencoreAmrwb "libopencore-amrwb")
-    ]
-    ++ optionals (lib.versionOlder version "9.1") [
       (enableFeature withOpengl "opengl")
-    ]
-    ++ [
       (enableFeature withOpenh264 "libopenh264")
       (enableFeature withOpenjpeg "libopenjpeg")
       (enableFeature withOpenmpt "libopenmpt")
@@ -895,14 +881,13 @@ stdenv.mkDerivation (
         cuda_cudart
         cuda_nvcc
       ]
-      ++ optionals withCurl [ curl ]
       ++ optionals withDav1d [ dav1d ]
       ++ optionals withDavs2 [ davs2 ]
       ++ optionals withDc1394 ([ libdc1394 ] ++ (lib.optional stdenv.hostPlatform.isLinux libraw1394))
       ++ optionals withDrm [ libdrm ]
       ++ optionals withDvdnav [ libdvdnav ]
       ++ optionals withDvdread [ libdvdread ]
-      ++ optionals (withFdkAac || withFdkXheAac) [ fdk_aac ]
+      ++ optionals withFdkAac [ fdk_aac ]
       ++ optionals withNvcodec [
         (if (lib.versionAtLeast version "6") then nv-codec-headers-12 else nv-codec-headers)
       ]
@@ -912,6 +897,8 @@ stdenv.mkDerivation (
       ++ optionals withFrei0r [ frei0r ]
       ++ optionals withFribidi [ fribidi ]
       ++ optionals withGme [ game-music-emu ]
+      ++ optionals withGmp [ gmp ]
+      ++ optionals withGnutls [ gnutls ]
       ++ optionals withGsm [ gsm ]
       ++ optionals withHarfbuzz [ harfbuzz ]
       ++ optionals withIconv [ libiconv ] # On Linux this should be in libc, do we really need it?
@@ -949,7 +936,6 @@ stdenv.mkDerivation (
       ++ optionals withOpenh264 [ openh264 ]
       ++ optionals withOpenjpeg [ openjpeg ]
       ++ optionals withOpenmpt [ libopenmpt ]
-      ++ optionals withOpenssl [ openssl ]
       ++ optionals withOpus [ libopus ]
       ++ optionals withPlacebo [
         (if (lib.versionAtLeast version "6.1") then libplacebo else libplacebo_5)
@@ -1045,9 +1031,7 @@ stdenv.mkDerivation (
           ++ optional buildSwscale "libswscale";
       in
       ''
-        runHook preCheck
         ${ldLibraryPathEnv}="${lib.concatStringsSep ":" libsToLink}" make check -j$NIX_BUILD_CORES
-        runHook postCheck
       '';
 
     outputs =

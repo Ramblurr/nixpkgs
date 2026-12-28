@@ -6,7 +6,7 @@
   pkg-config,
   systemdLibs,
   libxslt,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_45,
 }:
 
@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     pkg-config
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
     docbook_xml_dtd_45
   ];
 

@@ -12,13 +12,13 @@
 
 buildNpmPackage rec {
   pname = "blockbench";
-  version = "5.2.4";
+  version = "5.2.2";
 
   src = fetchFromGitHub {
     owner = "JannisX11";
     repo = "blockbench";
     tag = "v${version}";
-    hash = "sha256-xJJ/eCwWboFOhZFNcY+j9jRk3MSwJx2ERid/V123Uuw=";
+    hash = "sha256-Vm3n2IgAbmbRNC/RZhgf+XNffgQzPCyumrCQlOCltYw=";
   };
 
   patches = [
@@ -36,7 +36,7 @@ buildNpmPackage rec {
     copyDesktopItems
   ];
 
-  npmDepsHash = "sha256-12+7esM6NpwF+OW94T7/kWvxzUQwFhDAH6pVu0f3+Jw=";
+  npmDepsHash = "sha256-92dswMIbCDixBYqruWsZAveewkKlyhdNhCvo5Gt/DNc=";
   makeCacheWritable = true;
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;

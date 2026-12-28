@@ -187,18 +187,7 @@ let
   '';
 
   configFile =
-    (
-      if cfg.checkConfig.enable then
-        (pkgs.writers.writeNginxConfig (
-          {
-            skips = lib.concatStringsSep "," cfg.checkConfig.skips;
-          }
-          // cfg.checkConfig.extraArgs
-        ))
-      else
-        pkgs.writeText
-    )
-      "nginx.conf"
+    (if cfg.validateConfigFile then pkgs.writers.writeNginxConfig else pkgs.writeText) "nginx.conf"
       ''
         ${cfg.prependConfig}
 
@@ -1441,43 +1430,8 @@ in
         '';
         description = "Declarative vhost config";
       };
-
-      checkConfig = {
-        enable = lib.mkEnableOption "check the resulting config with gixy" // {
-          default = true;
-        };
-
-        skips = lib.mkOption {
-          type = types.listOf types.str;
-          default = [
-            "default_server_flag"
-            # open_file_cache vs stat syscalls
-            "try_files_is_evil_too"
-            # not proxy buffering is sensible for some services
-            "proxy_buffering_off"
-            # we provide recent enough openssl versions
-            "ssl_ecdh_curve"
-          ];
-          example = [ "version_disclosure" ];
-          description = ''
-            List of gixy checks to skip.
-
-            Check {command}`gixy --help` for available plugins.
-          '';
-        };
-
-        extraArgs = lib.mkOption {
-          type = types.attrs;
-          default = { };
-          example = {
-            debug = true;
-          };
-          description = ''
-            Extra arguments passed to gixy.
-
-            Check {command}`gixy --help` for possible flags.
-          '';
-        };
+      validateConfigFile = lib.mkEnableOption "validating configuration with pkgs.writeNginxConfig" // {
+        default = true;
       };
     };
   };
@@ -1536,10 +1490,6 @@ in
       The nginx module now supports multiple ECH configurations. Migrate your existing
       configuration into `services.nginx.echConfigurations`.
     '')
-    (mkRenamedOptionModule
-      [ "services" "nginx" "validateConfigFile" ]
-      [ "services" "nginx" "checkConfig" "enable" ]
-    )
   ];
 
   config = mkIf cfg.enable {

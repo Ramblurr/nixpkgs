@@ -8,13 +8,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "simp-sexp";
-  version = "0.3.3";
+  version = "0.3.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "simp_sexp";
     inherit (finalAttrs) version;
-    hash = "sha256-LcmQWB2beLC6wCEIXUes+b0wVJ7bFN4/IuA57KjSKsE=";
+    hash = "sha256-Xo7inlsq4sdyec8OdgFP+uIaVLV7ExWgcAnn1PjkEgs=";
   };
 
   build-system = [ setuptools ];

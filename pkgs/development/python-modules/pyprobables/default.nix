@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyprobables";
-  version = "0.7.2";
+  version = "0.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "barrust";
     repo = "pyprobables";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4XLyP2MmB9lz/7CjOgFRigbpmDhbJjK/Pt1ShgTRPfI=";
+    hash = "sha256-elpBkRkhbOFC2XyM4Pjya99scKqCm93kxivtXT946cU=";
   };
 
   build-system = [ setuptools ];

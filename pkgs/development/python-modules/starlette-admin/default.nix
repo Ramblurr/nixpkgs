@@ -42,14 +42,14 @@
 
 buildPythonPackage rec {
   pname = "starlette-admin";
-  version = "1.0.5";
+  version = "1.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jowilf";
     repo = "starlette-admin";
     tag = version;
-    hash = "sha256-zp+JIPTlzKBCN8e0mZ340AGR6Y0bePmPaA4N/VNitlA=";
+    hash = "sha256-i5PT5bqm8W0L/88TnhW04nCrk7H/JoICt9HGvX6JN2c=";
   };
 
   build-system = [ hatchling ];

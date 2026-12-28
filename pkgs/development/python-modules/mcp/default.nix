@@ -40,7 +40,7 @@
   pytest-asyncio,
   pytest-examples,
   pytest-xdist,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   pyyaml,
   trio,
   zensical,
@@ -101,9 +101,9 @@ buildPythonPackage (finalAttrs: {
     logfire
     opentelemetry-sdk
     pytest-asyncio
-    pytest-xdist
-    pytest9_1CheckHook
     pytest-examples
+    pytest-xdist
+    pytestCheckHook
     pyyaml
     trio
     zensical

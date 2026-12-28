@@ -18,19 +18,14 @@ buildPythonPackage rec {
     hash = "sha256-S1ng2eTR+dNg7TkkpLTtJvX105FOqCi2eiMdRaqQrVg=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'flit_core >=2,<4' flit_core
-  '';
+  nativeBuildInputs = [ flit-core ];
 
-  build-system = [ flit-core ];
-
-  dependencies = [ setuptools ];
+  propagatedBuildInputs = [ setuptools ];
 
   # this has a circular dependency on quantiphy
-  pythonRemoveDeps = [
-    "quantiphy"
-  ];
+  preBuild = ''
+    sed -i '/quantiphy/d' pyproject.toml
+  '';
 
   # this import check will fail as quantiphy is imported by this package
   # pythonImportsCheck = [ "rkm_codes" ];

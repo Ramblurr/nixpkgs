@@ -25,18 +25,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cattrs";
-  version = "26.2.1";
+  version = "26.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-attrs";
     repo = "cattrs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MgG6Plq/IPIRpiQ6Uk1VqS0FV9++jBjiFeakQTeuMuA=";
+    hash = "sha256-i1C7TvtQhiEZPi4YELxPHkiz33nNw2rtgRTqs98PVlc=";
   };
 
   postPatch = ''
-    sed -i "/--benchmark-/d" pyproject.toml
+    substituteInPlace pyproject.toml \
+      --replace-fail "-l --benchmark-sort=fullname --benchmark-warmup=true --benchmark-warmup-iterations=5  --benchmark-group-by=fullname" ""
   '';
 
   build-system = [

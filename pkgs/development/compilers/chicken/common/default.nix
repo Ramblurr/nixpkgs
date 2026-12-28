@@ -114,18 +114,16 @@ makeScope {
               version,
               synopsis,
               dependencies,
-              testDependencies,
               license,
               ...
             }:
             let
-              resolveDeps = deps: map (x: eggself.${x}) (lib.subtractLists invalidDependencies deps);
+              eggDependencies = lib.subtractLists invalidDependencies dependencies;
             in
             self.eggDerivation {
               inherit pname version;
               src = self.fetchegg (eggData // { inherit pname; });
-              installCheckInputs = resolveDeps testDependencies;
-              propagatedBuildInputs = resolveDeps dependencies;
+              propagatedBuildInputs = map (x: eggself.${x}) eggDependencies;
               # When cross-compiling, this egg built for the build platform.
               buildPlatformEgg = if isCross then eggSplices.selfBuildHost.${pname} else null;
               meta.homepage = "https://wiki.call-cc.org/eggref/${majorVersion}/${pname}";

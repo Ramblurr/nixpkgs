@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  flit-core_3,
+  flit-core,
   pytestCheckHook,
 }:
 
@@ -16,7 +16,7 @@ buildPythonPackage rec {
     hash = "sha256-aUqORMh2V8WSku3nKJHrkdNBMfZTFGOqswCRkcdzZKg=";
   };
 
-  nativeBuildInputs = [ flit-core_3 ];
+  nativeBuildInputs = [ flit-core ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 

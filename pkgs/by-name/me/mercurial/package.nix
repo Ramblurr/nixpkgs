@@ -37,26 +37,27 @@ let
     pygments
     setuptools
     setuptools-scm
+    pip
     ;
 
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mercurial${lib.optionalString fullBuild "-full"}";
-  version = "7.2.6";
+  version = "7.2.2";
 
   src = fetchurl {
     url = "https://mercurial-scm.org/release/mercurial-${finalAttrs.version}.tar.gz";
-    hash = "sha256-klyuDdoal0Bu+ZnlPJKh0Y7zda3ULi01QVv0gRWjF5k=";
+    hash = "sha256-8uyOfu7wUAWRcG03RVXwzrEYgiBo51+jsyvgfdIYT2w=";
   };
 
-  pyproject = true;
+  pyproject = false;
 
   cargoDeps =
     if rustSupport then
       rustPlatform.fetchCargoVendor {
         inherit (finalAttrs) src;
         name = "mercurial-${finalAttrs.version}";
-        hash = "sha256-DOorUsdqr8vO2z5oucgiygpeeS1pxlir5cH6lqw0PHw=";
+        hash = "sha256-OGsHK3Bh47V4n+7HYpVp/jymCz1QY45rkWlAW0Hob7g=";
         sourceRoot = "mercurial-${finalAttrs.version}/rust";
       }
     else
@@ -77,6 +78,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     installShellFiles
     setuptools
     setuptools-scm
+    pip
   ]
   ++ lib.optionals rustSupport [
     rustPlatform.cargoSetupHook
@@ -91,7 +93,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     zstd
   ];
 
-  pypaBuildFlags = lib.optional rustSupport "--config-setting=--global-option=--rust";
+  makeFlags = [ "PREFIX=$(out)" ] ++ lib.optional rustSupport "PURE=--rust";
 
   postInstall =
     (lib.optionalString guiSupport ''
@@ -122,9 +124,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
         --zsh contrib/zsh_completion
     '';
 
-  # the pname suffix causes no package metadata to be found
-  dontCheckPythonMetadata = if fullBuild then true else null;
-
   passthru = {
     inherit python; # pass it so that the same version can be used in hg2git
     # withExtensions takes a function which takes the python packages set and
@@ -149,6 +148,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
         pname = "${finalAttrs.pname}-with-extensions";
 
         inherit (finalAttrs) src version meta;
+
+        buildInputs = finalAttrs.buildInputs ++ finalAttrs.propagatedBuildInputs;
+        nativeBuildInputs = finalAttrs.nativeBuildInputs;
 
         dontUnpack = true;
         dontPatch = true;

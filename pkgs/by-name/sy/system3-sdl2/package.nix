@@ -4,17 +4,18 @@
   fetchFromGitHub,
   cmake,
   pkg-config,
+  SDL2,
+  SDL2_ttf,
+  libx11,
   nlohmann_json,
   rtmidi,
-  sdl3,
-  sdl3-ttf,
   versionCheckHook,
   nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "system3-sdl2";
-  version = "1.9.0";
+  version = "1.8.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -24,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "system3-sdl2";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-JcbMhuKbABqbRyjkjBsrSyXY2RSazj9MaEhFA7n+OPE=";
+    hash = "sha256-LvxxeX8y+9dg7mc9cAMs95RHq/Hlm/HDyOi49VG9WGU=";
   };
 
   nativeBuildInputs = [
@@ -33,13 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    SDL2
+    SDL2_ttf
     nlohmann_json
     rtmidi
-    sdl3
-    sdl3-ttf
-  ];
-
-  cmakeFlags = [ (lib.cmakeFeature "SYSTEM3_SDL_VERSION" "3") ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
 
   # RtMidi 6.0.0 aborts when CoreMIDI is unavailable, as in the darwin sandbox
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform && !stdenv.hostPlatform.isDarwin;

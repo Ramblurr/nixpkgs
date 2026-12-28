@@ -19,7 +19,7 @@
 
 buildDunePackage (finalAttrs: {
   pname = "charon";
-  version = "2026.12.23";
+  version = "2026.12.06";
   __structuredAttrs = true;
 
   minimalOCamlVersion = "5.3";
@@ -28,7 +28,7 @@ buildDunePackage (finalAttrs: {
     owner = "AeneasVerif";
     repo = "charon";
     tag = "nightly-${finalAttrs.version}";
-    hash = "sha256-DZ3FmVZruiAdssEzOPh/dydXUKD+uCQxWXZjatIyBKA=";
+    hash = "sha256-5UTpmGmFgsDZyP0LtpBZfgGsGHpuprT27xPMeS3v/xE=";
   };
 
   propagatedBuildInputs = [

@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   fetchpatch,
-  flit-core_3,
+  flit,
   async-timeout,
   lxml,
   httpx,
@@ -24,15 +24,9 @@ buildPythonPackage rec {
     hash = "sha256-nFxGEyO+wyRzPayjjv8WNIJ+XIWbVn0dyyjQKHiyr40=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail '"flit"' "'flit-core<4'" \
-      --replace-fail "flit.buildapi" "flit_core.buildapi"
-  '';
+  nativeBuildInputs = [ flit ];
 
-  build-system = [ flit-core_3 ];
-
-  dependencies = [
+  propagatedBuildInputs = [
     async-timeout
     httpx
     lxml

@@ -5,7 +5,7 @@
   hatchling,
   hypothesis,
   pydantic,
-  pytest_9_1,
+  pytest,
   pytest-xdist,
   invoke,
 }:
@@ -24,13 +24,13 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ hatchling ];
 
-  buildInputs = [ pytest_9_1 ];
+  buildInputs = [ pytest ];
 
   nativeCheckInputs = [
     hypothesis
     invoke
     pydantic
-    pytest_9_1
+    pytest
     pytest-xdist
   ];
 

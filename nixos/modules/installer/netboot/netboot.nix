@@ -105,8 +105,6 @@ with lib;
           target = "/nix-store.squashfs";
         }
       ];
-
-      symlinks = { };
     };
 
     system.build.netbootIpxeScript = pkgs.writeTextDir "netboot.ipxe" ''

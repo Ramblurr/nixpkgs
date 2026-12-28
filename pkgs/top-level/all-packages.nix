@@ -2096,8 +2096,8 @@ with pkgs;
     withCloudUi = true;
   };
 
-  nodejs = nodejs_26;
-  nodejs-slim = nodejs-slim_26;
+  nodejs = nodejs_24;
+  nodejs-slim = nodejs-slim_24;
 
   nodejs-slim_22 = callPackage ../development/web/nodejs/v22.nix { };
   nodejs_22 = callPackage ../development/web/nodejs/symlink.nix { nodejs-slim = nodejs-slim_22; };
@@ -2114,8 +2114,8 @@ with pkgs;
   nodejs_27 = callPackage ../development/web/nodejs/symlink.nix { nodejs-slim = nodejs-slim_27; };
 
   # Update this when adding the newest nodejs major version!
-  nodejs_latest = nodejs_27;
-  nodejs-slim_latest = nodejs-slim_27;
+  nodejs_latest = nodejs_26;
+  nodejs-slim_latest = nodejs-slim_26;
 
   buildNpmPackage = callPackage ../build-support/node/build-npm-package { };
 
@@ -2364,6 +2364,8 @@ with pkgs;
     pinentry-all
     ;
 
+  pinentry_mac = callPackage ../tools/security/pinentry/mac.nix { };
+
   plan9port = callPackage ../tools/system/plan9port {
     inherit (darwin) DarwinTools;
   };
@@ -2380,7 +2382,6 @@ with pkgs;
     pnpm_10_29_2
     pnpm_10_34_0
     pnpm_10
-    pnpm_11_27_0
     pnpm_11
     pnpm_12
     ;
@@ -2498,6 +2499,8 @@ with pkgs;
   solc-select = with python3Packages; toPythonApplication solc-select;
 
   splot = haskell.lib.compose.justStaticExecutables haskellPackages.splot;
+
+  sshfs = sshfs-fuse; # added 2017-08-14
 
   inherit (callPackages ../tools/misc/sshx { })
     sshx
@@ -3484,7 +3487,7 @@ with pkgs;
   libllvm = llvmPackages.libllvm;
   llvm-manpages = llvmPackages.llvm-manpages;
 
-  llvmPackages = llvmPackages_23;
+  llvmPackages = llvmPackages_21;
 
   inherit
     (rec {
@@ -3617,14 +3620,16 @@ with pkgs;
   wrapRustcWith = { rustc-unwrapped, ... }@args: callPackage ../build-support/rust/rustc-wrapper args;
   wrapRustc = rustc-unwrapped: wrapRustcWith { inherit rustc-unwrapped; };
 
+  rust_1_99 = callPackage ../development/compilers/rust/1_99.nix { };
   rust_1_100 = callPackage ../development/compilers/rust/1_100.nix { };
-  rust = rust_1_100;
+  rust = rust_1_99;
 
   mrustc = callPackage ../development/compilers/mrustc { };
   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
 
+  rustPackages_1_99 = rust_1_99.packages.stable;
   rustPackages_1_100 = rust_1_100.packages.stable;
-  rustPackages = rustPackages_1_100;
+  rustPackages = rustPackages_1_99;
 
   inherit (rustPackages)
     cargo
@@ -4120,9 +4125,9 @@ with pkgs;
   # Python package sets.
   python311Packages = python311.pkgs;
   python312Packages = python312.pkgs;
-  python313Packages = python313.pkgs;
+  python313Packages = recurseIntoAttrs python313.pkgs;
   python314Packages = recurseIntoAttrs python314.pkgs;
-  python315Packages = recurseIntoAttrs python315.pkgs;
+  python315Packages = python315.pkgs;
   python316Packages = python316.pkgs;
   pypyPackages = pypy.pkgs;
   pypy2Packages = pypy2.pkgs;
@@ -5414,11 +5419,6 @@ with pkgs;
   # `libffiReal` is provided in case the upstream libffi package is needed on Darwin instead of the fork.
   libffi = if stdenv.hostPlatform.isDarwin then darwin.libffi else libffiReal;
 
-  libgit2_2 = callPackage ../by-name/li/libgit2/package.nix {
-    version = "2.0.0";
-    hash = "sha256-LnQBAxITKT6aJsRVVaO1e1MOrKoTuOkFcl605bcCWoc=";
-  };
-
   # https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgpg-error.git;a=blob;f=README;h=fd6e1a83f55696c1f7a08f6dfca08b2d6b7617ec;hb=70058cd9f944d620764e57c838209afae8a58c78#l118
   libgpg-error-gen-posix-lock-obj = libgpg-error.override {
     genPosixLockObjOnly = true;
@@ -5671,9 +5671,8 @@ with pkgs;
         stdenv = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
       };
 
-  nettle_3 = import ../development/libraries/nettle { inherit callPackage fetchurl; };
+  nettle = import ../development/libraries/nettle { inherit callPackage fetchurl; };
   nettle_4 = import ../development/libraries/nettle/4.nix { inherit callPackage fetchurl; };
-  nettle = nettle_4;
 
   libnghttp2 = nghttp2.lib;
 
@@ -5829,7 +5828,7 @@ with pkgs;
 
   # this version should align with the static protobuf version linked into python3.pkgs.tensorflow
   # $ nix-shell -I nixpkgs=$(git rev-parse --show-toplevel) -p python3.pkgs.tensorflow --run "python3 -c 'import google.protobuf; print(google.protobuf.__version__)'"
-  protobuf = protobuf_37;
+  protobuf = protobuf_36;
 
   inherit
     ({
@@ -5923,6 +5922,8 @@ with pkgs;
   lambdabot = callPackage ../development/tools/haskell/lambdabot {
     haskellLib = haskell.lib.compose;
   };
+
+  redland = librdf_redland; # added 2018-04-25
 
   qadwaitadecorations-qt6 = callPackage ../by-name/qa/qadwaitadecorations/package.nix {
     useQt6 = true;
@@ -7350,6 +7351,10 @@ with pkgs;
     docbook-xsl-ns
     ;
 
+  # TODO: move this to aliases
+  docbook_xsl = docbook-xsl-nons;
+  docbook_xsl_ns = docbook-xsl-ns;
+
   documentation-highlighter = callPackage ../misc/documentation-highlighter { };
 
   moeli = eduli;
@@ -8274,12 +8279,6 @@ with pkgs;
     cinny-unwrapped = sable-unwrapped;
   };
 
-  # cinny's wrapper merges a config.json into the frontend, set it with `sable-next.override { conf = { ... }; }`
-  sable-next = callPackage ../by-name/ci/cinny/package.nix {
-    pname = "sable-next";
-    cinny-unwrapped = sable-next-unwrapped;
-  };
-
   maestral = with python3Packages; toPythonApplication maestral;
 
   myfitnesspal = with python3Packages; toPythonApplication myfitnesspal;
@@ -8358,8 +8357,6 @@ with pkgs;
     tesseract5
     ;
   tesseract = tesseract5;
-
-  thaw_2 = thaw.override { majorVersion = "2"; };
 
   thunderbirdPackages = recurseIntoAttrs (
     callPackage ../applications/networking/mailreaders/thunderbird/packages.nix {
@@ -9019,6 +9016,20 @@ with pkgs;
   pantheon = recurseIntoAttrs (callPackage ../desktops/pantheon { });
 
   xfce = recurseIntoAttrs (callPackage ../desktops/xfce { });
+
+  inherit
+    (callPackages ../applications/misc/redshift {
+      inherit (python3Packages)
+        python
+        pygobject3
+        pyxdg
+        wrapPython
+        ;
+      geoclue = geoclue2;
+    })
+    redshift
+    gammastep
+    ;
 
   ### SCIENCE/CHEMISTY
 

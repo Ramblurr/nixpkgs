@@ -5,8 +5,8 @@
   pnpm_11,
   fetchPnpmDeps,
   pnpmConfigHook,
-  nodejs-slim_26,
-  electron_45,
+  nodejs_24,
+  electron_44,
   makeDesktopItem,
   copyDesktopItems,
   imagemagick,
@@ -16,25 +16,23 @@
   nix-update-script,
 }:
 let
-  nodejs-slim = nodejs-slim_26;
-  pnpm = pnpm_11.override {
-    inherit nodejs-slim;
-  };
-  electron = electron_45;
+  pnpm = pnpm_11;
+  nodejs = nodejs_24;
+  electron = electron_44;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gitify";
-  version = "8.4.0";
+  version = "8.2.0";
 
   src = fetchFromGitHub {
     owner = "gitify-app";
     repo = "gitify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-v3Ipx2z/+HDBEXvGo27/QLR2OzljGaZPG/lROu91WDI=";
+    hash = "sha256-KzirrOKuJHMVsNCC3J3YKjRE4H7gtSelPrnnzxntLM0=";
   };
 
   nativeBuildInputs = [
-    nodejs-slim
+    nodejs
     pnpmConfigHook
     pnpm
     copyDesktopItems
@@ -52,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    fetcherVersion = 5;
-    hash = "sha256-mM1LhimXdGP/PCK4XP/MBDsYDozGwyCrvBMPpWtdMVU=";
+    fetcherVersion = 4;
+    hash = "sha256-ShMuQ4GG0MAhHrk4YhLC2EMziWIKkZaYjuAaajZWURk=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;

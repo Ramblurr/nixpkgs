@@ -18,7 +18,7 @@
 buildDunePackage (finalAttrs: {
   pname = "aeneas";
   # Keep aeneas and charon in sync
-  version = "${charon.version}-6aaefc2";
+  version = "${charon.version}-7d2dc39";
   __structuredAttrs = true;
 
   minimalOCamlVersion = "5.1";
@@ -27,7 +27,7 @@ buildDunePackage (finalAttrs: {
     owner = "AeneasVerif";
     repo = "aeneas";
     tag = "nightly-${finalAttrs.version}";
-    hash = "sha256-v3roeH+omGf+Yzi41lNzQkeHorOb6y/yF/72n3eHNQk=";
+    hash = "sha256-m+M+yrAJ/iK/6+xNiQpDKppyhngAG1zcWEFdW51ycgo=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src";

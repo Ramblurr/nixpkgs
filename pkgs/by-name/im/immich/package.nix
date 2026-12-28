@@ -113,7 +113,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "immich";
-  version = "4.0.1";
+  version = "4.0.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -122,14 +122,14 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "immich-app";
     repo = "immich";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tkANSiP2Bf7xsdriozVJDpwsZFN4/dOVepvC56eHtc0=";
+    hash = "sha256-NfzI++Jtn06baiAoOML4N89Tne2g+TMTPY5U9a+haHo=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-/3WGLIX7//c7LgIHhExQ3HUkPdBpR+GViMZ3cqYARqo=";
+    hash = "sha256-zt4C/JcFldbZKox57ESXHkt95+ONMqaHzzUO19j128s=";
   };
 
   cargoRoot = "native";
@@ -140,7 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
       src
       cargoRoot
       ;
-    hash = "sha256-AOy64j7U4X7/rgI+VpofZuOEspTEL6pEMvsiK7wkFZI=";
+    hash = "sha256-AgCk9zjWUhJfFvw5TWCcPWQlW6/LdRJbLNWKEvYTqTg=";
   };
 
   patches = [

@@ -100,7 +100,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   pythonPath = with python3.pkgs; [
     dbus-python
-    python-distutils-extra
+    distutils-extra
     pyatspi
     pycairo
     pygobject3

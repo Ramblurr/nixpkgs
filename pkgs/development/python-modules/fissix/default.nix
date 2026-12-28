@@ -2,26 +2,30 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core_3,
-  platformdirs,
+  flit-core,
+  appdirs,
   pytestCheckHook,
 }:
 
-buildPythonPackage (finalAttrs: {
+let
+  version = "24.4.24";
+in
+
+buildPythonPackage {
   pname = "fissix";
-  version = "26.10.29";
+  inherit version;
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "amyreese";
     repo = "fissix";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-q1Du3o6VStqrsQkPKaVgcFhrk7PW4C3ctm6VRccoxzA=";
+    rev = "v${version}";
+    hash = "sha256-geGctke+1PWFqJyiH1pQ0zWj9wVIjV/SQ5njOOk9gOw=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
-  dependencies = [ platformdirs ];
+  dependencies = [ appdirs ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
@@ -38,4 +42,4 @@ buildPythonPackage (finalAttrs: {
     license = lib.licenses.psfl;
     maintainers = [ lib.maintainers.emily ];
   };
-})
+}

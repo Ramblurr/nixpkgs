@@ -9,16 +9,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "timewall";
-  version = "2.1.3";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "bcyran";
     repo = "timewall";
     tag = finalAttrs.version;
-    hash = "sha256-LpWjpOmKpvlfLbqykN/+6DPntBf1YovZAE0c03JUyns=";
+    hash = "sha256-6tcIFdDJ297EbP/2wF1AR95Gb4z5ygbjNIT94ccIgxQ=";
   };
 
-  cargoHash = "sha256-PAFrSx69UllTu7Exm3O/nB78IfWl7v4yUPx0pzh+ADs=";
+  cargoHash = "sha256-hM8sTzYqoybSO3I2cwUpQE0YOO9PEBNYndR1o1+Bx/U=";
 
   nativeBuildInputs = [
     pkg-config

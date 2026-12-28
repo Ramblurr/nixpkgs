@@ -1,7 +1,6 @@
 {
   lib,
   stdenv,
-  buildPackages,
   fetchurl,
   pkg-config,
   libxml2,
@@ -11,9 +10,6 @@
   libxtst,
   libxpm,
   libx11,
-  libxext,
-  libxinerama,
-  xorgproto,
   libxkbcommon,
   gsl,
 }:
@@ -26,14 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-f8X21xtdN6qbiDAeZJzNW73yJrQi/6dkHz4vbInwCiE=";
   };
 
-  # configure's AX_PROG_CC_FOR_BUILD otherwise picks an unwrapped
-  # <system>-gcc on aarch64-linux that cannot link
-  depsBuildBuild = [ buildPackages.stdenv.cc ];
-
   nativeBuildInputs = [
     pkg-config
-    # The default gtk3 on darwin has no X11 backend
-    (wrapGAppsHook3.override { gtk3 = gtk3-x11; })
+    wrapGAppsHook3
   ];
   buildInputs = [
     gtk3-x11
@@ -41,22 +32,19 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     gsl
     libx11
-    libxext
-    libxinerama
     libxpm
     libxt
     libxtst
-    xorgproto
   ];
-
-  # The bundled xdo.c sets _XOPEN_SOURCE, which hides strdup on darwin
-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-D_DARWIN_C_SOURCE";
 
   makeFlags = [ "gamesdir=$(out)/bin" ];
 
   enableParallelBuilding = true;
 
   meta = {
+    # last successful hydra build on darwin and aarch64-linux were in 2024
+    broken =
+      stdenv.hostPlatform.isDarwin || (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
     description = "X-windows application that will let it snow on the root, in between and on windows";
     mainProgram = "xsnow";
     homepage = "https://ratrabbit.nl/ratrabbit/xsnow/";

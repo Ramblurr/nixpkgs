@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "s3transfer";
-  version = "0.19.3";
+  version = "0.19.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "boto";
     repo = "s3transfer";
     tag = finalAttrs.version;
-    hash = "sha256-Fl1jOZWvggwat8eABfB+WI0bItunNqENBnrHFCKLUSk=";
+    hash = "sha256-BOK8kfTdxM6CInouXrBsQf4/zgL3l/A+VElh1VJj4mA=";
   };
 
   build-system = [ setuptools ];

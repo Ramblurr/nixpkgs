@@ -2,25 +2,25 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  cython_3_2,
+  cython,
   setuptools,
   wheel,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "cython-test-exception-raiser";
-  version = "26.4.1";
+  version = "1.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "twisted";
     repo = "cython-test-exception-raiser";
-    tag = finalAttrs.version;
-    hash = "sha256-TYgb8ZtEcXsVYgspK336H3WaZAYivTMcpvLAY/CEkkA=";
+    rev = "v${version}";
+    hash = "sha256-fwMq0pOrFUJnPndH/a6ghoo6mlcVSxtsWazqE9mCx3M=";
   };
 
   nativeBuildInputs = [
-    cython_3_2
+    cython
     setuptools
     wheel
   ];
@@ -30,11 +30,11 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Testing only. A cython simple extension which is used as helper for twisted/twisted Failure tests";
     homepage = "https://github.com/twisted/cython-test-exception-raiser";
-    changelog = "https://github.com/twisted/cython-test-exception-raiser/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+    changelog = "https://github.com/twisted/cython-test-exception-raiser/blob/${src.rev}/CHANGELOG.rst";
     license = with lib.licenses; [
       publicDomain
       mit
     ];
     maintainers = [ ];
   };
-})
+}

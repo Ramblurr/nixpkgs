@@ -4,7 +4,6 @@
   stdenv,
   pkg-config,
   autoreconfHook,
-  bashNonInteractive,
   gettext,
   glib,
   buildPackages,
@@ -30,13 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     glib # required to satisfy AM_PATH_GLIB_2_0
   ];
-  buildInputs = [
-    bashNonInteractive
-    gettext
-  ];
+  buildInputs = [ gettext ];
   propagatedBuildInputs = [ glib ];
-
-  strictDeps = true;
 
   env = {
     # Doesn't build on Darwin with -std=gnu23. Apply uniformly as C standard target is something unlikely to vary across platforms.
@@ -52,10 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
     make clean
     popd
 
-    substituteInPlace src/Makefile --replace-fail "./predicates_init" "./predicates_init_build"
+    substituteInPlace src/Makefile --replace "./predicates_init" "./predicates_init_build"
   '';
-
-  __structuredAttrs = true;
 
   meta = {
     homepage = "https://gts.sourceforge.net/";

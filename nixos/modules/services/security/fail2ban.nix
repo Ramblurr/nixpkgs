@@ -9,40 +9,28 @@ let
 
   settingsFormat = pkgs.formats.keyValue { };
 
-  mkKeyValue = lib.generators.mkKeyValueDefault { } " = ";
-
   configFormat = pkgs.formats.ini {
-    inherit mkKeyValue;
-  };
-
-  filterFormat = pkgs.formats.ini {
-    inherit mkKeyValue;
-    # Filters parse indented continuation lines as list elements
-    listToValue = lib.concatMapStringsSep "\n  " (lib.generators.mkValueStringDefault { });
+    mkKeyValue = lib.generators.mkKeyValueDefault { } " = ";
   };
 
   mkJailConfig =
     name: attrs:
     lib.optionalAttrs (name != "DEFAULT") { inherit (attrs) enabled; }
     // lib.optionalAttrs (attrs.filter != null) {
-      filter = if builtins.isString attrs.filter then attrs.filter else name;
+      filter = if (builtins.isString lib.filter) then lib.filter else name;
     }
     // attrs.settings;
 
   mkFilter =
     name: attrs:
     lib.nameValuePair "fail2ban/filter.d/${name}.conf" {
-      source = filterFormat.generate "filter.d/${name}.conf" attrs.filter;
+      source = configFormat.generate "filter.d/${name}.conf" attrs.filter;
     };
 
   fail2banConf = configFormat.generate "fail2ban.local" cfg.daemonSettings;
 
   strJails = lib.filterAttrs (_: builtins.isString) cfg.jails;
   attrsJails = lib.filterAttrs (_: builtins.isAttrs) cfg.jails;
-
-  filters = lib.mapAttrs' mkFilter (
-    lib.filterAttrs (_: v: v.filter != null && !builtins.isString v.filter) attrsJails
-  );
 
   jailConf =
     let
@@ -309,7 +297,7 @@ in
                     };
 
                     filter = lib.mkOption {
-                      type = nullOr (either str filterFormat.type);
+                      type = nullOr (either str configFormat.type);
 
                       default = null;
                       description = "Content of the filter used for this jail.";
@@ -379,7 +367,9 @@ in
       "fail2ban/action.d".source = "${cfg.package}/etc/fail2ban/action.d/*.conf";
       "fail2ban/filter.d".source = "${cfg.package}/etc/fail2ban/filter.d/*.conf";
     }
-    // filters;
+    // (lib.mapAttrs' mkFilter (
+      lib.filterAttrs (_: v: v.filter != null && !builtins.isString v.filter) attrsJails
+    ));
 
     systemd.packages = [ cfg.package ];
     systemd.services.fail2ban = {
@@ -390,8 +380,7 @@ in
         fail2banConf
         jailConf
         pathsConf
-      ]
-      ++ lib.mapAttrsToList (_: v: v.source) filters;
+      ];
 
       path = [
         cfg.package

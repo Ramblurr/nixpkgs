@@ -10,7 +10,7 @@
   pytest-aiohttp,
   pytest-cov-stub,
   pytest-timeout,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   setuptools,
   yarl,
 }:
@@ -50,7 +50,7 @@ buildPythonPackage rec {
     pytest-aiohttp
     pytest-cov-stub
     pytest-timeout
-    pytest9_1CheckHook
+    pytestCheckHook
   ];
 
   pythonImportsCheck = [ "aiohasupervisor" ];

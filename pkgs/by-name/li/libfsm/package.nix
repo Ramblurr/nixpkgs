@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   bmake,
-  docbook-xsl-nons,
+  docbook_xsl,
   libxslt,
 }:
 
@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
 
   nativeBuildInputs = [
     bmake
-    docbook-xsl-nons
+    docbook_xsl
     libxslt # xsltproc
   ];
   enableParallelBuilding = true;

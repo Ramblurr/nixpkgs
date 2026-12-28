@@ -13,7 +13,6 @@
   jq,
   libcxx,
   linuxHeaders,
-  bionic,
   freebsd,
   openbsd,
 
@@ -60,9 +59,7 @@ let
   haveLibcxx = stdenv.cc.libcxx != null;
   isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic;
   inherit (stdenv.hostPlatform) isMusl isAarch64 isWindows;
-  androidFromSource = stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.useAndroidPrebuilt;
   noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows;
-  androidSanitizers = androidFromSource && !noSanitizers;
   havePython3 =
     # Python is not available for the following reasons:
     # static build on aarch64-darwin breaks with:
@@ -169,11 +166,6 @@ stdenv.mkDerivation (finalAttrs: {
         # Bootstrap headers must not propagate into libc++ consumers through pkgsStatic.
         "-idirafter ${lib.getDev openbsd.include}/include"
       ]
-      ++ lib.optionals (!haveLibc && androidFromSource) [
-        "-idirafter ${lib.getDev bionic}/include"
-      ]
-      # HWASan's -ffreestanding hides Bionic's SSIZE_MAX from its fortify headers.
-      ++ lib.optional androidSanitizers "-DSSIZE_MAX=LONG_MAX"
     );
 
     # Work around clang’s trying to invoke unprefixed-ld on Darwin when `-target` is passed.
@@ -206,8 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (!haveLibc || bareMetal) [
     (lib.cmakeBool "COMPILER_RT_BUILD_PROFILE" false)
     (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
-    # Android needs emulated TLS when linking libc++abi.
-    (lib.cmakeBool "COMPILER_RT_BAREMETAL_BUILD" (!androidFromSource))
+    (lib.cmakeBool "COMPILER_RT_BAREMETAL_BUILD" true)
     (lib.cmakeFeature "CMAKE_SIZEOF_VOID_P" (toString (stdenv.hostPlatform.parsed.cpu.bits / 8)))
   ]
   ++ lib.optionals (!haveLibc || bareMetal || isDarwinStatic) [
@@ -218,9 +209,6 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals useLLVM [
     (lib.cmakeBool "COMPILER_RT_BUILD_BUILTINS" true)
-  ]
-  # Shared Android runtimes need real link checks for libpthread and librt.
-  ++ lib.optionals (useLLVM && (!androidSanitizers || stdenv.hostPlatform.isStatic)) [
     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
     (lib.cmakeFeature "CMAKE_TRY_COMPILE_TARGET_TYPE" "STATIC_LIBRARY")
   ]
@@ -308,14 +296,6 @@ stdenv.mkDerivation (finalAttrs: {
         ''
       )
     )
-    # LLVM builds shared sanitizer runtimes even for static Android.
-    + lib.optionalString (androidSanitizers && stdenv.hostPlatform.isStatic) ''
-      substituteInPlace cmake/Modules/AddCompilerRT.cmake \
-        --replace-fail 'function(add_compiler_rt_runtime name type)' 'function(add_compiler_rt_runtime name type)
-          if(type STREQUAL "SHARED")
-            return()
-          endif()'
-    ''
     # codesign in sigtool doesn't support the various options used by the build
     # and is present in the bootstrap-tools. Removing find_program prevents the
     # build from trying to use it and failing.
@@ -339,8 +319,7 @@ stdenv.mkDerivation (finalAttrs: {
     + lib.optionalString stdenv.hostPlatform.isMinGW ''
       ln -s $out/lib/*/libclang_rt.builtins.a $out/lib/libgcc.a
     ''
-    # Android gets its startup files from Bionic.
-    + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid) ''
+    + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux) ''
       ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
       ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
       # Note the history of crt{begin,end}S in previous versions of llvm in nixpkg:

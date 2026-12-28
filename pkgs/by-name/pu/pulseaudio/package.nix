@@ -4,7 +4,6 @@
   fetchurl,
   pkg-config,
   libsndfile,
-  bashNonInteractive,
   libtool,
   makeWrapper,
   perlPackages,
@@ -41,7 +40,6 @@
   wrapGAppsHook3,
   fetchpatch2,
   nixosTests,
-  testers,
 
   x11Support ? false,
 
@@ -70,12 +68,12 @@
 
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation rec {
   pname = "${lib.optionalString libOnly "lib"}pulseaudio";
   version = "17.0";
 
   src = fetchurl {
-    url = "https://freedesktop.org/software/pulseaudio/releases/pulseaudio-${finalAttrs.version}.tar.xz";
+    url = "https://freedesktop.org/software/pulseaudio/releases/pulseaudio-${version}.tar.xz";
     hash = "sha256-BTeU1mcaPjl9hJ5HioC4KmPLnYyilr01tzMXu1zrh7U=";
   };
 
@@ -125,7 +123,6 @@ stdenv.mkDerivation (finalAttrs: {
   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libcap ];
 
   buildInputs = [
-    bashNonInteractive
     libtool
     libsndfile
     soxr
@@ -177,8 +174,6 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optional remoteControlSupport lirc
     ++ lib.optional zeroconfSupport avahi
   );
-
-  strictDeps = true;
 
   env =
     lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17")
@@ -259,7 +254,7 @@ stdenv.mkDerivation (finalAttrs: {
   preFixup =
     lib.optionalString (stdenv.hostPlatform.isLinux && (stdenv.hostPlatform == stdenv.buildPlatform)) ''
       wrapProgram $out/libexec/pulse/gsettings-helper \
-       --prefix XDG_DATA_DIRS : "$out/share/gsettings-schemas/pulseaudio-${finalAttrs.version}" \
+       --prefix XDG_DATA_DIRS : "$out/share/gsettings-schemas/${pname}-${version}" \
        --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules"
     ''
     # add .so symlinks for modules to be found under macOS
@@ -286,15 +281,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = {
     inherit (nixosTests) pulseaudio pulseaudio-tcp;
-    pkg-config = testers.hasPkgConfigModules {
-      package = finalAttrs.finalPackage;
-    };
-    cmake-config = testers.hasCmakeConfigModules {
-      package = finalAttrs.finalPackage;
-    };
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Sound server for POSIX and Win32 systems";
@@ -305,14 +292,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     # https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/issues/1089
     badPlatforms = [ lib.systems.inspect.platformPatterns.isStatic ];
-    pkgConfigModules = [
-      "libpulse"
-      "libpulse-simple"
-      "libpulse-mainloop-glib"
-    ];
-    cmakeConfigModules = [
-      "PulseAudio"
-    ];
 
     longDescription = ''
       PulseAudio is a sound server for POSIX and Win32 systems.  A
@@ -324,4 +303,4 @@ stdenv.mkDerivation (finalAttrs: {
       one are easily achieved using a sound server.
     '';
   };
-})
+}

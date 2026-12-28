@@ -110,7 +110,6 @@ in
   pkgsBuildBuild,
 
   # Darwin
-  apple-sdk_26,
   apple-sdk_27,
   cups,
   rsync, # used when preparing .app directory
@@ -340,14 +339,6 @@ buildStdenv.mkDerivation {
     lib.optionals (lib.versionAtLeast version "136") [ ./136-no-buildconfig.patch ]
     # Add MOZ_SYSTEM_DIR env var for native messaging host support
     ++ lib.optionals (lib.versionAtLeast version "133") [ ./133-env-var-for-system-dir.patch ]
-    ++ lib.optionals (lib.versions.major version == "153") [
-      # With libclang 22+, bindgen loops on Objective-C typedefs.
-      (fetchpatch {
-        url = "https://github.com/mozilla-firefox/firefox/commit/e6fa5bb23cbef66335ea17c6bfa87a54a255bc48.patch";
-        hash = "sha256-Bmc5aCCW3HIu87IrpKWQrEchBCFo3KbGDmesrh1OhZs=";
-        includes = [ "third_party/rust/bindgen/*" ];
-      })
-    ]
     ++
       lib.optionals (lib.versionAtLeast version "162" && lib.versionOlder apple-sdk_27.version "27.2")
         [
@@ -497,8 +488,7 @@ buildStdenv.mkDerivation {
   ]
   # LTO is done using clang and lld.
   ++ lib.optionals enableLTO [
-    # compare lto() in build/moz.configure/lto-pgo.configure
-    "--enable-lto=cross,${if stdenv.hostPlatform.isx86_64 then "full" else "thin"}" # Cross-Language LTO
+    "--enable-lto=cross,full" # Cross-Language LTO
     "--enable-linker=lld"
   ]
   ++ lib.optional (isElfhackPlatform stdenv) (enableFeature enableElfhack "elf-hack")
@@ -567,8 +557,7 @@ buildStdenv.mkDerivation {
     zip
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # 153 fails to build with 27.x SDK: https://bugzilla.mozilla.org/show_bug.cgi?id=2046054
-    (if lib.versionAtLeast version "154" then apple-sdk_27 else apple-sdk_26)
+    apple-sdk_27
     cups
   ]
   ++ (lib.optionals (!stdenv.hostPlatform.isDarwin) (

@@ -17,7 +17,6 @@
   alsa-lib,
   zstd,
   aws-lc,
-  dbus,
 
   # Halloy comes with native support for a Tor proxy using Arti
   # https://halloy.chat/configuration/proxy#tor
@@ -68,7 +67,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
         wayland
         vulkan-loader
         libxkbcommon
-        dbus # loaded with dlopen by rfd, for the file dialogs
       ];
     in
     ''

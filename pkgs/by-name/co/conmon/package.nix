@@ -6,13 +6,13 @@
   glib,
   glibc,
   libseccomp,
-  systemdLibs,
+  systemdMinimal,
   nixosTests,
   versionCheckHook,
 }:
 
 let
-  withSystemd = lib.meta.availableOn stdenv.hostPlatform systemdLibs;
+  withSystemd = lib.meta.availableOn stdenv.hostPlatform systemdMinimal;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "conmon";
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     libseccomp
   ]
-  ++ lib.optional withSystemd systemdLibs
+  ++ lib.optional withSystemd systemdMinimal
   ++ lib.optionals (!stdenv.hostPlatform.isMusl) [
     glibc
     glibc.static

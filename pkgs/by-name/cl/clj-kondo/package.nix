@@ -7,11 +7,11 @@
 
 buildGraalvmNativeImage (finalAttrs: {
   pname = "clj-kondo";
-  version = "2026.12.07";
+  version = "2026.12.01";
 
   src = fetchurl {
     url = "https://github.com/clj-kondo/clj-kondo/releases/download/v${finalAttrs.version}/clj-kondo-${finalAttrs.version}-standalone.jar";
-    sha256 = "sha256-brlwLfpQfBtvaoUqAdb68gI8/mtp3DaB+AG5QEA8gQo=";
+    sha256 = "sha256-lR9WYRsYU2Hsm03Mi8GTiPYiBbsBLe7eFz2cXQipylo=";
   };
 
   extraNativeImageBuildArgs = [

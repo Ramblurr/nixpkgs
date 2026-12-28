@@ -9,13 +9,8 @@
   nixosTests,
   nodejs_24,
   python3Packages,
-  unrar,
-  unrar-free,
-  enableUnfree ? false,
+  unar,
 }:
-let
-  unrar' = if enableUnfree then unrar else unrar-free;
-in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "bazarr";
   version = "1.6.3";
@@ -63,7 +58,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       --prefix PATH : ${
         lib.makeBinPath [
           ffmpeg
-          unrar'
+          unar
         ]
       } \
       --prefix PYTHONPATH : ${python3Packages.makePythonPath finalAttrs.passthru.dependencies} \

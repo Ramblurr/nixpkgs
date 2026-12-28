@@ -9,17 +9,15 @@
 
 buildPythonPackage rec {
   pname = "atpublic";
-  version = "9.0.0";
+  version = "5.0";
   pyproject = true;
 
   src = fetchFromGitLab {
-    owner = "flufl";
+    owner = "warsaw";
     repo = "public";
     tag = version;
-    hash = "sha256-jYRm+5aN2wFrd6MeIeWoREpnbZt2n58vn9A2buzVuFM=";
+    hash = "sha256-cqum+4hREu0jO9iFoUUzfzn597BoMAhG+aanwnh8hb8=";
   };
-
-  sourceRoot = "${src.name}/packages/atpublic";
 
   build-system = [ hatchling ];
 

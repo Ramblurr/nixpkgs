@@ -38,8 +38,6 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/devbox completion zsh)
   '';
 
-  __structuredAttrs = true;
-
   meta = {
     description = "Instant, easy, predictable shells and containers";
     homepage = "https://www.jetify.com/devbox";

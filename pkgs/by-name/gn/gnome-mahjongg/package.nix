@@ -19,11 +19,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnome-mahjongg";
-  version = "51.2";
+  version = "51.1";
 
   src = fetchurl {
     url = "mirror://gnome/sources/gnome-mahjongg/${lib.versions.major finalAttrs.version}/gnome-mahjongg-${finalAttrs.version}.tar.xz";
-    hash = "sha256-Ne34K5VQQVN+vGq//CvM0jeApdNPxQvEuMLRNTV5IeQ=";
+    hash = "sha256-LvmhzSRtjMyczSf6Q1+XKoHe+c8+zMTIgMu4kp/7iCE=";
   };
 
   nativeBuildInputs = [

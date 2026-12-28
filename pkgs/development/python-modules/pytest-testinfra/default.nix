@@ -14,13 +14,13 @@
 
 buildPythonPackage rec {
   pname = "pytest-testinfra";
-  version = "11.0.0";
+  version = "10.2.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "pytest_testinfra";
     inherit version;
-    hash = "sha256-cV2pN39lyVG9HUfXOxKigyga1pR7KwpqWP3InrO+lZ4=";
+    hash = "sha256-U3/V64jaYYwfRhJIqiBZTPjURRLoUZsjmDfoOHXh6c0=";
   };
 
   build-system = [

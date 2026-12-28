@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "genext2fs";
-  version = "1.7.3";
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "bestouff";
     repo = "genext2fs";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-nQ9euSQMf1E7V7E34R2zu65/re//2YOPYPxSXHoFmAE=";
+    sha256 = "sha256-9LAU5XuCwwEhU985MzZ2X+YYibvyECULQSn9X2jdj5I=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];

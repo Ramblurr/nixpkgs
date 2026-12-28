@@ -25,11 +25,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "groonga";
-  version = "16.2.0";
+  version = "16.1.5";
 
   src = fetchurl {
     url = "https://packages.groonga.org/source/groonga/groonga-${finalAttrs.version}.tar.gz";
-    hash = "sha256-9RQK06dVUelbNr0cFP55jP72V7LJeNCRJ1i3gfwnnxw=";
+    hash = "sha256-966EPoCuxKi4N0O1cMD4L/5Ek5QF2whD8G7NYZCAFHY=";
   };
 
   patches = [
@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     mecab
     kytea
     libstemmer
+    msgpack-c
   ]
   ++ lib.optionals lz4Support [
     lz4
@@ -60,10 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals suggestSupport [
     zeromq
     libevent
-  ];
-
-  propagatedBuildInputs = [
-    msgpack-c
   ];
 
   env.NIX_CFLAGS_COMPILE = lib.optionalString zlibSupport "-I${zlib.dev}/include";
@@ -78,10 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (postgresqlPackages) pgroonga;
     pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
-    };
-    cmake-config = testers.hasCmakeConfigModules {
-      package = finalAttrs.finalPackage;
-      nativeBuildInputs = [ pkg-config ];
+      moduleNames = [ "groonga" ];
     };
   };
 
@@ -99,7 +93,5 @@ stdenv.mkDerivation (finalAttrs: {
       Groonga is an open-source fulltext search engine and column store.
       It lets you write high-performance applications that requires fulltext search.
     '';
-    pkgConfigModules = [ "groonga" ];
-    cmakeConfigModules = [ "Groonga" ];
   };
 })

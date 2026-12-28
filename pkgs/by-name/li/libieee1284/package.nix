@@ -8,7 +8,7 @@
   libtool,
   xmlto,
   docbook_xml_dtd_412,
-  docbook-xsl-nons,
+  docbook_xsl,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     libtool
     xmlto
     docbook_xml_dtd_412
-    docbook-xsl-nons
+    docbook_xsl
   ];
 
   configureFlags = [

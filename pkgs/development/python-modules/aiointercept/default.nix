@@ -8,7 +8,7 @@
   lib,
   multidict,
   pytest-asyncio,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   requests,
   yarl,
 }:
@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
     ddt
     httpx
     pytest-asyncio
-    pytest9_1CheckHook
+    pytestCheckHook
     requests
   ];
 

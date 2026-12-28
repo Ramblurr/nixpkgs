@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pylacus";
-  version = "1.28.2";
+  version = "1.28.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ail-project";
     repo = "PyLacus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fXOOuMSdMvH3CMMk1EIsSEThn3Fi8GbSe4SNkLtyfko=";
+    hash = "sha256-DDb2n9hs6jrxi5wxO8eeFtwtjPbuRhsPZh720S2HSt8=";
   };
 
   build-system = [ poetry-core ];

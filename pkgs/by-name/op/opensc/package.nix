@@ -12,7 +12,7 @@
   pcsclite,
   libassuan,
   libxt,
-  docbook-xsl-nons,
+  docbook_xsl,
   libxslt,
   docbook_xml_dtd_412,
   nix-update-script,
@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-doc"
     "--localstatedir=/var"
     "--sysconfdir=/etc"
-    "--with-xsl-stylesheetsdir=${docbook-xsl-nons}/xml/xsl/docbook"
+    "--with-xsl-stylesheetsdir=${docbook_xsl}/xml/xsl/docbook"
   ]
   ++
     lib.optional (!stdenv.hostPlatform.isDarwin)

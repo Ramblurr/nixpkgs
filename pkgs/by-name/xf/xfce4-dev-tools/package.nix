@@ -4,7 +4,7 @@
   fetchFromGitLab,
   autoreconfHook,
   bashNonInteractive,
-  docbook-xsl-nons,
+  docbook_xsl,
   libxslt,
   meson,
   pkg-config,
@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     autoreconfHook
-    docbook-xsl-nons
+    docbook_xsl
     libxslt # for xsltproc
     # x-d-t itself is not a meson project, but the xfce-do-release script wants
     # `meson rewrite kwargs`, thus this is checked by `AC_CHECK_PROGS`.

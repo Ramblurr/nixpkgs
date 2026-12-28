@@ -2,11 +2,9 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-
-  # build-system
   setuptools,
 
-  # dependencies
+  # propagates
   django,
   jwcrypto,
   oauthlib,
@@ -25,20 +23,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-oauth-toolkit";
-  version = "3.4.1-unstable-2026-10-29";
+  version = "3.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-oauth";
     repo = "django-oauth-toolkit";
-    rev = "285ba9c38306bccf798cc4f9fe64fbbae8659e40";
-    hash = "sha256-wz8W9VSl+vEh+/dV2BFCMtSJGvrpsJSStSwI0ETfLoI=";
+    tag = finalAttrs.version;
+    hash = "sha256-UsnfGOyVk5w0grG6cTgMmfo+HyrZtsER338YobLyk08=";
   };
-
-  patches = [
-    # https://github.com/django-oauth/django-oauth-toolkit/pull/1951
-    ./oauthlib-4.0.1-compat.patch
-  ];
 
   build-system = [ setuptools ];
 
@@ -77,8 +70,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "OAuth2 goodies for the Djangonauts";
     homepage = "https://github.com/django-oauth/django-oauth-toolkit";
-    # TODO: restore when switching back to a release
-    #changelog = "https://github.com/django-oauth/django-oauth-toolkit/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/django-oauth/django-oauth-toolkit/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.bsd2;
     maintainers = [ ];
   };

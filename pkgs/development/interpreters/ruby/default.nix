@@ -30,7 +30,6 @@
   linuxPackages,
   libsystemtap,
   gitUpdater,
-  testers,
 }@args:
 
 let
@@ -120,7 +119,6 @@ let
           },
           useBaseRuby ? stdenv.hostPlatform != stdenv.buildPlatform,
           gitUpdater,
-          testers,
         }:
         stdenv.mkDerivation (finalAttrs: {
           pname = "ruby";
@@ -350,8 +348,6 @@ let
 
           disallowedRequisites = op (!jitSupport) stdenv.cc ++ op useBaseRuby baseRuby;
 
-          __structuredAttrs = true;
-
           meta = {
             description = "Object-oriented language for quick and easy programming";
             homepage = "https://www.ruby-lang.org/";
@@ -359,7 +355,6 @@ let
             platforms = lib.platforms.all;
             mainProgram = "ruby";
             knownVulnerabilities = op (lib.versionOlder ver.majMin "3.0") "This Ruby release has reached its end of life. See https://www.ruby-lang.org/en/downloads/branches/.";
-            pkgConfigModules = [ "ruby-${ver.majMin}" ];
           };
 
           passthru = rec {
@@ -389,7 +384,6 @@ let
               buildGems
               gems
               ;
-            tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
           }
           // lib.optionalAttrs useBaseRuby {
             inherit baseRuby;

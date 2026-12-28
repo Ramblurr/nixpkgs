@@ -9,7 +9,7 @@
   setuptools_80,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "adax-local";
   version = "0.3.0";
   pyproject = true;
@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Danielhiversen";
     repo = "pyAdaxLocal";
-    tag = finalAttrs.version;
+    tag = version;
     hash = "sha256-8gVpUYQoE4V3ATR6zFAz/sARyEmHu9lYyGchTpS1eX8=";
   };
 
@@ -38,8 +38,8 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Module for local access to Adax";
     homepage = "https://github.com/Danielhiversen/pyAdaxLocal";
-    changelog = "https://github.com/Danielhiversen/pyAdaxLocal/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/Danielhiversen/pyAdaxLocal/releases/tag/${src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };
-})
+}

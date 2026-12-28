@@ -33,14 +33,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wezterm";
-  version = "0-unstable-2026-12-21";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "wezterm";
     repo = "wezterm";
-    rev = "d3ea91de7c80dbf1d4833c1e636ca4c9efe42630";
+    rev = "01821526971234923bc13a67bb3296556b56260f";
     fetchSubmodules = true;
-    hash = "sha256-yMQnhAWL0Yi2qB2A0JqbiKdUU2E+TU8N0+pPplY9uT0=";
+    hash = "sha256-l+Hlq02ut9G3vs2cVncDLbFSPFcXhiBMMQoz3u6Yrbo=";
   };
 
   postPatch = ''

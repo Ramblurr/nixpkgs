@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rapidfuzz";
-  version = "4.0.1";
+  version = "4.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rapidfuzz";
     repo = "RapidFuzz";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZofIos5Zy6STKgcLNpb5DQGFxTYG1SKF5xWwkGgEZM8=";
+    hash = "sha256-yJPfLS/BlPPEkG1bPLLaInMFd5m4Wc0YuicO4KeV/TM=";
   };
 
   postPatch = ''

@@ -11,9 +11,9 @@
   setuptools,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "python3-gnutls";
-  version = "3.1.14";
+  version = "3.1.10";
   pyproject = true;
 
   disabled = !isPy3k;
@@ -21,8 +21,8 @@ buildPythonPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "AGProjects";
     repo = "python3-gnutls";
-    tag = "release-${finalAttrs.version}";
-    hash = "sha256-2nHNpdzOw1eX7XCyCX4SkMaV3riRUp/EwRQkP9x9yvQ=";
+    tag = "release-${version}";
+    hash = "sha256-AdFRF3ZlkkAoSm5rvf/09FSYIo7SsZ38sD2joOLyukA=";
   };
 
   nativeBuildInputs = [ setuptools ];
@@ -65,4 +65,4 @@ buildPythonPackage (finalAttrs: {
 
     '';
   };
-})
+}

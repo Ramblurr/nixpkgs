@@ -1,19 +1,25 @@
 {
   lib,
   rustPlatform,
-  fetchCrate,
+  fetchFromGitHub,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "runiq";
-  version = "2.1.0";
+  version = "2.0.0-unstable-2024-08-19";
 
-  src = fetchCrate {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-mTGgByXMLBmdcGG2mdofwG9sgJv8o+UwwvU19OI0U/4=";
+  src = fetchFromGitHub {
+    owner = "whitfin";
+    repo = "runiq";
+    rev = "a642926f6ec09d4faeebebb563d4aed89e0d36fb";
+    hash = "sha256-DWP0kbTjXlyUI/+bHgom9/XJ2XW/BJEU4xvIisPVug0=";
   };
 
-  cargoHash = "sha256-SzSAwa8Mah1fLqoyu+NRQ77IJvbX3VhAqCzrIidW2hg=";
+  cargoLock.lockFile = ./Cargo.lock;
+
+  postPatch = ''
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
+  '';
 
   meta = {
     description = "Efficient way to filter duplicate lines from input, à la uniq";

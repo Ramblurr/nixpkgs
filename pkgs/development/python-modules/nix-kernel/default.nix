@@ -11,7 +11,7 @@
 
 buildPythonPackage {
   pname = "nix-kernel";
-  version = "0-unstable-2020-05-27";
+  version = "unstable-2020-04-26";
   pyproject = true;
 
   disabled = !isPy3k;

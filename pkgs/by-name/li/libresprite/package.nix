@@ -21,22 +21,28 @@
   zlib,
   SDL2,
   SDL2_image,
+  lua5_2_compat,
 
   nixosTests,
 }:
+let
+  lua = lua5_2_compat;
+in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libresprite";
-  version = "1.3";
+  version = "1.2";
 
   src = fetchFromGitHub {
     owner = "LibreSprite";
     repo = "LibreSprite";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-LdHDjUXbO/vYUGWlzGoKDusWRmlGzOIMBugV6QtcA28=";
+    hash = "sha256-jXjrA859hR46Cp5qi6Z1C+hLWCUR7yGlASOGlTveeW8=";
   };
   patches = [
+    # From https://github.com/LibreSprite/LibreSprite/pull/565
+    ./cmake4.diff
     # Remove Homebrew-specific brew invocation for libarchive on Darwin;
     # Nix provides libarchive directly via buildInputs.
     ./no-brew.patch
@@ -62,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     SDL2
     SDL2_image
+    lua
     # no v8 due to missing libplatform and libbase
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [

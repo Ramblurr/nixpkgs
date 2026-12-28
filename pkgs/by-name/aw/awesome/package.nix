@@ -32,7 +32,7 @@
   doxygen,
   xmlto,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   findXMLCatalogs,
   libxkbcommon,
   xcbutilxrm,
@@ -108,7 +108,7 @@ stdenv.mkDerivation rec {
     pkg-config
     xmlto
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
     findXMLCatalogs
     asciidoctor
     gobject-introspection

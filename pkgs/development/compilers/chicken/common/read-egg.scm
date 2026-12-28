@@ -9,25 +9,19 @@
 
 (printf "[~A]\n" (env-var "EGG_NAME"))
 
-(define (format-deps deps)
-  (string-intersperse
-   (map (lambda (dep)
-          (sprintf "~S"
-                   (->string (if (list? dep)
-                                 (car dep)
-                                 dep))))
-        (or deps '()))
-   ", "))
-
+(define dependencies
+  (map (lambda (dep)
+         (->string (if (list? dep)
+                       (car dep)
+                       dep)))
+       (append
+        (ref 'dependencies egg eqv? '())
+        ;; TODO separate this into `buildInputs` and `propagatedBuildInputs`
+        (ref 'build-dependencies egg eqv? '()))))
 (printf "dependencies = [~A]\n"
-        (format-deps
-         (append
-          (or (ref 'dependencies egg) '())
-          ;; TODO separate this into `buildInputs` and `propagatedBuildInputs`
-          (or (ref 'build-dependencies egg) '()))))
-
-(printf "testDependencies = [~A]\n"
-        (format-deps (ref 'test-dependencies egg)))
+        (string-intersperse (map (lambda (dep) (sprintf "~S" dep))
+                                 dependencies)
+                            ", "))
 
 (define license (ref 'license egg))
 (printf "license = ~S\n"

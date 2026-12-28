@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "ourgroceries";
-  version = "1.7.1";
+  version = "1.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ljmerza";
     repo = "py-our-groceries";
     tag = version;
-    hash = "sha256-RqZTncDeMEFhHT5RSOPelZOCWD3hX5GklBwIy0QhQ+Q=";
+    hash = "sha256-+yBQhgXkS7VZNpIXhGFqad9w3hXbsSzIRJqbuHRqgdw=";
   };
 
   build-system = [ setuptools ];

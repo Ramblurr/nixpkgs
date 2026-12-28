@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core_3,
+  flit-core,
   pytestCheckHook,
   tomli,
 }:
@@ -19,7 +19,7 @@ buildPythonPackage rec {
     hash = "sha256-Du37ySvAL9iwGec5wbWxwLTYm+kcDSOs5OJ5Sw7R87g=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   nativeCheckInputs = [
     pytestCheckHook

@@ -8,11 +8,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "ledger-live-desktop";
-  version = "4.32.1";
+  version = "4.32.0";
 
   src = fetchurl {
     url = "https://download.live.ledger.com/ledger-live-desktop-${finalAttrs.version}-linux-x86_64.AppImage";
-    hash = "sha256-KLLMnCYdxVEfT51ZesrebMAkZ0h2cd6RxQPXJvP2JyY=";
+    hash = "sha256-XLbE9eJUbFy8gaC2anmbjXqs3adsg8b274L4fo0gO/w=";
   };
 
   nativeBuildInputs = [ makeWrapper ];

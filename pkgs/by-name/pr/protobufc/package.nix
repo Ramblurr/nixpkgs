@@ -7,7 +7,6 @@
   protobuf_33,
   zlib,
   buildPackages,
-  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -54,17 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.PROTOC = lib.getExe buildPackages.protobuf_33;
 
-  strictDeps = true;
-  __structuredAttrs = true;
-
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
   meta = {
     homepage = "https://github.com/protobuf-c/protobuf-c/";
     description = "C bindings for Google's Protocol Buffers";
     license = lib.licenses.bsd2;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ nickcao ];
-    pkgConfigModules = [ "libprotobuf-c" ];
   };
 })

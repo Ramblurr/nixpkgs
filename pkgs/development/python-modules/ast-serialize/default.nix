@@ -7,19 +7,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ast-serialize";
-  version = "0.13.1";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mypyc";
     repo = "ast_serialize";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VjMCQnWhthYUK3OXI+9yJUxx2H++i4ex+zX5NTMafdU=";
+    hash = "sha256-7MNtry/GDUpjuh/rMB+R4wAQpPAG/yLNGqH4tEyK7tw=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-jDV0xmlM824Thfb1UdIYum3PEp9z5hC44Qh56gFH3dM=";
+    hash = "sha256-iw1qkQoagmS+8e9znEEo4EZocu+ECL4c+egBY2TOrk0=";
   };
 
   build-system = [

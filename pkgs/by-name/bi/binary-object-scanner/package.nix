@@ -1,56 +1,41 @@
 {
   lib,
-  stdenv,
-  fetchFromGitHub,
   buildDotnetModule,
   dotnetCorePackages,
-  nix-update-script,
+  fetchFromGitHub,
 }:
 
-buildDotnetModule (finalAttrs: {
-  pname = "binary-object-scanner";
-  version = "3.10.1";
-
-  __structuredAttrs = true;
-  strictDeps = true;
+buildDotnetModule rec {
+  pname = "BinaryObjectScanner";
+  version = "3.3.4";
 
   src = fetchFromGitHub {
     owner = "SabreTools";
     repo = "BinaryObjectScanner";
-    tag = finalAttrs.version;
-    hash = "sha256-V9uFfRpjfeRX8tZ3aPuwp5/TY3mFMby7x4qkkWWWJVY=";
+    tag = version;
+    hash = "sha256-FiSBJO4ic/KjokUEP0uB1WNfFRcOWH/x0y9yJMKnl4Q=";
   };
 
-  doCheck = true;
-
-  __darwinAllowLocalNetworking = true;
-  dotnet-runtime = dotnetCorePackages.runtime_10_0;
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-
-  dotnetFlags = [
-    "-p:TargetFramework=net10.0"
-    "-p:PublishSingleFile=false"
-  ];
-
-  dotnetTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-    "--environment"
-    "DOTNET_SYSTEM_NET_DISABLEIPV6=1"
-  ];
-
-  executables = [ "ProtectionScan" ];
+  dotnet-sdk = dotnetCorePackages.sdk_9_0;
+  dotnet-runtime = dotnetCorePackages.runtime_9_0;
+  dotnetFlags = [ "-p:TargetFramework=net9.0" ];
   nugetDeps = ./deps.json;
-  projectFile = "ProtectionScan/ProtectionScan.csproj";
-  testProjectFile = "BinaryObjectScanner.Test/BinaryObjectScanner.Test.csproj";
 
-  passthru.updateScript = nix-update-script { };
+  projectFile = [
+    "ProtectionScan/ProtectionScan.csproj"
+    "ExtractionTool/ExtractionTool.csproj"
+  ];
+  executables = [
+    "ProtectionScan"
+    "ExtractionTool"
+  ];
 
   meta = {
-    description = "Copy protection, packer, and archive scanner";
     homepage = "https://github.com/SabreTools/BinaryObjectScanner";
-    changelog = "https://github.com/SabreTools/BinaryObjectScanner/releases/tag/${finalAttrs.src.tag}";
+    description = "C# protection, packer, and archive scanning library. Provides ProtectionScan and ExtractionTool";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ hughobrien ];
-    platforms = lib.platforms.unix;
+    platforms = lib.platforms.unix ++ lib.platforms.windows;
     mainProgram = "ProtectionScan";
   };
-})
+}

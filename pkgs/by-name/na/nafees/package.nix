@@ -2,15 +2,11 @@
   lib,
   stdenv,
   fetchurl,
-  installFonts,
   unzip,
 }:
 
 stdenv.mkDerivation {
   name = "nafees";
-
-  __structuredAttrs = true;
-  strictDeps = true;
 
   srcs = [
     (fetchurl {
@@ -38,12 +34,15 @@ stdenv.mkDerivation {
     })
   ];
 
-  nativeBuildInputs = [
-    installFonts
-    unzip
-  ];
+  nativeBuildInputs = [ unzip ];
 
   sourceRoot = ".";
+
+  installPhase = ''
+    mkdir -p $out/share/fonts/truetype
+    cp *.ttf $out/share/fonts/truetype
+    # cp $riqa/*.ttf $out/share/fonts/truetype
+  '';
 
   outputHashAlgo = "sha256";
   outputHashMode = "recursive";

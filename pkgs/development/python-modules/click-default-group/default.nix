@@ -4,7 +4,7 @@
   click,
   fetchFromGitHub,
   pytestCheckHook,
-  flit-core_3,
+  flit-core,
 }:
 
 buildPythonPackage rec {
@@ -19,7 +19,7 @@ buildPythonPackage rec {
     hash = "sha256-9Vk4LdgLDAWG2YCQPLKR6PIVnULmpOoe7RtS8DgWARo=";
   };
 
-  nativeBuildInputs = [ flit-core_3 ];
+  nativeBuildInputs = [ flit-core ];
 
   propagatedBuildInputs = [ click ];
 

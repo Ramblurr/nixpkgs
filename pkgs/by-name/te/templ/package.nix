@@ -9,8 +9,6 @@ buildGoModule (finalAttrs: {
   pname = "templ";
   version = "0.3.1118";
 
-  __structuredAttrs = true;
-
   src = fetchFromGitHub {
     owner = "a-h";
     repo = "templ";

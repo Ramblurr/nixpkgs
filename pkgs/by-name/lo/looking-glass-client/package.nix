@@ -2,7 +2,6 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  fetchpatch,
   pkg-config,
   cmake,
   freefont_ttf,
@@ -54,20 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./nanosvg-unvendor.diff
-    (fetchpatch {
-      # nettle 4 compat
-      # https://github.com/gnif/LookingGlass/pull/1271
-      url = "https://github.com/gnif/PureSpice/commit/8177f993b04fd3193d3437c53fcc2fcd97bb938f.patch";
-      hash = "sha256-q1jdhm4vutw5sEd2V7biHTGNq8vy1Mhoy3ZRIHTAd7M=";
-      stripLen = 1;
-      extraPrefix = "repos/PureSpice/";
-    })
   ];
-
-  postPatch = ''
-    echo ${finalAttrs.src.rev} > VERSION
-    cd client
-  '';
 
   nativeBuildInputs = [
     cmake
@@ -120,6 +106,11 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (!waylandSupport) [ "-DENABLE_WAYLAND=no" ]
   ++ lib.optionals (!pulseSupport) [ "-DENABLE_PULSEAUDIO=no" ]
   ++ lib.optionals (!pipewireSupport) [ "-DENABLE_PIPEWIRE=no" ];
+
+  postUnpack = ''
+    echo ${finalAttrs.src.rev} > source/VERSION
+    export sourceRoot="source/client"
+  '';
 
   postInstall = ''
     mkdir -p $out/share/pixmaps

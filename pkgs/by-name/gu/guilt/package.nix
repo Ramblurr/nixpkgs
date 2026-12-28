@@ -1,7 +1,7 @@
 {
   asciidoc,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   fetchFromGitHub,
   gawk,
   git,
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     asciidoc
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
     makeWrapper
     perl
     xmlto

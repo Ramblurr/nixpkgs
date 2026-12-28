@@ -20,7 +20,6 @@
   withFonts ? true,
   freetype,
   libbluray-full, # Used for tests
-  testers,
 }:
 
 let
@@ -35,12 +34,12 @@ let
     jdk = jdk21;
   };
 in
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation rec {
   pname = "libbluray";
   version = "1.4.1";
 
   src = fetchurl {
-    url = "https://get.videolan.org/libbluray/${finalAttrs.version}/libbluray-${finalAttrs.version}.tar.xz";
+    url = "https://get.videolan.org/libbluray/${version}/libbluray-${version}.tar.xz";
     hash = "sha256-drXcQAl/KNyk67AJyY7VEyGyknRT91zHLPdKzQm59Ek=";
   };
 
@@ -71,8 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = lib.optional withAACS libaacs;
 
-  strictDeps = true;
-
   env.NIX_LDFLAGS =
     lib.optionalString withAACS "-L${libaacs}/lib -laacs"
     + lib.optionalString withBDplus " -L${libbdplus}/lib -lbdplus";
@@ -87,11 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
     tests = {
       # Verify the "full" package when verifying changes to this package
       inherit libbluray-full;
-      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     };
   };
-
-  __structuredAttrs = true;
 
   meta = {
     homepage = "http://www.videolan.org/developers/libbluray.html";
@@ -100,6 +94,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl21;
     maintainers = [ lib.maintainers.amarshall ];
     platforms = lib.platforms.unix;
-    pkgConfigModules = [ "libbluray" ];
   };
-})
+}

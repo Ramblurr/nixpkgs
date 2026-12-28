@@ -19,14 +19,9 @@ buildPythonPackage rec {
     hash = "sha256-7VHcuINhe17lRNkHUnZkVOEtD6mVWk5gu0NbrLZwprg=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'flit_core >=2,<4' flit_core
-  '';
+  nativeBuildInputs = [ flit-core ];
 
-  build-system = [ flit-core ];
-
-  dependencies = [
+  propagatedBuildInputs = [
     inform
     sly
   ];

@@ -4,7 +4,7 @@
   fetchurl,
   bashNonInteractive,
   gnuplot,
-  sox_ng,
+  sox,
   flac,
   id3v2,
   vorbis-tools,
@@ -14,7 +14,7 @@
 let
   path = lib.makeBinPath [
     gnuplot
-    sox_ng
+    sox
     flac
     id3v2
     vorbis-tools

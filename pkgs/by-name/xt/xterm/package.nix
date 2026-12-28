@@ -24,14 +24,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xterm";
-  version = "414";
+  version = "412";
 
   src = fetchurl {
     urls = [
       "https://invisible-island.net/archives/xterm/xterm-${finalAttrs.version}.tgz"
       "https://invisible-mirror.net/archives/xterm/xterm-${finalAttrs.version}.tgz"
     ];
-    hash = "sha256-HFGzH6BeB8xNnxjXKxzrXLe+u2V1EY+Z5v4lOUZ60rQ=";
+    hash = "sha256-tIvHgMHLwU9tiSafflk3Eq9glYdpYNZQvii1Xl2tZaY=";
   };
 
   patches = [ ./sixel-256.support.patch ];
@@ -117,8 +117,6 @@ stdenv.mkDerivation (finalAttrs: {
       ignoredVersions = "[a-z]$";
     };
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Terminal emulator for the X Window System";

@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  flit-core_3,
+  flit-core,
   unittestCheckHook,
 }:
 
@@ -17,7 +17,7 @@ buildPythonPackage rec {
     hash = "sha256-vq5XqZ+kgIRTKTXuKWi4Zh24YYYuyCxvIfSs3W2DUHM=";
   };
 
-  dependencies = [ flit-core_3 ];
+  dependencies = [ flit-core ];
 
   nativeCheckInputs = [ unittestCheckHook ];
 

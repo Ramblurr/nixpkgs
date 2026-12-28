@@ -2,22 +2,25 @@
   lib,
   stdenvNoCC,
   fetchzip,
-  installFonts,
 }:
 
-stdenvNoCC.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation rec {
   pname = "freefont-ttf";
   version = "20120503";
 
   src = fetchzip {
-    url = "mirror://gnu/freefont/freefont-ttf-${finalAttrs.version}.zip";
+    url = "mirror://gnu/freefont/freefont-ttf-${version}.zip";
     hash = "sha256-K3kVHGcDTxQ7N7XqSdwRObriVkBoBYPKHbyYrYvm7VU=";
   };
 
-  nativeBuildInputs = [ installFonts ];
+  installPhase = ''
+    runHook preInstall
 
-  strictDeps = true;
-  __structuredAttrs = true;
+    mkdir -p $out/share/fonts/truetype
+    mv *.ttf $out/share/fonts/truetype
+
+    runHook postInstall
+  '';
 
   meta = {
     description = "GNU Free UCS Outline Fonts";
@@ -31,4 +34,4 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     platforms = lib.platforms.all;
     maintainers = [ ];
   };
-})
+}

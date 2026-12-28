@@ -13,12 +13,12 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "opendal";
-  version = "0.48.0";
+  version = "0.47.12";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-BGggGmn6qJstzbo9+Bss0+2BCDNCg9uVufIn/Zq3jAY=";
+    hash = "sha256-VD+lhXhYASu7V8C6hzQgnUo+UxWZypdu4j3GCSDfzZU=";
   };
 
   cargoRoot = "bindings/python";
@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
       src
       cargoRoot
       ;
-    hash = "sha256-YuUK2GRPZAmCOkEYegQPTrW3E0LFh4Ly1oC9tbRpPrk=";
+    hash = "sha256-Lg6drXQLgmVKODmnK2FPaXLCoHtySx3ayfYhl8pEU38=";
   };
 
   env = {

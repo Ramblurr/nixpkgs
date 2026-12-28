@@ -4,14 +4,14 @@
   fetchFromGitHub,
   flac2mp3,
   ffmpeg,
-  sox_ng,
+  sox,
 }:
 
 let
   runtimeDeps = [
     ffmpeg
     flac2mp3
-    sox_ng
+    sox
   ];
 in
 buildNpmPackage (finalAttrs: {

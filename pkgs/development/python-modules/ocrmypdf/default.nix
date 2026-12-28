@@ -5,12 +5,11 @@
   fetchFromGitHub,
   fpdf2,
   ghostscript_headless,
+  hatch-vcs,
   hatchling,
   hypothesis,
   img2pdf,
   jbig2enc,
-  numpy,
-  onnxruntime,
   packaging,
   pdfminer-six,
   pillow-heif,
@@ -23,7 +22,6 @@
   pytest-xdist,
   pytestCheckHook,
   python-dotenv,
-  rapidocr,
   rich,
   reportlab,
   replaceVars,
@@ -38,14 +36,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ocrmypdf";
-  version = "17.16.0";
+  version = "17.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ocrmypdf";
     repo = "OCRmyPDF";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H+mXJmUQTALZJUA0UMSMJWiY+DVTg0bS/+Ybu3dKQ+A=";
+    # The content of .git_archival.txt is substituted upon tarball creation,
+    # which creates indeterminism if master no longer points to the tag.
+    # See https://github.com/ocrmypdf/OCRmyPDF/issues/841
+    postFetch = ''
+      rm "$out/.git_archival.txt"
+    '';
+    hash = "sha256-4gjA33EEY9v+dmXh2yMthnE9x8lJ+wU1ZVBN5fnoqdA=";
   };
 
   patches = [
@@ -59,6 +63,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   build-system = [
+    hatch-vcs
     hatchling
   ];
 
@@ -81,10 +86,6 @@ buildPythonPackage (finalAttrs: {
 
   optional-dependencies = {
     heic = [ pillow-heif ];
-    rapidocr = [
-      onnxruntime
-      rapidocr
-    ];
     watcher = [
       cyclopts
       python-dotenv
@@ -95,7 +96,6 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     hypothesis
-    numpy
     pytest-xdist
     pytestCheckHook
     reportlab

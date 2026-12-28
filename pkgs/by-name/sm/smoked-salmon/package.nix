@@ -6,7 +6,7 @@
   lame,
   mp3val,
   python3Packages,
-  sox_ng,
+  sox,
 }:
 let
   runtimeDeps = [
@@ -14,7 +14,7 @@ let
     flac
     lame
     mp3val
-    sox_ng
+    sox
   ];
 in
 python3Packages.buildPythonApplication (finalAttrs: {

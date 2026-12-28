@@ -4,7 +4,6 @@
   fetchFromGitHub,
   meson,
   ninja,
-  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -52,11 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
     ' src/ldacBT_api.c > VERSION
   '';
 
-  strictDeps = true;
-  __structuredAttrs = true;
-
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
   meta = {
     description = "Sony LDAC Bluetooth decoder library (from AOSP via open-vela)";
     homepage = "https://github.com/open-vela/external_libldac";
@@ -64,10 +58,5 @@ stdenv.mkDerivation (finalAttrs: {
     # libldac code detects & #error's out on non-LE byte order
     platforms = lib.platforms.littleEndian;
     maintainers = with lib.maintainers; [ qweered ];
-    pkgConfigModules = [
-      "ldacBT-abr"
-      "ldacBT-dec"
-      "ldacBT-enc"
-    ];
   };
 })

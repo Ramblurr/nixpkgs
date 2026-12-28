@@ -2,8 +2,8 @@
   stdenv,
   lib,
   fetchurl,
-  docbook-xsl-nons,
-  docbook-xsl-ns,
+  docbook_xsl,
+  docbook_xsl_ns,
   gettext,
   libxml2,
   libxslt,
@@ -42,6 +42,8 @@ buildPerlPackage rec {
     ./gettext-1.0-msginit-compat.patch
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs =
     # the tests for the tex-format use kpsewhich -- texlive's file finding utility.
     # We don't want to depend on texlive here, so we replace it with a minimal
@@ -58,8 +60,8 @@ buildPerlPackage rec {
       gettext
       libxml2
       libxslt
-      docbook-xsl-nons
-      docbook-xsl-ns
+      docbook_xsl
+      docbook_xsl_ns
       ModuleBuild
       docbook_xml_dtd_45
       docbook_sgml_dtd_41

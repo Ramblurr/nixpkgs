@@ -10,7 +10,7 @@
   gobject-introspection,
   libxml2,
   gtk-doc,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_43,
   dbus,
   xvfb-run,
@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
     gobject-introspection
     libxml2
     gtk-doc
-    docbook-xsl-nons
+    docbook_xsl
     docbook_xml_dtd_43
     dbus
     glib

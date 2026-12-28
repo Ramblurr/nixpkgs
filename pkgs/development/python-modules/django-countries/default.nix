@@ -13,6 +13,7 @@
   # tests
   django,
   djangorestframework,
+  graphene-django,
   pytestCheckHook,
   pytest-django,
 }:
@@ -44,6 +45,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     django
     djangorestframework
+    graphene-django
     pytestCheckHook
     pytest-django
   ];
@@ -51,11 +53,6 @@ buildPythonPackage rec {
   disabledTests = [
     # timing sensitive
     "test_iter_caching"
-  ];
-
-  disabledTestPaths = [
-    # uses graphene, which is very dead
-    "django_countries/tests/graphql"
   ];
 
   meta = {

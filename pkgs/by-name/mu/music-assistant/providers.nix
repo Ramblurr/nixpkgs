@@ -1,58 +1,48 @@
 # Do not edit manually, run ./update-providers.py
 
 {
-  version = "2.11.1";
-  builtinProviders = [
+  version = "2.10.16";
+  builtins = [
     "builtin"
     "coverartarchive"
     "fanarttv"
     "itunes_artwork"
     "loudness_analysis"
     "lrclib"
-    "mcp_server"
     "musicbrainz"
     "playlist_metadata"
     "radio_playlist"
     "recommendations"
     "sendspin"
+    "sendspin_source"
     "sync_group"
     "theaudiodb"
+    "universal_player"
     "wikipedia"
   ];
-  providerDependencies = {
-    hass_players = [ "hass" ];
-    hue_entertainment = [ "sendspin" ];
-    lifx_entertainment = [ "sendspin" ];
-    neteasecloudmusic_scrobble = [ "neteasecloudmusic" ];
-    plex_connect = [ "plex" ];
-    sonic_similarity = [ "sonic_analysis" ];
-    subsonic_scrobble = [ "opensubsonic" ];
-    wled_audio_sync = [ "sendspin" ];
-    yandex_ynison = [ "yandex_music" ];
-  };
-  providerPackages = {
-    abc_radio_network = _: [
+  providers = {
+    abc_radio_network = ps: [
     ];
     acoustid_lookup =
       ps: with ps; [
         pyacoustid
       ];
-    ai_radio = _: [
+    ai_radio = ps: [
     ];
     airplay =
       ps: with ps; [
         pyatv
         srptools
       ];
-    airplay_receiver = _: [
+    airplay_receiver = ps: [
     ];
     alexa =
       ps: with ps; [
         alexapy
       ];
-    ambient_sounds = _: [
+    ambient_sounds = ps: [
     ];
-    amplipi = _: [
+    amplipi = ps: [
     ]; # missing pyamplipi
     apple_music =
       ps: with ps; [
@@ -74,176 +64,165 @@
       ps: with ps; [
         aioaudiobookshelf
       ];
-    audiomuse_ai = _: [
-    ];
     bandcamp =
       ps: with ps; [
         bandcamp-async-api
       ];
-    bbc_sounds = _: [
-    ]; # missing auntie-sounds
+    bbc_sounds =
+      ps: with ps; [
+        pytz
+      ]; # missing auntie-sounds
     bluesound =
       ps: with ps; [
         pyblu
       ];
-    bookorbit = _: [
-    ];
     bose_soundtouch =
       ps: with ps; [
         defusedxml
       ];
-    builtin = _: [
-    ];
-    cbc_listen = _: [
+    builtin = ps: [
     ];
     chromecast =
       ps: with ps; [
         pychromecast
       ];
-    coverartarchive = _: [
+    coverartarchive = ps: [
     ];
     deezer =
       ps: with ps; [
         pycryptodome
       ]; # missing deezer-python-gql
-    digitally_incorporated = _: [
+    digitally_incorporated = ps: [
     ];
     dlna =
       ps: with ps; [
         async-upnp-client
         defusedxml
       ];
-    dr_lyd = _: [
+    emby = ps: [
     ];
-    emby = _: [
+    fanarttv = ps: [
     ];
-    fanarttv = _: [
-    ];
-    feiniu_music = _: [
-    ];
+    fastmcp_server =
+      ps: with ps; [
+        fastmcp
+      ];
     filesystem_google_drive =
       ps: with ps; [
         python-google-drive-api
       ];
-    filesystem_local = _: [
+    filesystem_local = ps: [
+    ];
+    filesystem_nfs = ps: [
     ];
     filesystem_onedrive =
       ps: with ps; [
         onedrive-personal-sdk
       ];
-    filesystem_yandex_disk = _: [
-    ]; # missing yadisk
-    fip = _: [
+    filesystem_smb = ps: [
     ];
     fully_kiosk =
       ps: with ps; [
         python-fullykiosk
       ];
-    genius_lyrics = _: [
+    genius_lyrics = ps: [
     ]; # missing lyricsgenius
-    global_player = _: [
-    ];
-    gpodder = _: [
+    gpodder = ps: [
     ];
     hass =
       ps: with ps; [
         hass-client
       ];
-    hass_players = _: [
+    hass_players = ps: [
     ];
     heos =
       ps: with ps; [
         pyheos
       ];
-    hue_entertainment = _: [
+    hue_entertainment = ps: [
     ]; # missing hue-entertainment
-    ibroadcast = _: [
+    ibroadcast = ps: [
     ]; # missing ibroadcastaio
-    iheartradio = _: [
+    internet_archive = ps: [
     ];
-    internet_archive = _: [
+    itunes_artwork = ps: [
     ];
-    itunes_artwork = _: [
-    ];
-    itunes_podcasts = _: [
+    itunes_podcasts = ps: [
     ];
     jellyfin =
       ps: with ps; [
         aiojellyfin
       ];
-    lastfm_recommendations = _: [
+    kion_music = ps: [
+    ]; # missing yandex-music
+    lastfm_recommendations = ps: [
     ];
     lastfm_scrobble =
       ps: with ps; [
         pylast
       ];
-    lifx_entertainment = _: [
-    ]; # missing lifx-entertainment
     listenbrainz_scrobble =
       ps: with ps; [
         liblistenbrainz
       ];
-    local_audio = _: [
+    local_audio = ps: [
     ];
-    local_metadata = _: [
+    loudness_analysis = ps: [
     ];
-    loudness_analysis = _: [
+    lrclib = ps: [
     ];
-    lrclib = _: [
+    mammamiradio = ps: [
     ];
-    mammamiradio = _: [
-    ];
-    mcp_server = _: [
-    ];
-    milkdrop_visualizer = _: [
+    milkdrop_visualizer = ps: [
     ];
     mpd =
       ps: with ps; [
         python-mpd2
       ];
-    music_quiz = _: [
+    msx_bridge =
+      ps: with ps; [
+        pydantic
+        segno
+      ];
+    music_quiz = ps: [
     ];
-    musicbrainz = _: [
+    musicbrainz = ps: [
     ];
     musiccast =
       ps: with ps; [
         aiomusiccast
       ];
-    musicme = _: [
+    musicme = ps: [
     ];
-    neteasecloudmusic = _: [
-    ];
-    neteasecloudmusic_scrobble = _: [
+    neteasecloudmusic = ps: [
     ];
     nicovideo =
       ps: with ps; [
         pydantic
       ]; # missing niconico.py-ma
-    nts = _: [
+    nts = ps: [
     ];
-    nugs = _: [
+    nugs = ps: [
     ];
-    openai_compatible = _: [
+    openai_compatible = ps: [
     ];
-    openai_tts = _: [
+    openai_tts = ps: [
     ];
     opensubsonic =
       ps: with ps; [
         py-opensonic
       ];
-    orf_radiothek = _: [
+    orf_radiothek = ps: [
     ];
-    overcast =
-      ps: with ps; [
-        segno
-      ];
-    pandora = _: [
+    overcast = ps: [
     ];
-    party = _: [
+    pandora = ps: [
     ];
-    phishin = _: [
+    party = ps: [
     ];
-    playlist_metadata = _: [
+    phishin = ps: [
+    ];
+    playlist_metadata = ps: [
     ];
     plex =
       ps: with ps; [
@@ -253,43 +232,39 @@
       ps: with ps; [
         plexapi
       ];
-    pocketcasts = _: [
+    pocketcasts = ps: [
     ];
-    podcast_index = _: [
+    podcast_index = ps: [
     ];
-    podcastfeed = _: [
+    podcastfeed = ps: [
     ];
     profiler =
       ps: with ps; [
         psutil
         yappi
       ];
-    qobuz = _: [
+    qobuz = ps: [
     ];
-    qqmusic = _: [
+    qqmusic = ps: [
     ]; # missing qqmusic-api-python
-    radio_playlist = _: [
+    radio_playlist = ps: [
     ];
     radiobrowser =
       ps: with ps; [
         radios
       ];
-    radioparadise = _: [
+    radioparadise = ps: [
     ];
-    rain_mood = _: [
+    rain_mood = ps: [
     ];
-    raumfeld =
-      ps: with ps; [
-        async-upnp-client
-      ];
-    recommendations = _: [
+    recommendations = ps: [
     ];
     roku_media_assistant =
       ps: with ps; [
         async-upnp-client
         rokuecp
       ];
-    samsung_wam = _: [
+    samsung_wam = ps: [
     ]; # missing pywam
     sendspin =
       ps:
@@ -297,20 +272,21 @@
       [
         aiosendspin
         av
-        soxr
       ]
       ++ aiosendspin.optional-dependencies.server;
-    share_provider = _: [
-    ];
-    siriusxm = _: [
-    ]; # missing aiosxm
+    sendspin_source =
+      ps: with ps; [
+        soxr
+      ];
+    siriusxm = ps: [
+    ]; # missing sxm
     smart_fades =
       ps: with ps; [
         beat-this
         kaldi-native-fbank
         nnaudio
       ];
-    smart_playlist = _: [
+    smart_playlist = ps: [
     ];
     snapcast =
       ps: with ps; [
@@ -318,7 +294,7 @@
         snapcast
         websocket-client
       ];
-    somafm = _: [
+    somafm = ps: [
     ];
     sonic_analysis =
       ps: with ps; [
@@ -337,8 +313,6 @@
     sonos =
       ps: with ps; [
         aiosonos
-        async-upnp-client
-        defusedxml
       ];
     sonos_s1 =
       ps: with ps; [
@@ -349,9 +323,11 @@
       ps: with ps; [
         soundcloudpy
       ];
-    spotify = _: [
-    ];
-    spotify_connect = _: [
+    spotify =
+      ps: with ps; [
+        pkce
+      ];
+    spotify_connect = ps: [
     ];
     squeezelite =
       ps: with ps; [
@@ -361,60 +337,54 @@
       ps: with ps; [
         pycryptodome
       ];
-    subsonic_scrobble = _: [
+    subsonic_scrobble = ps: [
     ];
-    sunshine_live = _: [
+    sverigesradio = ps: [
     ];
-    sverigesradio = _: [
+    sync_group = ps: [
     ];
-    sync_group = _: [
+    teddycloud = ps: [
     ];
-    teddycloud = _: [
+    test = ps: [
     ];
-    telmore = _: [
+    theaudiodb = ps: [
     ];
-    test = _: [
+    tidal = ps: [
     ];
-    theaudiodb = _: [
+    tunein = ps: [
     ];
-    tidal = _: [
+    universal_group = ps: [
     ];
-    tunein = _: [
-    ];
-    universal_group = _: [
+    universal_player = ps: [
     ];
     vban_receiver =
       ps: with ps; [
         aiovban
       ];
-    vrt_max = _: [
-    ];
-    webdav = _: [
+    webdav = ps: [
     ];
     wiim =
       ps: with ps; [
         pywiim
         wiim
       ];
-    wikipedia = _: [
-    ];
-    wled_audio_sync = _: [
+    wikipedia = ps: [
     ];
     yandex_music =
       ps: with ps; [
         segno
       ]; # missing yandex-music, ya-passport-auth
+    yandex_smarthome = ps: [
+    ]; # missing ya-passport-auth, ya-dialogs-api
     yandex_station =
       ps: with ps; [
         segno
       ]; # missing ya-passport-auth
-    yandex_ynison = _: [
-    ]; # missing ya-passport-auth
-    yoto =
+    yandex_ynison =
       ps: with ps; [
-        yoto-api
-      ];
-    yousee = _: [
+        segno
+      ]; # missing ya-passport-auth
+    yousee = ps: [
     ];
     ytmusic =
       ps: with ps; [
@@ -422,27 +392,9 @@
         duration-parser
         yt-dlp
         ytmusicapi
-      ];
-    zvuk_music = _: [
+      ]; # missing deno
+    zvuk_music = ps: [
     ];
     # missing zvuk-music
   };
-  providersWithMissingDependencies = [
-    "amplipi"
-    "bbc_sounds"
-    "deezer"
-    "filesystem_yandex_disk"
-    "genius_lyrics"
-    "hue_entertainment"
-    "ibroadcast"
-    "lifx_entertainment"
-    "nicovideo"
-    "qqmusic"
-    "samsung_wam"
-    "siriusxm"
-    "yandex_music"
-    "yandex_station"
-    "yandex_ynison"
-    "zvuk_music"
-  ];
 }

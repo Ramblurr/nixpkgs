@@ -43,8 +43,6 @@ buildPythonPackage (finalAttrs: {
     x-wr-timezone
   ];
 
-  pythonRelaxDeps = [ "python-dateutil" ];
-
   nativeCheckInputs = [
     pytestCheckHook
     pytz

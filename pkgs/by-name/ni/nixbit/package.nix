@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nixbit";
-  version = "1.6.5";
+  version = "1.6.4";
 
   src = fetchFromGitHub {
     owner = "pbek";
     repo = "nixbit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jXIxnjG81aKEcJJkyGMWL6NnQeoyq2V+iICBB8TI+EI=";
+    hash = "sha256-WNjR6qU3LMKwaD61TEiFwaIN4fU+ESWpU6jcSp9NNXk=";
   };
 
   nativeBuildInputs = [

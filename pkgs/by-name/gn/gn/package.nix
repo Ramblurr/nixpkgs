@@ -25,20 +25,14 @@ stdenv.mkDerivation {
   src = fetchgit {
     url = "https://gn.googlesource.com/gn";
     inherit rev hash;
-    leaveDotGit = false;
+    leaveDotGit = true;
     deepClone = true;
-    postCheckout = ''
-      pushd "$out"
+    postFetch = ''
+      cd "$out"
       mkdir .nix-files
       git rev-parse --short=12 HEAD > .nix-files/REV_SHORT
-      # Resemble the upstream-provided `git describe` command:
-      #   git describe --match initial-commit | cut -d- -f3
-      # by counting revisions to avoid the non-reproducible `fetchTags = true`.
-      # Subtract by one to exclude initial-commit.
-      # See the function `GenerateLastCommitPosition()` in the source file `build/gen.py`.
-      revCount=$(git rev-list --count HEAD)
-      echo "$((revCount-1))" > .nix-files/REV_NUM
-      popd
+      git describe --match initial-commit | cut -d- -f3 > .nix-files/REV_NUM
+      find "$out" -name .git -print0 | xargs -0 rm -rf
     '';
   };
 

@@ -31,7 +31,7 @@
   pytest-aiohttp,
   pytest-asyncio_0,
   pytest-benchmark,
-  pytest9_1CheckHook,
+  pytestCheckHook,
 
   # passthru tests
   nixosTests,
@@ -94,12 +94,9 @@ buildPythonPackage rec {
     hpack
     hyperframe
     hypothesis
-    (pytest-aiohttp.override {
-      pytest-asyncio = pytest-asyncio_0;
-      pytestCheckHook = pytest9_1CheckHook;
-    })
+    (pytest-aiohttp.override { pytest-asyncio = pytest-asyncio_0; })
     pytest-benchmark
-    pytest9_1CheckHook
+    pytestCheckHook
   ];
 
   pytestFlags = [ "--benchmark-disable" ];

@@ -11,7 +11,7 @@
   protobuf,
   pytest-asyncio,
   pytest-mock,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   requests,
   setuptools,
 }:
@@ -53,7 +53,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     pytest-asyncio
     pytest-mock
-    pytest9_1CheckHook
+    pytestCheckHook
   ];
 
   pytestFlags = [

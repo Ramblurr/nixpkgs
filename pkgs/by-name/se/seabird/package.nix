@@ -62,8 +62,6 @@ buildGoModule (finalAttrs: {
 
   desktopItems = [ "dev.skynomads.Seabird.desktop" ];
 
-  __structuredAttrs = true;
-
   meta = {
     description = "Native Kubernetes desktop client";
     homepage = "https://getseabird.github.io";

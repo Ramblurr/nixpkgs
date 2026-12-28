@@ -37,6 +37,5 @@ stdenvNoCC.mkDerivation {
       thefossguy
     ];
     platforms = imagemagick.meta.platforms;
-    license = lib.licenses.mit;
   };
 }

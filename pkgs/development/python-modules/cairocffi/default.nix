@@ -9,7 +9,7 @@
   pytestCheckHook,
   cairo,
   cffi,
-  flit-core_3,
+  flit-core,
   numpy,
   withXcffib ? false,
   xcffib,
@@ -38,9 +38,9 @@ buildPythonPackage rec {
     ./fix_test_scaled_font.patch
   ];
 
-  build-system = [ flit-core_3 ];
+  nativeBuildInputs = [ flit-core ];
 
-  dependencies = [
+  propagatedBuildInputs = [
     cairo
     cffi
   ]

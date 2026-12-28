@@ -9,7 +9,7 @@
   gtk3,
   autoreconfHook,
   libxslt,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_412,
   libxml2,
 }:
@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     libxml2
     docbook_xml_dtd_412
-    docbook-xsl-nons
+    docbook_xsl
   ];
 
   patches = [ ./respect-xml-catalog-files-var.patch ];

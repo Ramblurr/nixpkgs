@@ -31,14 +31,9 @@ buildPythonPackage rec {
     hash = "sha256-8R2CEj0Iqnr8tAEjV+N3J4rY2poWdayBjEhbTbpAwYg=";
   };
 
-  patches = [
-    # fix tests for aiohttp 3.14
-    ./aiohttp-comp.diff
-  ];
+  nativeBuildInputs = [ poetry-core ];
 
-  build-system = [ poetry-core ];
-
-  dependencies = [
+  propagatedBuildInputs = [
     aiohttp
     beautifulsoup4
     httpx
@@ -46,8 +41,6 @@ buildPythonPackage rec {
     typer
     yarl
   ];
-
-  pythonRelaxDeps = [ "multidict" ];
 
   nativeCheckInputs = [
     pytest-asyncio

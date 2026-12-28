@@ -3,6 +3,7 @@
   bash,
   coreutils,
   docbook_xml_dtd_45,
+  docbook_xsl,
   docbook-xsl-nons,
   fetchgit,
   findutils,

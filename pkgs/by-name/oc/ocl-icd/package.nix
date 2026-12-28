@@ -6,7 +6,6 @@
   opencl-headers,
   autoreconfHook,
   windows,
-  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -16,8 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "OCL-dev";
     repo = "ocl-icd";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-J7j68KlcwdlwtBo171xZd5iLWeo1suYm43G1JiFs2AE=";
+    rev = "v${finalAttrs.version}";
+    sha256 = "sha256-J7j68KlcwdlwtBo171xZd5iLWeo1suYm43G1JiFs2AE=";
   };
 
   nativeBuildInputs = [
@@ -26,8 +25,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [ opencl-headers ] ++ lib.optionals stdenv.hostPlatform.isWindows [ windows.dlfcn ];
-
-  strictDeps = true;
 
   configureFlags = [
     "--enable-custom-vendordir=/run/opengl-driver/etc/OpenCL/vendors"
@@ -40,10 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
   # fixes: can't build x86_64-w64-mingw32 shared library unless -no-undefined is specified
   makeFlags = lib.optionals stdenv.hostPlatform.isWindows [ "LDFLAGS=-no-undefined" ];
 
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
-  __structuredAttrs = true;
-
   meta = {
     description = "OpenCL ICD Loader for ${opencl-headers.name}";
     mainProgram = "cllayerinfo";
@@ -51,9 +44,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd2;
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     maintainers = with lib.maintainers; [ r-burns ];
-    pkgConfigModules = [
-      "OpenCL"
-      "ocl-icd"
-    ];
   };
 })

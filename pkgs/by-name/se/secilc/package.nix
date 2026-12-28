@@ -5,7 +5,7 @@
   libsepol,
   xmlto,
   docbook_xml_dtd_42,
-  docbook-xsl-nons,
+  docbook_xsl,
   findXMLCatalogs,
   checkpolicy,
 }:
@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     xmlto
     docbook_xml_dtd_42
-    docbook-xsl-nons
+    docbook_xsl
     findXMLCatalogs
   ];
 

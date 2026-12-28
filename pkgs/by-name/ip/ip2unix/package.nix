@@ -11,7 +11,7 @@
   asciidoc,
   libxslt,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   libxml2,
   docbook5,
   mesonEmulatorHook,
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     asciidoc
     libxslt.bin
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
     libxml2.bin
     docbook5
     python313Packages.pytest

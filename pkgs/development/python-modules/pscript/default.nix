@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core_3,
+  flit-core,
   pytestCheckHook,
   nodejs,
 }:
@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
       --replace-fail "ast.Ellipsis" "ast.Constant"
   '';
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   nativeCheckInputs = [
     pytestCheckHook

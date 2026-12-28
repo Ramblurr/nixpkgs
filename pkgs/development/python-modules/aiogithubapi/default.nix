@@ -7,7 +7,8 @@
   fetchFromGitHub,
   hatchling,
   pytest-asyncio,
-  pytest9_1CheckHook,
+  pytestCheckHook,
+  sigstore,
   writableTmpDirAsHomeHook,
 }:
 
@@ -45,7 +46,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     aresponses
     pytest-asyncio
-    pytest9_1CheckHook
+    pytestCheckHook
     writableTmpDirAsHomeHook
   ];
 

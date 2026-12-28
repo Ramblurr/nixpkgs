@@ -6,7 +6,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   fetchpatch,
-  flit-core_3,
+  flit-core,
   mock,
   prawcore,
   pytestCheckHook,
@@ -36,7 +36,7 @@ buildPythonPackage (finalAttrs: {
     })
   ];
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [
     mock

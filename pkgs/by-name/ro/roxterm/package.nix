@@ -3,7 +3,7 @@
   cmake,
   dbus,
   dbus-glib,
-  docbook-xsl-nons,
+  docbook_xsl,
   fetchFromGitHub,
   glib,
   gtk3,
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     at-spi2-core
     dbus
     dbus-glib
-    docbook-xsl-nons
+    docbook_xsl
     glib
     gtk3
     harfbuzz

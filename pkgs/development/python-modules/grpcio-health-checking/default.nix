@@ -4,7 +4,6 @@
   fetchPypi,
   grpcio,
   protobuf,
-  setuptools_80,
 }:
 
 # This package should be updated together with the main grpc package and other
@@ -12,20 +11,16 @@
 # nixpkgs-update: no auto update
 buildPythonPackage rec {
   pname = "grpcio-health-checking";
-  version = "1.86.0";
-  pyproject = true;
+  version = "1.85.1";
+  format = "setuptools";
 
   src = fetchPypi {
     pname = "grpcio_health_checking";
     inherit version;
-    hash = "sha256-OjAlRDSFh7SQGrHjSI4FW0uhQKqXWVNa6wL8McPqmD4=";
+    hash = "sha256-k6XuspJiFllJsy/aqGUF8RAY0bgWE4LuNzqFUwsR0oE=";
   };
 
-  build-system = [
-    setuptools_80
-  ];
-
-  dependencies = [
+  propagatedBuildInputs = [
     grpcio
     protobuf
   ];

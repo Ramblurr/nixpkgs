@@ -13,7 +13,7 @@
   libtool,
   libxml2,
   netpbm,
-  sox_ng,
+  sox,
   util-linux,
   which,
 }:
@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeCheckInputs = [
     libtiff
     netpbm
-    sox_ng
+    sox
   ];
 
   checkInputs = [

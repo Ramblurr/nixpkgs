@@ -32,7 +32,7 @@
   parameterized,
   pytest-asyncio,
   pytest-bdd,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   zstandard,
 }:
 
@@ -77,7 +77,7 @@ buildPythonPackage (finalAttrs: {
     parameterized
     pytest-asyncio
     pytest-bdd
-    pytest9_1CheckHook
+    pytestCheckHook
     zstandard
   ];
 

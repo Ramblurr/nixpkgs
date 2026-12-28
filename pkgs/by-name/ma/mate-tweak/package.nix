@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication rec {
   nativeBuildInputs = [
     wrapGAppsHook3
     intltool
-    python3Packages.python-distutils-extra
+    python3Packages.distutils-extra
     gobject-introspection
   ];
 

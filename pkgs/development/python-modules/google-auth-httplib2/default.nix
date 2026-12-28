@@ -8,7 +8,7 @@
   httplib2,
   mock,
   pytest-localserver,
-  pytest9_1CheckHook,
+  pytestCheckHook,
 }:
 
 buildPythonPackage rec {
@@ -35,7 +35,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     flask
     mock
-    pytest9_1CheckHook
+    pytestCheckHook
     pytest-localserver
   ];
 

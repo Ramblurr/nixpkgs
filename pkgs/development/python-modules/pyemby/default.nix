@@ -7,16 +7,16 @@
   setuptools,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "pyemby";
-  version = "1.12";
+  version = "1.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mezz64";
     repo = "pyemby";
-    tag = finalAttrs.version;
-    hash = "sha256-RsrcMn9cp2JjNjI6liiIZEfHfAChQGuQYhC6BMiwvCc=";
+    tag = version;
+    hash = "sha256-zKqeJwQ/MG5TzZ0WzYSRsSlFd5u0R0sAQmSEi5x+BNE=";
   };
 
   build-system = [ setuptools ];
@@ -37,4 +37,4 @@ buildPythonPackage (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };
-})
+}

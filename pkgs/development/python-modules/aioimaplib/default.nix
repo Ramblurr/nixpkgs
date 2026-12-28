@@ -8,7 +8,7 @@
   poetry-core,
   pyopenssl,
   pytest-asyncio_0,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   pytz,
 }:
 
@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
     mock
     pyopenssl
     pytest-asyncio_0
-    pytest9_1CheckHook
+    pytestCheckHook
     pytz
   ];
 

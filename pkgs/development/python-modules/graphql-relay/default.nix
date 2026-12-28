@@ -36,21 +36,14 @@ buildPythonPackage rec {
       --replace ', "setuptools>=59,<70"' ""
   '';
 
-  build-system = [ poetry-core ];
+  nativeBuildInputs = [ poetry-core ];
 
-  dependencies = [ graphql-core ];
-
-  pythonRelaxDeps = [ "graphql-core" ];
+  propagatedBuildInputs = [ graphql-core ];
 
   nativeCheckInputs = [
     pytest-asyncio
     pytest-describe
     pytestCheckHook
-  ];
-
-  disabledTests = [
-    # broke with graphql-core 3.3
-    "requires_an_argument"
   ];
 
   pythonImportsCheck = [ "graphql_relay" ];

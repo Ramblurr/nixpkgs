@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "fetchtastic";
-  version = "0.11.6";
+  version = "0.11.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jeremiah-k";
     repo = "fetchtastic";
     tag = finalAttrs.version;
-    hash = "sha256-0p52v+wbuzR8sMwIBkIoVrggKJefrQuyY+upTLGfgKU=";
+    hash = "sha256-D/qCqjgG3weVV2hBnOTEmtlsmhHo869/FeeX/zG+mV4=";
   };
 
   pythonRelaxDeps = [ "platformdirs" ];

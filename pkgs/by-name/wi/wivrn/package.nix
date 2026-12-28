@@ -213,7 +213,6 @@ stdenv.mkDerivation (finalAttrs: {
       ImSapphire
       passivelemon
     ];
-    teams = with lib.teams; [ xr ];
     platforms = lib.platforms.linux;
     mainProgram = "wivrn-server";
     sourceProvenance = [ lib.sourceTypes.fromSource ];

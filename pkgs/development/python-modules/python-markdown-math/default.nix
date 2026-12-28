@@ -6,16 +6,16 @@
   markdown,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "python-markdown-math";
-  version = "0.10";
+  version = "0.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mitya57";
     repo = "python-markdown-math";
-    tag = finalAttrs.version;
-    hash = "sha256-mNea/gk6WHpdEbkt11QYRyrKFwgYlKbssCO4TDrNIy0=";
+    tag = version;
+    hash = "sha256-m/i43lvOehZSazHXhoAZTRSB5BQgn2VFjXADxSKeXfs=";
   };
 
   build-system = [ setuptools ];
@@ -28,4 +28,4 @@ buildPythonPackage (finalAttrs: {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ klntsky ];
   };
-})
+}

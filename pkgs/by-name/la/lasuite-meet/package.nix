@@ -137,9 +137,6 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       ln -sv ${finalAttrs.passthru.mail}/ $out/${python.sitePackages}/core/templates/mail
     '';
 
-  # pname is `lasuite-meet`, pyproject.toml is just `meet`
-  dontCheckPythonMetadata = true;
-
   passthru = {
     inherit mail frontend;
     addons = {

@@ -8,7 +8,7 @@
   libxml2,
   libxslt,
   luajit,
-  docbook-xsl-nons,
+  docbook_xsl,
   pkg-config,
   coreutils,
   gnused,
@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     libxslt
     luajit
-    docbook-xsl-nons
+    docbook_xsl
   ];
   pythonPath = with python3Packages; [
     pygments

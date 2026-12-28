@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  fetchFromGitHub,
   python3,
   pkg-config,
   flex,
@@ -13,11 +14,14 @@
 # this derivation assumes x86_64-linux
 assert stdenv.targetPlatform.system == "x86_64-linux";
 
-stdenv.mkDerivation (finalAttrs: {
-  pname = "aflplusplus-qemu-nyx";
-  inherit (aflplusplus) version src;
+stdenv.mkDerivation {
+  version = builtins.readFile (aflplusplus.src + "/nyx_mode/QEMU_NYX_VERSION");
+  pname = "QEMU-Nyx";
 
-  sourceRoot = "${finalAttrs.src.name}/nyx_mode/QEMU-Nyx";
+  src = aflplusplus.src;
+  postUnpack = ''
+    sourceRoot="$sourceRoot/nyx_mode/QEMU-Nyx"
+  '';
 
   # same flags for ./configure as ./compile_qemu_nyx.sh static would set
   configureFlags = [
@@ -70,4 +74,4 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.x86_64;
     maintainers = with lib.maintainers; [ ekzyis ];
   };
-})
+}

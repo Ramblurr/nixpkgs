@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydantic-xml";
-  version = "2.23.0";
+  version = "2.21.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dapper91";
     repo = "pydantic-xml";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XXtShodi6qWKnvmgfUXS+D35sT6UpRxqtbSwq3sYlKM=";
+    hash = "sha256-yH42bXLw1CLgIrBnSkd8JQoafev71TnQlLf8Woa2cUY=";
   };
 
   build-system = [ poetry-core ];

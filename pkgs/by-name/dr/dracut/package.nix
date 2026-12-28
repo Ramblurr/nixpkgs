@@ -8,7 +8,7 @@
   pkg-config,
   asciidoctor,
   libxslt,
-  docbook-xsl-nons,
+  docbook_xsl,
   bash,
   kmod,
   binutils,
@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     asciidoctor
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
   ];
 
   postPatch = ''

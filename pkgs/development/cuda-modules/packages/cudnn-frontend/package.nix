@@ -35,13 +35,13 @@ backendStdenv.mkDerivation (finalAttrs: {
   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
 
   pname = "cudnn-frontend";
-  version = "1.35.1";
+  version = "1.34.0";
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "cudnn-frontend";
-    tag = finalAttrs.version;
-    hash = "sha256-/xKvG1/URTiNc219H5gyqve1scTUu1uefg0gSlMLux0=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-SSerRbEFy+f1Z5sMY3XOgwnjmtv1iOo0VIEiXSnSAyA=";
   };
 
   # nlohmann_json should be the only vendored dependency.
@@ -138,6 +138,7 @@ backendStdenv.mkDerivation (finalAttrs: {
 
   passthru.updateScript = gitUpdater {
     inherit (finalAttrs) pname version;
+    rev-prefix = "v";
     # Skip pre-releases (e.g. 1.32.0.dev74371060, 1.31.0-rc.72477416)
     ignoredVersions = "(\\.dev|-rc)";
   };

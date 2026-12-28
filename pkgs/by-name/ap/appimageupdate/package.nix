@@ -2,11 +2,13 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   cmake,
   pkg-config,
   qt5,
   zsync2,
   libcpr,
+  libgcrypt,
   libappimage,
   argagg,
   nlohmann_json,
@@ -44,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     zsync2
     libcpr
+    libgcrypt
     libappimage
     argagg
     nlohmann_json

@@ -14,8 +14,7 @@
   pkg-config,
   autoreconfHook,
   runtimeShell,
-  # This package should not depend on udevCheckHook as it's in the systemd
-  # closure and would introduce another systemd build.
+  udevCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -41,7 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     pkg-config
-  ];
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isMusl) [ udevCheckHook ]; # inf rec on musl, so skip
 
   outputs = [
     "bin"

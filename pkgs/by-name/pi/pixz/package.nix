@@ -10,7 +10,7 @@
   libxslt,
   libxml2,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   libarchive,
   xz,
 }:
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     libxml2
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
     libarchive
     xz
   ];

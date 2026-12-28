@@ -2,39 +2,35 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  hatchling,
+  poetry-core,
   pytestCheckHook,
-  pythonAtLeast,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "xmod";
-  version = "1.10.0";
+  version = "1.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rec";
     repo = "xmod";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-YHzBmmrIw30+dqseMHjtSYBkdo49PeWDxopooBzlXig=";
+    rev = "v${version}";
+    hash = "sha256-pfFxtDQ4kaBrx4XzYMQO1vE4dUr2zs8jgGUQUdXB798=";
   };
 
-  build-system = [ hatchling ];
+  build-system = [ poetry-core ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
-  disabledTests = lib.optionals (pythonAtLeast "3.15") [
-    "test_dir"
-    "test_dir2"
-  ];
+  disabledTests = [ "test_partial_function" ];
 
   pythonImportsCheck = [ "xmod" ];
 
   meta = {
     description = "Turn any object into a module";
     homepage = "https://github.com/rec/xmod";
-    changelog = "https://github.com/rec/xmod/blob/${finalAttrs.src.tag}/CHANGELOG";
+    changelog = "https://github.com/rec/xmod/blob/${src.rev}/CHANGELOG";
     license = lib.licenses.mit;
     maintainers = [ ];
   };
-})
+}

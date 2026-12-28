@@ -2,7 +2,6 @@
   lib,
   stdenvNoCC,
   fetchzip,
-  installFonts,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -20,7 +19,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   dontBuild = true;
 
-  nativeBuildInputs = [ installFonts ];
+  installPhase = ''
+    runHook preInstall
+
+    find . -name "*.otf" -exec install -Dm644 {} -t "$out/share/fonts/opentype" \;
+    find . -name "*.ttf" -exec install -Dm644 {} -t "$out/share/fonts/truetype" \;
+
+    runHook postInstall
+  '';
 
   meta = {
     description = "Uroob is a Malayalam heading style font designed by Hussain K H. Maintained by SMC";

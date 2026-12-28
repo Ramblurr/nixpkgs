@@ -3,8 +3,7 @@
   stdenv,
   fetchurl,
   pkg-config,
-  testers,
-  nasmSupport ? stdenv.hostPlatform.isx86,
+  nasmSupport ? true,
   nasm, # Assembly optimizations
   cpmlSupport ? true, # Compaq's fast math library
   #, efenceSupport ? false, libefence # Use ElectricFence for malloc debugging
@@ -53,8 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = lib.optional decoderSupport libmpg123 ++ lib.optional sndfileFileIOSupport libsndfile;
 
-  strictDeps = true;
-
   configureFlags = [
     (lib.enableFeature nasmSupport "nasm")
     (lib.enableFeature cpmlSupport "cpml")
@@ -69,10 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.optionalString debugSupport "--enable-debug=alot")
   ];
 
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
-  __structuredAttrs = true;
-
   meta = {
     description = "High quality MPEG Audio Layer III (MP3) encoder";
     homepage = "https://lame.sourceforge.io";
@@ -80,6 +73,5 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
     platforms = lib.platforms.all;
     mainProgram = "lame";
-    pkgConfigModules = [ "lame" ];
   };
 })

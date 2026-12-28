@@ -13,7 +13,7 @@
   libice,
   xkbcomp,
   libxkbfile,
-  docbook-xsl-nons,
+  docbook_xsl,
   glib,
   isocodes,
   gobject-introspection,
@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     pkg-config
     gtk-doc
-    docbook-xsl-nons
+    docbook_xsl
     gobject-introspection
   ];
 

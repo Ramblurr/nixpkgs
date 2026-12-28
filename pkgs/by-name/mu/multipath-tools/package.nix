@@ -18,7 +18,6 @@
 
   cmocka,
   nixosTests,
-  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -72,19 +71,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   doInstallCheck = true;
 
-  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-    package = finalAttrs.finalPackage;
-    # 'libdmmp' is a separate sub-package with a different version
-    versionCheck = false;
-  };
-
-  __structuredAttrs = true;
-
   meta = {
     description = "Tools for the Linux multipathing storage driver";
     homepage = "http://christophe.varoqui.free.fr/";
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
-    pkgConfigModules = [ "libdmmp" ];
   };
 })

@@ -55,7 +55,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   build-system = with python3Packages; [
     setuptools
-    python-distutils-extra
+    distutils-extra
   ];
 
   dependencies = with python3Packages; [

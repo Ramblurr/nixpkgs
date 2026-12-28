@@ -1,4 +1,3 @@
-# nixpkgs-update: no auto update
 {
   fish,
 }:

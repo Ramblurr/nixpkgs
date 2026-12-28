@@ -7,7 +7,7 @@
   ninja,
   pkg-config,
   gtk-doc,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_412,
   libx11,
   glib,
@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     gobject-introspection
     gtk-doc
-    docbook-xsl-nons
+    docbook_xsl
     docbook_xml_dtd_412
   ]
   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [

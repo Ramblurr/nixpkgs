@@ -4,7 +4,6 @@
   fetchurl,
   fetchzip,
   perl,
-  bashNonInteractive,
   ncurses,
 
   # for tests
@@ -27,12 +26,12 @@ let
 
 in
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation rec {
   pname = "aspell";
   version = "0.60.8.3";
 
   src = fetchurl {
-    url = "mirror://gnu/aspell/aspell-${finalAttrs.version}.tar.gz";
+    url = "mirror://gnu/aspell/aspell-${version}.tar.gz";
     hash = "sha256-BTTq4REyQFEg0R5Gv1lb1d0Ym8Ekunel3WquhhtIoWI=";
   };
 
@@ -46,19 +45,16 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     ncurses
     perl
-  ]
-  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
-    bashNonInteractive
   ];
-
-  strictDeps = true;
 
   doCheck = true;
 
-  configureFlags = [
-    "--enable-pkglibdir=$(out)/lib/aspell"
-    "--enable-pkgdatadir=$(out)/lib/aspell"
-  ];
+  preConfigure = ''
+    configureFlagsArray=(
+      --enable-pkglibdir=$out/lib/aspell
+      --enable-pkgdatadir=$out/lib/aspell
+    );
+  '';
 
   # Include u-deva.cmap and u-deva.cset in the aspell package
   # to avoid conflict between 'mr' and 'hi' dictionaries as they
@@ -83,8 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
         '';
   };
 
-  __structuredAttrs = true;
-
   meta = {
     description = "Spell checker for many languages";
     homepage = "http://aspell.net/";
@@ -92,4 +86,4 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
     platforms = with lib.platforms; all;
   };
-})
+}

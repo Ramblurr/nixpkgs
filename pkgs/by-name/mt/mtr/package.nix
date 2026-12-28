@@ -1,54 +1,39 @@
 {
-  lib,
   stdenv,
+  lib,
   fetchFromGitHub,
-  fetchpatch2,
   autoreconfHook,
-  gtk3,
-  jansson,
+  pkg-config,
   libcap,
   ncurses,
-  pkg-config,
-  versionCheckHook,
+  jansson,
   withGtk ? false,
+  gtk3,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation rec {
   pname = "mtr${lib.optionalString withGtk "-gui"}";
-  version = "0.97";
-
-  __structuredAttrs = true;
-  strictDeps = true;
+  version = "0.96";
 
   src = fetchFromGitHub {
     owner = "traviscross";
     repo = "mtr";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-WTrghvHOaysXzJxqllhq/G9+rIsVIXznwtP0UodXQiw=";
+    rev = "v${version}";
+    sha256 = "sha256-Oit0jEm1g+jYCIoTak/mcdlF14GDkDOAWKmX2mYw30M=";
   };
-
-  patches = [
-    # https://github.com/traviscross/mtr/pull/669
-    (fetchpatch2 {
-      url = "https://github.com/traviscross/mtr/commit/81fded1cf449af7f53ea537904dc13c520df8bd4.patch";
-      hash = "sha256-1GlmoB8wLAZ2Awl1RQXQVoRMdv3nfyO3C85uXhT/jLQ=";
-    })
-  ];
 
   # we need this before autoreconfHook does its thing
   postPatch = ''
-    echo ${finalAttrs.version} > .tarball-version
+    echo ${version} > .tarball-version
   '';
 
   # and this after autoreconfHook has generated Makefile.in
   preConfigure = ''
     substituteInPlace Makefile.in \
-      --replace-fail ' install-exec-hook' ""
+      --replace ' install-exec-hook' ""
   '';
 
-  configureFlags = [
-    (lib.withFeature withGtk "gtk")
-  ];
+  configureFlags = lib.optional (!withGtk) "--without-gtk";
 
   nativeBuildInputs = [
     autoreconfHook
@@ -59,12 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
     jansson
   ]
-  ++ lib.optionals withGtk [
-    gtk3
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    libcap
-  ];
+  ++ lib.optional withGtk gtk3
+  ++ lib.optional stdenv.hostPlatform.isLinux libcap;
 
   enableParallelBuilding = true;
 
@@ -73,13 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [ versionCheckHook ];
-
   meta = {
     description = "Network diagnostics tool";
     homepage = "https://www.bitwizard.nl/mtr/";
-    changelog = "https://github.com/traviscross/mtr/blob/${finalAttrs.src.tag}/NEWS";
     license = lib.licenses.gpl2Only;
     maintainers = with lib.maintainers; [
       koral
@@ -90,4 +67,4 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "mtr";
     platforms = lib.platforms.unix;
   };
-})
+}

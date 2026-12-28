@@ -6,13 +6,13 @@
 
 buildNpmPackage rec {
   pname = "mini-graph-card";
-  version = "0.14.0";
+  version = "0.14.0-dev.4";
 
   src = fetchFromGitHub {
     owner = "kalkih";
     repo = "mini-graph-card";
     tag = "v${version}";
-    hash = "sha256-E/QZsTv+u+NZtDkMwOEoKHlYdmoucg/k5jDYM3/PsYk=";
+    hash = "sha256-2SCrDCNXzpaCSMz9KO8i9XlOWO0ffY+6eQ3VSHKzrl8=";
   };
 
   npmDepsHash = "sha256-IUUSsmX7/NEuc0lD0OgkblgXaSBOrVjpt8nY41n1GcI=";

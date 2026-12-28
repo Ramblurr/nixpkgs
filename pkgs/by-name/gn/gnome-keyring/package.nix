@@ -20,7 +20,7 @@
   docbook-xsl-nons,
   docbook_xml_dtd_43,
   gnome,
-  useWrappedDaemon ? false,
+  useWrappedDaemon ? true,
 }:
 
 stdenv.mkDerivation (finalAttrs: {

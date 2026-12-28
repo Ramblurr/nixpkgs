@@ -6,7 +6,7 @@
   libaio,
   systemdLibs,
   perl,
-  docbook-xsl-nons,
+  docbook_xsl,
   coreutils,
   lsof,
   makeWrapper,
@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
     makeWrapper
   ];
 

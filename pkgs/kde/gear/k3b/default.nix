@@ -18,7 +18,7 @@
   libburn,
   libdvdcss,
   normalize,
-  sox_ng,
+  sox,
   vcdimager,
 }:
 mkKdeDerivation {
@@ -52,7 +52,7 @@ mkKdeDerivation {
         dvdplusrwtools
         libburn
         normalize
-        sox_ng
+        sox
         vcdimager
         flac
       ]

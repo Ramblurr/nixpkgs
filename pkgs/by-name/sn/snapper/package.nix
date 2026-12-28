@@ -4,7 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
-  docbook-xsl-nons,
+  docbook_xsl,
   libxslt,
   docbook_xml_dtd_45,
   acl,
@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
-    docbook-xsl-nons
+    docbook_xsl
     libxslt
     docbook_xml_dtd_45
     makeWrapper

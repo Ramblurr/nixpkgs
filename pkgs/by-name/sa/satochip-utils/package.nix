@@ -9,14 +9,14 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "satochip-utils";
-  version = "0.4.3";
+  version = "0.4.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Toporin";
     repo = "Satochip-Utils";
     tag = "v${version}";
-    hash = "sha256-Noh3qCpgfb5SNFW6g0HTISm0ENnfW3ybr39D96KGBB8=";
+    hash = "sha256-w/ZdP5EZngD2TenGTzYLKK6zuvNfI89AoPYLFOYpza8=";
   };
 
   build-system = [ python3Packages.setuptools ];

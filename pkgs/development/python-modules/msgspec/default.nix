@@ -1,8 +1,8 @@
 {
   lib,
-  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   attrs,
   coverage,
   furo,
@@ -22,21 +22,34 @@
   tomli-w,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "msgspec";
-  version = "0.22.0";
+  version = "0.21.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "msgspec";
     repo = "msgspec";
-    tag = finalAttrs.version;
+    tag = version;
     # Note that this hash changes after some time after release because they
     # use `$Format:%d$` in msgspec/_version.py, and GitHub produces different
     # tarballs depending on whether tagged commit is the last commit, see
     # https://github.com/NixOS/nixpkgs/issues/84312
-    hash = "sha256-ZCimTcAcFLWtmX0c8AqlkFD8KEgciHoNH63qvwArzak=";
+    hash = "sha256-mjABnKhZeLLbSQPelZmi+UKZDEIiXi3c9shC8EG6tfE=";
   };
+
+  patches = [
+    # Ext.code is backed by a long, not an int. int (with sizeof(int) < sizeof(long)) makes it return the high half
+    # of the long on big-endian, so every code turns 0 or -1 when read.
+    # Fixes TestExt suite, and runtime usage of msgpack.Ext(), on big-endian.
+    # https://github.com/msgspec/msgspec/pull/1135
+    # Remove when version >= 0.22.0
+    (fetchpatch {
+      name = "0001-msgspec-Fix-backing-type-declaration-of-Ext.code.patch";
+      url = "https://github.com/msgspec/msgspec/commit/c24bc7025cbf153edc7d32256ea1279f49f422ea.patch";
+      hash = "sha256-JypmnX55s+wbWzBDsZjsQbkqpE6Cg61GpJ9lSvNrAgY=";
+    })
+  ];
 
   build-system = [
     setuptools
@@ -50,8 +63,8 @@ buildPythonPackage (finalAttrs: {
       pre-commit
       pyright
     ]
-    ++ finalAttrs.passthru.optional-dependencies.doc
-    ++ finalAttrs.passthru.optional-dependencies.test;
+    ++ optional-dependencies.doc
+    ++ optional-dependencies.test;
     doc = [
       furo
       ipython
@@ -64,8 +77,8 @@ buildPythonPackage (finalAttrs: {
       msgpack
       pytest
     ]
-    ++ finalAttrs.passthru.optional-dependencies.yaml
-    ++ finalAttrs.passthru.optional-dependencies.toml;
+    ++ optional-dependencies.yaml
+    ++ optional-dependencies.toml;
     toml = [ tomli-w ];
     yaml = [ pyyaml ];
   };
@@ -77,20 +90,13 @@ buildPythonPackage (finalAttrs: {
   # `tests/typing` runs type checkers
   enabledTestPaths = [ "tests/unit" ];
 
-  # FIXME(time32)
-  ${if stdenv.hostPlatform.is32bit then "disabledTests" else null} = [
-    "test_timestamp32_upper"
-    "test_timestamp64_upper"
-    "test_timestamp96_upper"
-  ];
-
   pythonImportsCheck = [ "msgspec" ];
 
   meta = {
     description = "Module to handle JSON/MessagePack";
     homepage = "https://github.com/msgspec/msgspec";
-    changelog = "https://github.com/msgspec/msgspec/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/msgspec/msgspec/releases/tag/${src.tag}";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ fab ];
   };
-})
+}

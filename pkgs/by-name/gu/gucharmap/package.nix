@@ -17,7 +17,7 @@
   itstool,
   libxml2,
   yelp-tools,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_45,
   gsettings-desktop-schemas,
   unzip,
@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     intltool
     itstool
     gtk-doc
-    docbook-xsl-nons
+    docbook_xsl
     docbook_xml_dtd_45
     yelp-tools
     libxml2

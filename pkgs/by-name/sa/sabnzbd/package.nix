@@ -3,83 +3,88 @@
   stdenv,
   coreutils,
   fetchFromGitHub,
-  fetchpatch,
   fetchPypi,
   python3,
+  par2cmdline-turbo,
   unzip,
   unrar,
-  _7zz,
+  p7zip,
   util-linux,
   makeWrapper,
   nixosTests,
 }:
 
 let
-  sabctoolsVersion = "10.5.0";
-  sabctoolsHash = "sha256-9j0+kY8Quz+4A+e4naw+Srh+KNbVGid4hrCov8M/msE=";
+  sabctoolsVersion = "9.6.3";
+  sabctoolsHash = "sha256-+qzSDV7JER45yBMmyh5Jor4rJLlcE8KPguPnrBmMkSk=";
 
   pythonEnv = python3.withPackages (
     ps: with ps; [
       apprise
       babelfish
       cffi
+      chardet
+      cheroot
+      cherrypy
       configobj
       cryptography
       ct3
       feedparser
       guessit
       hachoir
-      httptools
-      itsdangerous
+      jaraco-classes
+      jaraco-collections
+      jaraco-context
+      jaraco-functools
+      jaraco-text
       more-itertools
       notify2
+      orjson
+      portend
       puremagic
       pycparser
       pysocks
       python-dateutil
-      python-multipart
+      pytz
       rarfile
       rebulk
       # sabnzbd requires a specific version of sabctools
-      (sabctools.overridePythonAttrs (_: {
+      (sabctools.overridePythonAttrs (old: {
         version = sabctoolsVersion;
         src = fetchPypi {
           pname = "sabctools";
           version = sabctoolsVersion;
           hash = sabctoolsHash;
         };
+        # sabctools switched to scikit-build-core in 9.7.0
+        build-system = [ setuptools ];
       }))
+      sabyenc3
+      sgmllib3k
       six
-      starlette
-      uvicorn
+      tempora
+      zc-lockfile
     ]
   );
   path = lib.makeBinPath [
     coreutils
+    par2cmdline-turbo
     unrar
     unzip
-    _7zz
+    p7zip
     util-linux
   ];
 in
 stdenv.mkDerivation rec {
-  version = "5.2.0";
+  version = "5.1.3";
   pname = "sabnzbd";
 
   src = fetchFromGitHub {
     owner = "sabnzbd";
     repo = "sabnzbd";
     rev = version;
-    hash = "sha256-sxVKMXoNXziylItl9kJ5aTveZbe6LjFs/62Y4N1ZEtY=";
+    hash = "sha256-Ya7AagLwupKmkeOWPbsQB/lWyl/7egTGbcxXqM5yY54=";
   };
-
-  patches = [
-    # https://github.com/sabnzbd/sabnzbd/security/advisories/GHSA-xjqv-pjjv-q6xg
-    (fetchpatch {
-      url = "https://github.com/sabnzbd/sabnzbd/commit/d3c7434aebb7585b5639d5573326b4da4e8bc93a.patch";
-      hash = "sha256-DGIOVbvfSq6AlHnFcC9Jb4NA+nAQ/BuOLGPEtZCzPWI=";
-    })
-  ];
 
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [ pythonEnv ];
@@ -108,7 +113,6 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
-      booxter
       jojosch
     ];
     mainProgram = "sabnzbd";

@@ -53,9 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
     (abseil-cpp.override { cxxStandard = "17"; })
   ];
 
-  strictDeps = true;
-  __structuredAttrs = true;
-
   mesonFlags =
     lib.lists.optional (!stdenv.hostPlatform.isAarch64) "-Dneon=disabled"
     ++ lib.lists.optional (stdenv.hostPlatform.isi686) "-Dinline-sse=false";

@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitLab,
-  flit-core_3,
+  flit-core,
   setuptools-scm,
 }:
 
@@ -19,11 +19,12 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    flit-core_3
+    flit-core
     setuptools-scm
   ];
 
-  dependencies = [
+  propagatedBuildInputs = [
+    flit-core
     setuptools-scm
   ];
 

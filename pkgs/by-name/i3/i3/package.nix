@@ -31,7 +31,7 @@
   asciidoc,
   xmlto,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   findXMLCatalogs,
   nixosTests,
   nix-update-script,
@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     asciidoc
     xmlto
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
     findXMLCatalogs
   ];
 

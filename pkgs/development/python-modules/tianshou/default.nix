@@ -29,7 +29,7 @@
   ale-py,
   opencv,
   shimmy,
-  box2d,
+  pybox2d,
   pygame,
   swig,
   mujoco,
@@ -105,7 +105,7 @@ buildPythonPackage rec {
 
     box2d = [
       # instead of box2d-py
-      box2d
+      pybox2d
       pygame
       swig
     ];

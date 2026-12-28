@@ -4,7 +4,7 @@
   rustPlatform,
   fetchFromGitLab,
   openssl,
-  nettle_3,
+  nettle,
   sqlite,
   pkg-config,
   installShellFiles,
@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (final: {
   buildInputs = [
     libgit2
     openssl.dev
-    nettle_3.dev
+    nettle.dev
     sqlite.dev
   ];
 

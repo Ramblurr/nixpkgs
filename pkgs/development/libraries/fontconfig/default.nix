@@ -7,7 +7,6 @@
   freetype,
   expat,
   libxslt,
-  gettext,
   gperf,
   dejavu_fonts,
   autoreconfHook,
@@ -42,14 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
     python3
   ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ gettext ];
-
   propagatedBuildInputs = [
     freetype
     expat
   ];
-
-  strictDeps = true;
 
   postPatch = ''
     # Requires networking.
@@ -123,8 +118,6 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://gitlab.freedesktop.org/fontconfig/fontconfig.git";
     };
   };
-
-  __structuredAttrs = true;
 
   meta = {
     changelog = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/releases/${finalAttrs.version}";

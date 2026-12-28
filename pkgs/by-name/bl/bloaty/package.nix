@@ -12,10 +12,9 @@
   gtest,
   pkg-config,
   lit,
-  llvmPackages_22,
+  llvmPackages,
 }:
 let
-  llvmPackages = llvmPackages_22;
   # Old vendored package which has no other use than here, so not packaged in nixpkgs.
   demumble = fetchFromGitHub {
     owner = "nico";

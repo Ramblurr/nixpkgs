@@ -13,7 +13,6 @@
   gtk-doc,
   meson,
   ninja,
-  openssl,
   pkg-config,
   python3,
   nixosTests,
@@ -60,15 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     glib
     json-glib
-    openssl
+    gnutls
     gpgme
   ];
 
   mesonFlags = [
     "-Dgtkdoc=true"
     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-    "-Dgnutls_pkcs7=false"
-    "-Dopenssl_pkcs7=true"
   ];
 
   doCheck = true;

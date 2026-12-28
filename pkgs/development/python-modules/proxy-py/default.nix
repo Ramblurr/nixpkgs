@@ -14,7 +14,7 @@
   pytest-cov-stub,
   pytest-mock,
   pytest-xdist,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   requests,
   setuptools-scm,
   typing-extensions,
@@ -55,8 +55,7 @@ buildPythonPackage rec {
     pytest-cov-stub
     pytest-mock
     pytest-xdist
-    # pytest.PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
-    pytest9_1CheckHook
+    pytestCheckHook
     requests
   ];
 

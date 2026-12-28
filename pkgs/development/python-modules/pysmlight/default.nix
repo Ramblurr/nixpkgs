@@ -10,7 +10,7 @@
   lib,
   mashumaro,
   pytest-asyncio,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   syrupy,
 }:
 
@@ -43,8 +43,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     aresponses
     pytest-asyncio
-    # AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'...
-    pytest9_1CheckHook
+    pytestCheckHook
     syrupy
   ];
 

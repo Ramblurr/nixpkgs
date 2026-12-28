@@ -37,10 +37,6 @@ buildPythonPackage rec {
     poetry-core
   ];
 
-  pythonRelaxDeps = [
-    "python-dateutil"
-  ];
-
   dependencies = [
     icalendar
     python-dateutil

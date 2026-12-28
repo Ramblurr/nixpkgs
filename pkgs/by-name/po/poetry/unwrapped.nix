@@ -85,7 +85,6 @@ buildPythonPackage rec {
   pythonRelaxDeps = [
     "cachecontrol"
     "installer"
-    "findpython"
   ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''

@@ -20,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sparse";
-  version = "0.19.3";
+  version = "0.18.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pydata";
     repo = "sparse";
     tag = finalAttrs.version;
-    hash = "sha256-B2i5hf2AMSfyGJ1DHh8/Gej6LS+2lNY7rgVil5/USuM=";
+    hash = "sha256-HHZ47TAgNbEEZj1sEe85yQRleW4Un2wfwQyFp4BPCbI=";
   };
 
   build-system = [
@@ -52,7 +52,8 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Sparse n-dimensional arrays computations";
     homepage = "https://sparse.pydata.org/";
-    changelog = "https://github.com/pydata/sparse/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://sparse.pydata.org/en/stable/changelog.html";
+    downloadPage = "https://github.com/pydata/sparse/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ GaetanLepage ];
   };

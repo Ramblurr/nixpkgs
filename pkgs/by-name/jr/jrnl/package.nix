@@ -36,10 +36,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     rich
   ];
 
-  pythonRelaxDeps = [
-    "rich"
-    "python-dateutil"
-  ];
+  pythonRelaxDeps = [ "rich" ];
 
   nativeCheckInputs = with python3.pkgs; [
     pytest-bdd

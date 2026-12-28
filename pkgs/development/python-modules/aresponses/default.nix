@@ -4,7 +4,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   pytest-asyncio_0,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   setuptools,
 }:
 
@@ -27,7 +27,7 @@ buildPythonPackage rec {
     pytest-asyncio_0
   ];
 
-  nativeCheckInputs = [ pytest9_1CheckHook ];
+  nativeCheckInputs = [ pytestCheckHook ];
 
   disabledTests = [
     # Disable tests which requires network access

@@ -1,10 +1,11 @@
-{
-  mkPythonMetaPackage,
-  pycryptodome,
-}:
+{ pycryptodome }:
 
-mkPythonMetaPackage {
+(pycryptodome.overrideAttrs (oldAttrs: {
   pname = "pycryptodomex";
-  inherit (pycryptodome) version;
-  dependencies = [ pycryptodome ];
-}
+
+  postPatch = ''
+    touch .separate_namespace
+  '';
+
+  pythonImportsCheck = [ "Cryptodome" ];
+}))

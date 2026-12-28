@@ -20,7 +20,7 @@
   lxml,
   munkres,
   opentypespec,
-  opentype-sanitizer,
+  ots-python,
   packaging,
   pip-api,
   protobuf,
@@ -88,7 +88,7 @@ buildPythonPackage (finalAttrs: {
     jinja2
     munkres
     opentypespec
-    opentype-sanitizer
+    ots-python
     packaging
     pip-api
     pyyaml

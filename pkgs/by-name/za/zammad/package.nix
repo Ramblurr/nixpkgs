@@ -5,7 +5,6 @@
   fetchFromGitHub,
   fetchpatch,
   applyPatches,
-  bashNonInteractive,
   bundlerEnv,
   callPackage,
   procps,
@@ -67,7 +66,6 @@ stdenvNoCC.mkDerivation {
   inherit pname version src;
 
   buildInputs = [
-    bashNonInteractive
     rubyEnv
     rubyEnv.wrappedRuby
     rubyEnv.bundler

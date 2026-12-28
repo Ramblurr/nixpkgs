@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "wrapt";
-  version = "2.5.1";
+  version = "2.2.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "GrahamDumpleton";
     repo = "wrapt";
     tag = finalAttrs.version;
-    hash = "sha256-D32aQa7E1oW17XYOzSn7acKF2RY3qnG3sxrxtkrWi+8=";
+    hash = "sha256-m3vjzV2aM4P+PoH3w9f8swLnp4DBLz5vfCz4An/XoMQ=";
   };
 
   build-system = [ setuptools ];

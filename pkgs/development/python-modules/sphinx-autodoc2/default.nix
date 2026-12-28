@@ -4,7 +4,7 @@
   fetchFromGitHub,
   fetchDebianPatch,
 
-  flit-core_3,
+  flit-core,
 
   astroid,
   typing-extensions,
@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
     })
   ];
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [
     astroid

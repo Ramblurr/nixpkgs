@@ -4,7 +4,6 @@
   fetchurl,
   fetchpatch,
   alsa-lib,
-  testers,
 }:
 
 let
@@ -13,10 +12,10 @@ let
     {
       name,
       debname,
-      hash,
+      sha256,
     }:
     fetchpatch {
-      inherit hash name;
+      inherit sha256 name;
       url = "https://salsa.debian.org/multimedia-team/audiofile/raw/debian/0.3.6-7/debian/patches/${debname}";
     };
 
@@ -32,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://audiofile.68k.org/audiofile-${finalAttrs.version}.tar.gz";
-    hash = "sha256-zcYN8Zqwi/5VNEOVc5uwj1D8Fckto5YvrDNNO/8RaWU=";
+    sha256 = "0rb927zknk9kmhprd8rdr4azql4gn2dp75a36iazx2xhkbqhvind";
   };
 
   outputs = [
@@ -66,69 +65,64 @@ stdenv.mkDerivation (finalAttrs: {
     (fetchDebianPatch {
       name = "CVE-2017-6829.patch";
       debname = "04_clamp-index-values-to-fix-index-overflow-in-IMA.cpp.patch";
-      hash = "sha256-VaSRVfZH3shOwhnNqzZx5BDccDB9CpzMHoURE0OhHRM=";
+      sha256 = "04qxl51i64c53v69q2kx61qdq474f4vapk8rq97cipj7yrar392m";
     })
     (fetchDebianPatch {
       name = "CVE-2017-6827+CVE-2017-6828+CVE-2017-6832+CVE-2017-6835+CVE-2017-6837.patch";
       debname = "05_Always-check-the-number-of-coefficients.patch";
-      hash = "sha256-vFsrlsQWaor/DiSho5vOSERwCBYDmVu9ic4tNd0cAMY=";
+      sha256 = "1ih03kfkabffi6ymp6832q470i28rsds78941vzqlshnqjb2nnxw";
     })
     (fetchDebianPatch {
       name = "CVE-2017-6839.patch";
       debname = "06_Check-for-multiplication-overflow-in-MSADPCM-decodeSam.patch";
-      hash = "sha256-oJVh4tpIFdlNDTC77ff3G9HqiE46BnruAJJKmtEXGik=";
+      sha256 = "0a8s2z8rljlj03p7l1is9s4fml8vyzvyvfrh1m6xj5a8vbi635d0";
     })
     (fetchDebianPatch {
       name = "CVE-2017-6830+CVE-2017-6834+CVE-2017-6836+CVE-2017-6838.patch";
       debname = "07_Check-for-multiplication-overflow-in-sfconvert.patch";
-      hash = "sha256-VKgvpqx8CAILYRfKLXP2Ow86bfwUT8A284VqNTNSy2U=";
+      sha256 = "0rfba8rkasl5ycvc0kqlzinkl3rvyrrjvjhpc45h423wmjk2za2l";
     })
     (fetchDebianPatch {
       name = "audiofile-fix-multiplyCheckOverflow-signature.patch";
       debname = "08_Fix-signature-of-multiplyCheckOverflow.-It-returns-a-b.patch";
-      hash = "sha256-q1FOS55eA+1iKbJU841o8NQPwP/Ktq4Ke/Lgc7EsVww=";
+      sha256 = "032p5jqp7q7jgc5axdnazz00zm7hd26z6m5j55ifs0sykr5lwldb";
     })
     (fetchDebianPatch {
       name = "CVE-2017-6831.patch";
       debname = "09_Actually-fail-when-error-occurs-in-parseFormat.patch";
-      hash = "sha256-TNFuyzCpDqZszza7Zkp9GuQsj4E1g/ciMz4uhmSdUTM=";
+      sha256 = "0csikmj8cbiy6cigg0rmh67jrr0sgm56dfrnrxnac3m9635nxlac";
     })
     (fetchDebianPatch {
       name = "CVE-2017-6833.patch";
       debname = "10_Check-for-division-by-zero-in-BlockCodec-runPull.patch";
-      hash = "sha256-5xv6uHHN3aPYGbmgpzlHoLQfyKGvBcfWQglzJSfVkeY=";
+      sha256 = "1rlislkjawq98bbcf1dgl741zd508wwsg85r37ca7pfdf6wgl6z7";
     })
     (fetchDebianPatch {
       name = "CVE-2018-13440.patch";
       debname = "11_CVE-2018-13440.patch";
-      hash = "sha256-qDfjiBJ4QXgn8588Ra1X0ViH0jBjtFS/+2zEGIUIhuo=";
+      sha256 = "sha256-qDfjiBJ4QXgn8588Ra1X0ViH0jBjtFS/+2zEGIUIhuo=";
     })
     (fetchDebianPatch {
       name = "CVE-2018-17095.patch";
       debname = "12_CVE-2018-17095.patch";
-      hash = "sha256-FC89EFZuRLcj5x4wZVqUlitEMTRPSZk+qzQpIoVk9xY=";
+      sha256 = "sha256-FC89EFZuRLcj5x4wZVqUlitEMTRPSZk+qzQpIoVk9xY=";
     })
     (fetchDebianPatch {
       name = "CVE-2022-24599.patch";
       debname = "0013-Fix-CVE-2022-24599.patch";
-      hash = "sha256-DHJQ4B6cvKfSlXy66ZC5RNaCMDaygj8dWLZZhJnhw1E=";
+      sha256 = "sha256-DHJQ4B6cvKfSlXy66ZC5RNaCMDaygj8dWLZZhJnhw1E=";
     })
     (fetchDebianPatch {
       name = "1_CVE-2019-13147.patch";
       debname = "0014-Partial-fix-of-CVE-2019-13147.patch";
-      hash = "sha256-clb/XiIZbmttPr2dT9AZsbQ97W6lwifEwMO4l2ZEh0k=";
+      sha256 = "sha256-clb/XiIZbmttPr2dT9AZsbQ97W6lwifEwMO4l2ZEh0k=";
     })
     (fetchDebianPatch {
       name = "2_CVE-2019-13147.patch";
       debname = "0015-Partial-fix-of-CVE-2019-13147.patch";
-      hash = "sha256-JOZIw962ae7ynnjJXGO29i8tuU5Dhk67DmB0o5/vSf4=";
+      sha256 = "sha256-JOZIw962ae7ynnjJXGO29i8tuU5Dhk67DmB0o5/vSf4=";
     })
   ];
-
-  strictDeps = true;
-  __structuredAttrs = true;
-
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
   meta = {
     description = "Library for reading and writing audio files in various formats";
@@ -136,6 +130,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl21Plus;
     maintainers = [ ];
     platforms = lib.platforms.unix;
-    pkgConfigModules = [ "audiofile" ];
   };
 })

@@ -11,7 +11,7 @@
   gitMinimal,
   ninja,
   pkg-config,
-  curl,
+  curlFull, # Websocket support
   libavif,
   libicns,
   angle, # libEGL
@@ -151,7 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    curl
+    curlFull
     brotli
     cpptrace
     fast-float

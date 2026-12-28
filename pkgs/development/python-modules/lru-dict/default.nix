@@ -2,29 +2,26 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  pyprojectVersionPatchHook,
   pytestCheckHook,
   setuptools,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "lru-dict";
-  version = "1.5.0";
+  version = "1.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "amitdev";
     repo = "lru-dict";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3gECyQoFb0f6V5LsDJRwDuK1MBNAdfgDG1zlYcT6VeI=";
+    hash = "sha256-pHjBTAXoOUyTSzzHzOBZeMFkJhzspylMhxwqXYLFOQg=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail "setuptools==" "setuptools>="
   '';
-
-  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 
   build-system = [ setuptools ];
 

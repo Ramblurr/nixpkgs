@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  fetchpatch,
   replaceVars,
   graphviz,
   coreutils,
@@ -25,12 +24,6 @@ buildPythonPackage (finalAttrs: {
   };
 
   patches = [
-    # https://github.com/pygraphviz/pygraphviz/pull/669
-    (fetchpatch {
-      name = "graphviz-16.1.1-compat.patch";
-      url = "https://github.com/pygraphviz/pygraphviz/commit/0bd1d8a16143953dc5add8e02f572f02091e9e30.patch";
-      hash = "sha256-/d38iErrPK6Hya4og4cr02CdWuRqFRqADcC/HpwOK1k=";
-    })
     # pygraphviz depends on graphviz executables and wc being in PATH
     (replaceVars ./path.patch {
       path = lib.makeBinPath [

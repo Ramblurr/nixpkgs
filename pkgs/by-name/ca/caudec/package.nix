@@ -9,7 +9,7 @@
   lame,
   opus-tools,
   procps,
-  sox_ng,
+  sox,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
         lib.makeBinPath [
           bc
           findutils
-          sox_ng
+          sox
           procps
           opus-tools
           lame

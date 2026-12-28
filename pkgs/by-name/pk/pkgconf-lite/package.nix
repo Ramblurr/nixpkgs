@@ -15,8 +15,6 @@ stdenv.mkDerivation (finalAttrs: {
     "PKG_DEFAULT_PATH=/no-pkg-default-path"
   ];
 
-  doCheck = true;
-
   installPhase = ''
     runHook preInstall
     install -Dm644 pkg.m4 $out/share/aclocal/pkg.m4

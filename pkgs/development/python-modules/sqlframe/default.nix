@@ -33,7 +33,7 @@
   pytest-forked,
   pytest-postgresql,
   pytest-xdist,
-  pytest9_1CheckHook,
+  pytestCheckHook,
 }:
 
 buildPythonPackage rec {
@@ -81,7 +81,7 @@ buildPythonPackage rec {
     pytest-forked
     pytest-postgresql
     pytest-xdist
-    pytest9_1CheckHook
+    pytestCheckHook
   ]
   ++ lib.concatAttrValues optional-dependencies;
 

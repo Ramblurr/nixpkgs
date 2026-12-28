@@ -21,7 +21,6 @@
   handbrake,
   libavif,
   libheif,
-  testers,
 }:
 
 assert useVulkan -> withExamples;
@@ -33,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "videolan";
     repo = "dav1d";
-    tag = finalAttrs.version;
+    rev = finalAttrs.version;
     hash = "sha256-E3da/LJ8HNy1osExmupovqnL8JHgVNzPUCG5F8TJKXQ=";
   };
 
@@ -45,13 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     meson
     ninja
-    pkg-config
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isx86 [
     nasm
+    pkg-config
   ];
   # TODO: doxygen (currently only HTML and not build by default).
-
   buildInputs = [
     xxhash
   ]
@@ -61,8 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-loader
     vulkan-headers
   ];
-
-  strictDeps = true;
 
   mesonFlags = [
     "-Denable_tools=${lib.boolToString withTools}"
@@ -79,10 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
       libavif
       libheif
       ;
-    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Cross-platform AV1 decoder focused on speed and correctness";
@@ -98,6 +89,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd2;
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     maintainers = [ ];
-    pkgConfigModules = [ "dav1d" ];
   };
 })

@@ -19,16 +19,16 @@
   typing-extensions,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "inline-snapshot";
-  version = "0.37.0";
+  version = "0.34.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "15r10nk";
     repo = "inline-snapshot";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-0HM2zkYKfYdRmY7gjKEFUiN5Hzi9NxK/Eft0q9wZt3g=";
+    tag = version;
+    hash = "sha256-4Uvc925/6RxJRHjP3SZaB7T+gqky5KlL9agHy/14Jd0=";
   };
 
   build-system = [ hatchling ];
@@ -53,7 +53,7 @@ buildPythonPackage (finalAttrs: {
     pytest-xdist
     pytestCheckHook
   ]
-  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+  ++ lib.concatAttrValues optional-dependencies;
 
   optional-dependencies = {
     black = [ black ];
@@ -61,11 +61,6 @@ buildPythonPackage (finalAttrs: {
   };
 
   pythonImportsCheck = [ "inline_snapshot" ];
-
-  disabledTests = [
-    # matches pytest output, which changes in 9.2
-    "test_pytest_diff_fix"
-  ];
 
   disabledTestPaths = [
     # Tests don't play nice with pytest-xdist
@@ -77,8 +72,8 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Create and update inline snapshots in Python tests";
     homepage = "https://github.com/15r10nk/inline-snapshot/";
-    changelog = "https://github.com/15r10nk/inline-snapshot/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/15r10nk/inline-snapshot/blob/${src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };
-})
+}

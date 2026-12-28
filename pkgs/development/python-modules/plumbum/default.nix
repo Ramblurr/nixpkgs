@@ -24,7 +24,7 @@
   pytest-cov-stub,
   pytest-mock,
   pytest-timeout,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
@@ -79,14 +79,14 @@ buildPythonPackage (finalAttrs: {
     pytest-cov-stub
     pytest-mock
     pytest-timeout
-    pytest9_1CheckHook
+    pytestCheckHook
     writableTmpDirAsHomeHook
   ]
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
-  disabledTestPaths = [
+  pytestFlags = [
     # broken in nix env
-    "tests/test_local.py::TestLocalMachine::test_local"
+    "--deselect=tests/test_local.py::TestLocalMachine::test_local"
   ];
 
   meta = {

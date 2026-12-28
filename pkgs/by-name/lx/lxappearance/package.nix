@@ -8,7 +8,7 @@
   libx11,
   gtk3,
   libxslt,
-  docbook-xsl-nons,
+  docbook_xsl,
   wrapGAppsHook3,
 }:
 
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook3
     autoreconfHook
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
   ];
 
   buildInputs = [

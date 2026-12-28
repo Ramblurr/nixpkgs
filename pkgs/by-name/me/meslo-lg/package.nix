@@ -2,33 +2,38 @@
   lib,
   stdenv,
   fetchurl,
-  installFonts,
   unzip,
 }:
-stdenv.mkDerivation (finalAttrs: {
+let
   pname = "meslo-lg";
   version = "1.2.1";
 
-  __structuredAttrs = true;
-  strictDeps = true;
+  meslo-lg = fetchurl {
+    url = "https://raw.githubusercontent.com/andreberg/Meslo-Font/09a431d546d211130352c28eb0466e5d7d5aeaf0/dist/v${version}/Meslo%20LG%20v${version}.zip";
+    sha256 = "1l08mxlzaz3i5bamnfr49s2k4k23vdm64b8nz2ha33ysimkbgg6h";
+  };
 
-  srcs = [
-    (fetchurl {
-      url = "https://raw.githubusercontent.com/andreberg/Meslo-Font/09a431d546d211130352c28eb0466e5d7d5aeaf0/dist/v${finalAttrs.version}/Meslo%20LG%20v${finalAttrs.version}.zip";
-      sha256 = "1l08mxlzaz3i5bamnfr49s2k4k23vdm64b8nz2ha33ysimkbgg6h";
-    })
-    (fetchurl {
-      url = "https://raw.githubusercontent.com/andreberg/Meslo-Font/09a431d546d211130352c28eb0466e5d7d5aeaf0/dist/v${finalAttrs.version}/Meslo%20LG%20DZ%20v${finalAttrs.version}.zip";
-      sha256 = "0lnbkrvcpgz9chnvix79j6fiz36wj6n46brb7b1746182rl1l875";
-    })
-  ];
+  meslo-lg-dz = fetchurl {
+    url = "https://raw.githubusercontent.com/andreberg/Meslo-Font/09a431d546d211130352c28eb0466e5d7d5aeaf0/dist/v${version}/Meslo%20LG%20DZ%20v${version}.zip";
+    sha256 = "0lnbkrvcpgz9chnvix79j6fiz36wj6n46brb7b1746182rl1l875";
+  };
+in
+stdenv.mkDerivation {
+  inherit pname version;
+
+  nativeBuildInputs = [ unzip ];
 
   sourceRoot = ".";
 
-  nativeBuildInputs = [
-    installFonts
-    unzip
-  ];
+  unpackPhase = ''
+    unzip -j ${meslo-lg}
+    unzip -j ${meslo-lg-dz}
+  '';
+
+  installPhase = ''
+    mkdir -p $out/share/fonts/truetype
+    cp *.ttf $out/share/fonts/truetype
+  '';
 
   outputHashAlgo = "sha256";
   outputHashMode = "recursive";
@@ -41,4 +46,4 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
     platforms = with lib.platforms; all;
   };
-})
+}

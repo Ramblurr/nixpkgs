@@ -15,6 +15,7 @@ lib.extendMkDerivation {
       pname ? "cargo-auditable",
       auditable ? true,
       hash ? "",
+      cargoHash ? "",
       passthru ? { },
       ...
     }:
@@ -65,10 +66,7 @@ lib.extendMkDerivation {
             asl20
           ];
         maintainers = with lib.maintainers; [ RossSmyth ];
-        broken =
-          stdenv.hostPlatform != stdenv.buildPlatform
-          # The driver assumes Unix-style arguments (-arg) and UEFI linkage uses Windows-style arguments (/arg)
-          || stdenv.targetPlatform.isUefi;
+        broken = stdenv.hostPlatform != stdenv.buildPlatform;
       };
     };
 }

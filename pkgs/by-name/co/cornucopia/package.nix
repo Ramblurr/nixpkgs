@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cornucopia";
-  version = "1.1.0";
+  version = "1.0.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "cornucopia-rs";
     repo = "cornucopia";
     tag = "cornucopia-v${finalAttrs.version}";
-    hash = "sha256-e4J8pF4L11DnAnCSfG3tMR0+NmHzIcR4Cvzb0or5j7I=";
+    hash = "sha256-dmIodvHxnSgjLXFIzP6Oo2e/EOqkuT3JjMKZn0ka200=";
   };
 
-  cargoHash = "sha256-rh66lvqWlJlCqJhEoQLvclORpLAEdkQrDZZn9qLENZI=";
+  cargoHash = "sha256-kuxjjCNrjbmlbB6sCa9NHCV5ooC1SwqbasIe0Igottc=";
 
   cargoBuildFlags = [ "--package=cornucopia" ];
 

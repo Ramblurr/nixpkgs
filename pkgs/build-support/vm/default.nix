@@ -13,7 +13,7 @@
   glibc,
   kmod,
   linux,
-  makeInitrdNG,
+  makeInitrd,
   makeModulesClosure,
   mtdutils,
   rpm,
@@ -23,6 +23,7 @@
   writeScript,
   writeText,
   xz,
+  zstd,
 
   # ----------------------------
   # The following  arguments form the "interface" of `pkgs.vmTools`.
@@ -71,12 +72,56 @@ let
 
   hd = "vda"; # either "sda" or "vda"
 
+  initrdUtils =
+    runCommand "initrd-utils"
+      {
+        nativeBuildInputs = [ buildPackages.nukeReferences ];
+        allowedReferences = [
+          "out"
+          modulesClosure
+        ]; # prevent accidents like glibc being included in the initrd
+      }
+      ''
+        mkdir -p $out/bin
+        mkdir -p $out/lib
+
+        # Copy what we need from Glibc.
+        cp -p \
+          ${stdenv.cc.libc}/lib/ld-*.so.? \
+          ${stdenv.cc.libc}/lib/libc.so.* \
+          ${stdenv.cc.libc}/lib/libm.so.* \
+          ${stdenv.cc.libc}/lib/libresolv.so.* \
+          ${stdenv.cc.libc}/lib/libpthread.so.* \
+          ${zstd.out}/lib/libzstd.so.* \
+          ${xz.out}/lib/liblzma.so.* \
+          $out/lib
+
+        # Copy BusyBox.
+        cp -pd ${busybox}/bin/* $out/bin
+        cp -pd ${kmod}/bin/* $out/bin
+
+        # Run patchelf to make the programs refer to the copied libraries.
+        for i in $out/bin/* $out/lib/*; do if ! test -L $i; then nuke-refs $i; fi; done
+
+        for i in $out/bin/*; do
+            if [ -f "$i" -a ! -L "$i" ]; then
+                echo "patching $i..."
+                patchelf --set-interpreter $out/lib/ld-*.so.? --set-rpath $out/lib $i || true
+            fi
+        done
+
+        find $out/lib -type f \! -name 'ld*.so.?' | while read i; do
+          echo "patching $i..."
+          patchelf --set-rpath $out/lib $i
+        done
+      ''; # */
+
   stage1Init = writeScript "vm-run-stage1" ''
-    #! ${busybox}/bin/ash -e
+    #! ${initrdUtils}/bin/ash -e
 
-    export PATH=${kmod}/bin:${busybox}/bin
+    export PATH=${initrdUtils}/bin
 
-    mkdir -p /dev /etc /proc /sys
+    mkdir /etc
     echo -n > /etc/fstab
 
     mount -t proc none /proc
@@ -157,17 +202,13 @@ let
     exec switch_root /fs $command
   '';
 
-  initrd = makeInitrdNG {
+  initrd = makeInitrd {
     contents = [
       {
-        source = stage1Init;
-        target = "/init";
+        object = stage1Init;
+        symlink = "/init";
       }
-      { source = "${busybox}/bin"; }
-      { source = "${kmod}/bin"; }
-      { source = modulesClosure; }
     ];
-    symlinks = { };
   };
 
   stage2Init = writeScript "vm-run-stage2" ''
@@ -1646,6 +1687,7 @@ in
     fillDiskWithRPMs
     hd
     initrd
+    initrdUtils
     makeImageFromDebDist
     makeImageFromRPMDist
     makeImageTestScript

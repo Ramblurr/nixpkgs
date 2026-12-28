@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   xorg-server,
   util-macros,
   tab-window-manager,
@@ -62,16 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-yyJCtv48gKftyYND0v18qvh4gimxJt22vxiZBSNZ07U=";
   };
-
-  patches = [
-    (fetchpatch {
-      # https://github.com/TigerVNC/tigervnc/pull/2093
-      # nettle compatibility
-      # github patch does not cleanly apply, but we can use the rebased version from fedora instead
-      url = "https://src.fedoraproject.org/rpms/tigervnc/raw/10d2f56c809d1392cd0ea92c3e9118c89b2b2dab/f/tigervnc-nettle4.patch";
-      hash = "sha256-D0vJkV+2sisx6m5/uaQ3+V+co+Yxre1baQrDnjPzzrI=";
-    })
-  ];
 
   postPatch =
     lib.optionalString stdenv.hostPlatform.isLinux ''

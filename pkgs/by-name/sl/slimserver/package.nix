@@ -9,7 +9,7 @@
   nix-update-script,
   nixosTests,
   perlPackages,
-  sox_ng,
+  sox,
   stdenv,
   wavpack,
   zlib,
@@ -22,7 +22,7 @@ let
       lame
       flac
       faad2
-      sox_ng
+      sox
       wavpack
     ]
     ++ (lib.optional stdenv.hostPlatform.isLinux monkeys-audio)

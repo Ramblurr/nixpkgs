@@ -15,7 +15,7 @@
   scour,
   tinycss2,
   gobject-introspection,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   gtk3,
 }:
 
@@ -67,7 +67,7 @@ buildPythonPackage {
 
   nativeCheckInputs = [
     gobject-introspection
-    pytest9_1CheckHook
+    pytestCheckHook
   ];
 
   checkInputs = [

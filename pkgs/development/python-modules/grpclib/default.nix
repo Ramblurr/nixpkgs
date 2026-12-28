@@ -9,7 +9,7 @@
   h2,
   multidict,
   pytest-asyncio,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   setuptools,
 }:
 
@@ -33,7 +33,7 @@ buildPythonPackage rec {
   ];
 
   nativeCheckInputs = [
-    pytest9_1CheckHook
+    pytestCheckHook
     pytest-asyncio
     async-timeout
     faker

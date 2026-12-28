@@ -52,13 +52,7 @@ let
     inherit buildQueries;
   };
 
-  inherit (generated) queries;
-
-  parsers = generated.parsers // {
-    hjson = generated.parsers.hjson.overrideAttrs {
-      preBuild = "tree-sitter generate src/grammar.json";
-    };
-  };
+  inherit (generated) parsers queries;
 
   queriesWithDeps = lib.mapAttrs (
     lang: query:

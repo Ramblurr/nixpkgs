@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchpatch,
   fetchPypi,
-  flit-core_3,
+  flit-core,
   pytestCheckHook,
 }:
 
@@ -29,7 +29,7 @@ buildPythonPackage {
     })
   ];
 
-  nativeBuildInputs = [ flit-core_3 ];
+  nativeBuildInputs = [ flit-core ];
 
   # remove coverage configuration
   preCheck = ''

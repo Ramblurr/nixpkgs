@@ -10,7 +10,7 @@
   wrapGAppsHook3,
   libxslt,
   docbook_xml_dtd_412,
-  docbook-xsl-nons,
+  docbook_xsl,
   libxml2,
   findXMLCatalogs,
   nixosTests,
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook3
     libxslt
     docbook_xml_dtd_412
-    docbook-xsl-nons
+    docbook_xsl
     libxml2
     findXMLCatalogs
   ];

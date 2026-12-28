@@ -30,7 +30,7 @@
   ldns,
   xmlto,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   findXMLCatalogs,
   dns-root-data,
 }:
@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
     pkg-config
     xmlto
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
     findXMLCatalogs
   ];
 

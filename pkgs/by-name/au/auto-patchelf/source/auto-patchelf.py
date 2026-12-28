@@ -142,12 +142,9 @@ def osabi_are_compatible(wanted: str, got: str) -> bool:
     return wanted == got
 
 
-def glob(path: Path, pattern: str, recursive: bool) -> list[Path]:
+def glob(path: Path, pattern: str, recursive: bool) -> Iterator[Path]:
     if path.is_dir():
-        # readdir order is not reproducible; put a directory's own files first.
-        return sorted(
-            path.rglob(pattern) if recursive else path.glob(pattern),
-            key=lambda p: (p.parent.parts, p.name))
+        return path.rglob(pattern) if recursive else path.glob(pattern)
     else:
         # path.glob won't return anything if the path is not a directory.
         # We extend that behavior by matching the file name against the pattern.

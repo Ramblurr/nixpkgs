@@ -44,8 +44,8 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=("-X github.com/simulot/immich-go/Commit=$(cat COMMIT)")
-    ldflags+=("-X github.com/simulot/immich-go/Date=$(cat SOURCE_DATE)")
+    ldflags+=" -X github.com/simulot/immich-go/Commit=$(cat COMMIT)"
+    ldflags+=" -X github.com/simulot/immich-go/Date=$(cat SOURCE_DATE)"
   '';
 
   __darwinAllowLocalNetworking = true;
@@ -62,8 +62,6 @@ buildGoModule (finalAttrs: {
       version = finalAttrs.version;
     };
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Immich client tool for bulk-uploads";

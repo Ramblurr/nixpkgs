@@ -109,7 +109,7 @@ python3Packages.buildPythonApplication {
   ];
 
   dependencies = with python3Packages; [
-    frida
+    frida-python
     frida-tools
     prompt-toolkit
     click

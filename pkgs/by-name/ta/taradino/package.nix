@@ -5,48 +5,36 @@
   nix-update-script,
   ninja,
   cmake,
-  desktopToDarwinBundle,
-  fluidsynth,
-  libsndfile,
-  pkg-config,
-  sdl3,
-  soundfont-fluid,
+  SDL2,
+  SDL2_mixer,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "taradino";
-  version = "20261220";
+  version = "20261129";
 
   src = fetchFromGitHub {
     owner = "fabiangreffrath";
     repo = "taradino";
     tag = finalAttrs.version;
-    hash = "sha256-iuWSmc0i/qy0lNH2mevHbMNXARdWQwiN2wSWE/J6kls=";
+    hash = "sha256-Cbe/fLIPxhZ0E9XVmtLuyv+7j4iw1mbzy7O7Qgk6dcE=";
   };
-
-  postPatch = ''
-    substituteInPlace rott/fluidmusic.c \
-      --replace-fail "/usr/share/sounds/sf2" "${soundfont-fluid}/share/soundfonts"
-  '';
 
   strictDeps = true;
   __structuredAttrs = true;
   nativeBuildInputs = [
     cmake
     ninja
-    pkg-config
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
+  ];
 
   buildInputs = [
-    fluidsynth
-    libsndfile
-    sdl3
+    SDL2
+    SDL2_mixer
   ];
 
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "SDL3 port of Rise of the Triad";
+    description = "SDL2 port of Rise of the Triad";
     mainProgram = "taradino";
     homepage = "https://github.com/fabiangreffrath/taradino";
     license = with lib.licenses; [ gpl2Plus ];

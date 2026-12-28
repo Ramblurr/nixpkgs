@@ -15,7 +15,7 @@
   # tests
   pytest-asyncio_0,
   pytest-cov-stub,
-  pytest9_1CheckHook,
+  pytestCheckHook,
 }:
 
 buildPythonPackage rec {
@@ -49,8 +49,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     pytest-asyncio_0
     pytest-cov-stub
-    # AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'. Did you mean: '_arg2node2fixturedefs'?
-    pytest9_1CheckHook
+    pytestCheckHook
   ];
 
   pythonImportsCheck = [ "aiohappyeyeballs" ];

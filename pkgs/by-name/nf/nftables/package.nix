@@ -9,7 +9,7 @@
   libxslt,
   findXMLCatalogs,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   libmnl,
   libnftnl,
   libpcap,
@@ -24,15 +24,14 @@
   nixosTests,
   gitUpdater,
   ncurses,
-  testers,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation rec {
   version = "1.1.7";
   pname = "nftables";
 
   src = fetchurl {
-    url = "https://netfilter.org/projects/nftables/files/nftables-${finalAttrs.version}.tar.xz";
+    url = "https://netfilter.org/projects/nftables/files/${pname}-${version}.tar.xz";
     hash = "sha256-pvvwYNjU//ABUXorlPNWu0Nmv78Lo2Y2b50nzDjKpY8=";
   };
 
@@ -51,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     flex
     asciidoc
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
     findXMLCatalogs
     libxslt
   ]
@@ -67,8 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withCli libedit
   ++ lib.optional withXtables iptables;
 
-  strictDeps = true;
-
   env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isStatic "-lncursesw";
 
   configureFlags = [
@@ -83,15 +80,12 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     inherit (nixosTests) firewall-nftables;
     nat = { inherit (nixosTests.nat.nftables) firewall standalone; };
-    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   passthru.updateScript = gitUpdater {
     url = "https://git.netfilter.org/nftables";
     rev-prefix = "v";
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Project that aims to replace the existing {ip,ip6,arp,eb}tables framework";
@@ -100,6 +94,5 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ izorkin ];
     mainProgram = "nft";
-    pkgConfigModules = [ "libnftables" ];
   };
-})
+}

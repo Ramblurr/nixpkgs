@@ -18,9 +18,9 @@
 }:
 
 let
-  version = "0.35.0";
+  version = "0.33.1";
   apalacheVersion = "0.62.4";
-  evaluatorVersion = "0.8.0";
+  evaluatorVersion = "0.7.1";
 
   metaCommon = {
     description = "Formal specification language with TLA+ semantics";
@@ -34,7 +34,7 @@ let
     owner = "quint-co";
     repo = "quint";
     tag = "v${version}";
-    hash = "sha256-JUddMFMHoCHRcADCbGKNLz5FdfNpNVm8B9vx1UgNJaI=";
+    hash = "sha256-F0Yj9e+qTOlj6RzspvkEhilXC6pFHvISBRLgvJmon7I=";
   };
 
   # Build the Quint CLI from source
@@ -44,7 +44,7 @@ let
 
     sourceRoot = "${src.name}/quint";
 
-    npmDepsHash = "sha256-2/jSErJ1uQpsmn5bke3G5vwx4Epc59vw8unGYB9gazo=";
+    npmDepsHash = "sha256-Bk21CfCh1xsY1cIYnSQfxxcpVkRbBg5EfGbFvJlTcvE=";
 
     npmBuildScript = "compile";
 

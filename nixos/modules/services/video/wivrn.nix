@@ -25,7 +25,6 @@ let
     types
     maintainers
     makeBinPath
-    teams
     ;
   cfg = config.services.wivrn;
   configFormat = pkgs.formats.json { };
@@ -264,8 +263,5 @@ in
       pathsToLink = [ "/share/openxr" ];
     };
   };
-  meta = {
-    maintainers = with maintainers; [ passivelemon ];
-    teams = with teams; [ xr ];
-  };
+  meta.maintainers = with maintainers; [ passivelemon ];
 }

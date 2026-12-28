@@ -16,7 +16,7 @@
   json-glib,
   libice,
   xmlto,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_412,
   python3,
   libxslt,
@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     xmlto
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
     docbook_xml_dtd_412
     python3
     dbus # for DTD

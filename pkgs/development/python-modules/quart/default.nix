@@ -4,7 +4,7 @@
   fetchFromGitHub,
 
   # build-system
-  flit-core_3,
+  flit-core,
 
   # propagates
   aiofiles,
@@ -30,17 +30,17 @@
 
 buildPythonPackage rec {
   pname = "quart";
-  version = "0.23.1";
+  version = "0.22.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pallets";
     repo = "quart";
     tag = version;
-    hash = "sha256-AFocee/xYXsd88jlL3wttJ+iGXwYZKSPhiFHYUVpHWQ=";
+    hash = "sha256-1rwkrxxk79EB8gkeXNvT2hR37it4H6RqewPxYny/VIs=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [
     aiofiles

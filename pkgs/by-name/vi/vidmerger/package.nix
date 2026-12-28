@@ -8,16 +8,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vidmerger";
-  version = "0.4.5";
+  version = "0.4.2";
 
   src = fetchFromGitHub {
     owner = "TGotwig";
     repo = "vidmerger";
     tag = finalAttrs.version;
-    hash = "sha256-hzxxXzC5Ju0UZRNvVHvq6QAaogBwZkydXpkPx8UUaOU=";
+    hash = "sha256-KWszN+l9M9KjduOkuRLyEyOlWq4zuQU7aYSoDyQBoKs=";
   };
 
-  cargoHash = "sha256-yPMBJKeJZUuZQCrvU/CVuSw++emt24/xAvwEfAvbNoQ=";
+  cargoLock.lockFile = ./Cargo.lock;
+
+  postPatch = ''
+    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
+  '';
 
   # Running cargo test -- . fails because it expects to have two mp4 files so that it can test the video merging functionalities
   doCheck = false;
@@ -26,12 +30,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ffmpeg
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--generate-lockfile" ];
+  };
 
   meta = {
     description = "Merge video & audio files via CLI";
     homepage = "https://github.com/TGotwig/vidmerger";
-    license = lib.licenses.mit;
+    license = with lib.licenses; [
+      mit
+      commons-clause
+    ];
     maintainers = with lib.maintainers; [ ByteSudoer ];
     mainProgram = "vidmerger";
   };

@@ -20,7 +20,7 @@
 
   # tests
   addBinToPathHook,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   pytest-mock,
   pytest-xdist,
   writableTmpDirAsHomeHook,
@@ -55,7 +55,7 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     addBinToPathHook
-    pytest9_1CheckHook
+    pytestCheckHook
     pytest-mock
     pytest-xdist
     writableTmpDirAsHomeHook

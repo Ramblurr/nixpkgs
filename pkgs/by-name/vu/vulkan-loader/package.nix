@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "Vulkan-Loader";
-    tag = "vulkan-sdk-${finalAttrs.version}";
+    rev = "vulkan-sdk-${finalAttrs.version}";
     hash = "sha256-hm+e1rynOMa9uBGSzmxaYgzR32ZhWV9VC2q961UoCKo=";
   };
 
@@ -43,8 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     wayland
   ];
-
-  strictDeps = true;
 
   cmakeFlags = [
     "-DCMAKE_INSTALL_INCLUDEDIR=${vulkan-headers}/include"
@@ -75,22 +73,13 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
-  __structuredAttrs = true;
-
   meta = {
     description = "LunarG Vulkan loader";
     homepage = "https://www.lunarg.com";
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     license = lib.licenses.asl20;
     maintainers = [ lib.maintainers.ralith ];
-    problems = lib.optionalAttrs (finalAttrs.version != vulkan-headers.version) {
-      mismatched-headers = {
-        kind = "broken";
-        message = ''
-          vulkan-loader version ${finalAttrs.version} != vulkan-headers version ${vulkan-headers.version}
-        '';
-      };
-    };
+    broken = finalAttrs.version != vulkan-headers.version;
     pkgConfigModules = [ "vulkan" ];
   };
 })

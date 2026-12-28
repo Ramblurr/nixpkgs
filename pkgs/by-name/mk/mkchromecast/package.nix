@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   python3Packages,
-  sox_ng,
+  sox,
   flac,
   lame,
   ffmpeg,
@@ -19,7 +19,7 @@
 let
   packages = [
     vorbis-tools
-    sox_ng
+    sox
     flac
     lame
     opus-tools

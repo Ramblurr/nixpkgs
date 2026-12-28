@@ -15,14 +15,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mister-companion";
-  version = "8.13.0";
+  version = "8.11.0";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "Anime0t4ku";
     repo = "mister-companion";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-U9SMEyKWtJ7Q4CNb5d4taMapSiUkvQN3Fe+EOXmutW4=";
+    hash = "sha256-LmRef8Y9I1RufO+uNXqQ23MjEGaff+2EVZs0f2eNLpU=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/mister-companion";
@@ -91,6 +91,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
     websocket-client
   ];
 
+  makeWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ libsecret ])
+  ];
+
   installPhase = ''
     runHook preInstall
 
@@ -104,23 +111,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeCheckInputs = [ python3Packages.pytestCheckHook ];
 
-  # stale upstream tests
-  disabledTests = [
-    "test_correct_target_and_version_relation"
-    "test_private_repository_and_network_failure"
-  ];
+  # Doesn't work
+  disabledTests = [ "test_private_repository_and_network_failure" ];
 
+  dontWrapPythonPrograms = true;
   dontWrapQtApps = true;
 
-  qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
-    "--prefix"
-    "PATH"
-    ":"
-    (lib.makeBinPath [ libsecret ])
-  ];
+  preFixup = ''
+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+  '';
 
   postFixup = ''
-    makeQtWrapper ${lib.getExe python3Packages.python} $out/bin/MiSTer-Companion \
+    makeWrapper ${lib.getExe python3Packages.python} $out/bin/MiSTer-Companion \
+      "''${makeWrapperArgs[@]}" \
       --prefix PYTHONPATH : ${python3Packages.makePythonPath finalAttrs.passthru.dependencies} \
       --add-flags $out/share/mister-companion/main.py
   '';

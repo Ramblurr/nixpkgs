@@ -12,7 +12,7 @@
   asciidoc,
   xmlto,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   enablePython ? false,
   python ? null,
   pythonPackages ? null,
@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
     asciidoc
     xmlto
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
   ]
   ++ lib.optionals enablePython [
     swig

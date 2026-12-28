@@ -7,7 +7,7 @@
 
 mkProtonBinDerivation (finalAttrs: {
   pname = "luxtorpeda-bin";
-  version = "78.0.0";
+  version = "77.1.0";
 
   steamDisplayName = "Luxtorpeda";
 
@@ -15,7 +15,7 @@ mkProtonBinDerivation (finalAttrs: {
     x86_64-linux = {
       src = fetchzip {
         url = "https://codeberg.org/luxtorpeda/luxtorpeda/releases/download/v${finalAttrs.version}/luxtorpeda-v${finalAttrs.version}.tar.xz";
-        hash = "sha256-gUlwt2ytWs9aXsLH7ziWj0O2LFu/QkB5E26RhfXESKE=";
+        hash = "sha256-9UR+VRDvyUIBHr9j0+pdi3qtK6M878QsaDhwb2oe7ow=";
       };
       toolName = "Luxtorpeda";
     };

@@ -5,7 +5,7 @@
   makeWrapper,
   installShellFiles,
   flac,
-  sox_ng,
+  sox,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
       --prefix PATH : ${
         lib.makeBinPath [
           flac
-          sox_ng
+          sox
         ]
       }
   '';

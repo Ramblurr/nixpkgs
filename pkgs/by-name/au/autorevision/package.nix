@@ -7,7 +7,7 @@
   libxml2,
   docbook_xml_dtd_45,
   libxslt,
-  docbook-xsl-nons,
+  docbook_xsl,
   diffutils,
   coreutils,
   gnugrep,
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     docbook_xml_dtd_45
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
   ];
 
   # Shebang of autorevision

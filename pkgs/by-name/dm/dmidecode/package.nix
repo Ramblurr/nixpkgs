@@ -10,7 +10,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://savannah/dmidecode/dmidecode-${finalAttrs.version}.tar.xz";
-    hash = "sha256-LDrtEshaHmqUENQG1eQXxFVGbcG8fIkni7Ms98rZHoo=";
+    sha256 = "sha256-LDrtEshaHmqUENQG1eQXxFVGbcG8fIkni7Ms98rZHoo=";
   };
 
   makeFlags = [
@@ -22,9 +22,6 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
     "doc"
   ];
-
-  strictDeps = true;
-  __structuredAttrs = true;
 
   meta = {
     homepage = "https://www.nongnu.org/dmidecode/";

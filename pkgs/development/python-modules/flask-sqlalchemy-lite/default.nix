@@ -21,11 +21,6 @@ buildPythonPackage rec {
     hash = "sha256-KX4kpqgvNlcAe4NSWaSkcgtPQINmeQOx46/4uFM8q8A=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'flit-core<4' flit-core
-  '';
-
   build-system = [ flit-core ];
 
   dependencies = [
@@ -40,11 +35,6 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     aiosqlite
     pytestCheckHook
-  ];
-
-  disabledTestPaths = [
-    # https://github.com/pallets-eco/flask-sqlalchemy-lite/issues/43
-    "tests/test_isolation.py"
   ];
 
   meta = {

@@ -19,7 +19,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "glib-networking";
-  version = "2.90.1";
+  version = "2.90.0";
 
   outputs = [
     "out"
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/glib-networking/${lib.versions.majorMinor finalAttrs.version}/glib-networking-${finalAttrs.version}.tar.xz";
-    hash = "sha256-6pVjZZAJg1WgXjAnV526GpqVCwXkVrJIjqA9guS2wYo=";
+    hash = "sha256-g6dePZw2tm7obTKBwvyZeBYQGWilEmujIrKsuadN2MA=";
   };
 
   patches = [
@@ -89,8 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
       installedTests = nixosTests.installed-tests.glib-networking;
     };
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Network-related giomodules for glib";

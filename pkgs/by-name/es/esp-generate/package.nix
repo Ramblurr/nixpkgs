@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "esp-generate";
-  version = "2.1.0";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "esp-rs";
     repo = "esp-generate";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-wZZjowdDmj5ObyOsaNCQaqiyE/7lqyWalk4QgMTgDQI=";
+    hash = "sha256-PG6IryXm2ntp7A5lm9IOWtlH9uLvavHg9LBLvP57iGQ=";
   };
 
-  cargoHash = "sha256-I6Cw+6E3FtWdIoPr8iiZoJfFqRczObyXLIIM036Pwpk=";
+  cargoHash = "sha256-v+IP/XChhgFNyFlt1IeIICKIvOpQBi/xId7qkPnPlcQ=";
 
   nativeCheckInputs = [ gitMinimal ];
 

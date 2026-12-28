@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "softhsm";
     repo = "SoftHSMv2";
-    tag = finalAttrs.version;
+    rev = "${finalAttrs.version}";
     hash = "sha256-gwqdgGCVPQwPkE6gFlZxZdk6Ln/qZn3CmMfbcLm9p04=";
   };
 
@@ -42,8 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   postInstall = "rm -rf $out/var";
-
-  __structuredAttrs = true;
 
   meta = {
     homepage = "https://www.softhsm.org/";

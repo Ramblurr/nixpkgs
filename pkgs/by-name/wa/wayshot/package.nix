@@ -63,8 +63,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellCompletion --cmd wayshot \
       --bash <($out/bin/wayshot --completions bash) \
       --fish <($out/bin/wayshot --completions fish) \
-      --nushell <($out/bin/wayshot --completions nushell) \
-      --zsh <($out/bin/wayshot --completions zsh)
+      --zsh <($out/bin/wayshot --completions zsh) \
+      --nushell <($out/bin/wayshot --completions nushell)
   '';
 
   passthru.updateScript = nix-update-script { };

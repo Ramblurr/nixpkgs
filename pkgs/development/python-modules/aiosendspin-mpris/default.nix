@@ -4,25 +4,20 @@
   buildPythonPackage,
   fetchFromGitHub,
   mpris-api,
-  pyprojectVersionPatchHook,
   setuptools,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aiosendspin-mpris";
-  version = "3.1.0";
+  version = "2.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "abmantis";
     repo = "aiosendspin-mpris";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fWhpTClyvbfRBijp2U7w/iKg2jU9hnSJWiLzUrQFs+0=";
+    hash = "sha256-hOF6rTm0pppk+J7tTVaLDK5C1ofGXz1YU6RVGm92geQ=";
   };
-
-  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-
-  pythonRelaxDeps = [ "aiosendspin" ];
 
   build-system = [ setuptools ];
 

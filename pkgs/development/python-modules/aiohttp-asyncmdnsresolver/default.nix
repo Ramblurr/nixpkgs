@@ -6,7 +6,7 @@
   fetchFromGitHub,
   pytest-asyncio,
   pytest-cov-stub,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   setuptools,
   zeroconf,
 }:
@@ -34,7 +34,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     pytest-asyncio
     pytest-cov-stub
-    pytest9_1CheckHook
+    pytestCheckHook
   ];
 
   pythonImportsCheck = [ "aiohttp_asyncmdnsresolver" ];

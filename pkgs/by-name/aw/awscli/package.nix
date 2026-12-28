@@ -5,19 +5,20 @@
   cacert,
   groff,
   less,
+  nix-update-script,
   versionCheckHook,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "awscli";
-  version = "1.46.2";
+  version = "1.46.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "aws-cli";
     tag = finalAttrs.version;
-    hash = "sha256-ztKkviGERrGra/hAq6y/K+MrxfGneA6pHZK55wETyBc=";
+    hash = "sha256-qA4FOgzulvGDQoCDeooID/A7ASfVi25NJayOxTc6wqo=";
   };
 
   postPatch = ''
@@ -25,10 +26,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
   '';
 
   pythonRelaxDeps = [
-    # botocore must not be relaxed
     "docutils"
     "rsa"
-    "python-dateutil"
   ];
 
   build-system = with python3Packages; [
@@ -36,13 +35,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   dependencies = with python3Packages; [
-    colorama
     docutils
     jmespath
     python-dateutil
-    pyyaml
-    rsa
     urllib3
+    pyyaml
+    colorama
+    rsa
 
     groff
     less

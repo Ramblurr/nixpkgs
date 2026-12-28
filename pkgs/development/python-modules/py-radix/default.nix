@@ -3,13 +3,12 @@
   buildPythonPackage,
   fetchFromGitHub,
   pytestCheckHook,
-  setuptools,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "py-radix";
   version = "1.1.0";
-  pyproject = true;
+  format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "mjschultz";
@@ -17,10 +16,6 @@ buildPythonPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-++QuZEwOHKjOsIbwLmDy30PvyG0Xe29l45PvOF+YWYw=";
   };
-
-  env.VERSION = finalAttrs.src.tag;
-
-  build-system = [ setuptools ];
 
   pythonImportsCheck = [ "radix" ];
 

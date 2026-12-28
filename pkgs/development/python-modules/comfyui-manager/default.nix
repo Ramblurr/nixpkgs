@@ -6,8 +6,6 @@
   chardet,
   gitpython,
   huggingface-hub,
-  nh3,
-  packaging,
   pygithub,
   rich,
   toml,
@@ -20,13 +18,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "comfyui-manager";
-  version = "4.7";
+  version = "4.2.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "comfyui_manager";
     inherit (finalAttrs) version;
-    hash = "sha256-vW8nlO62B0F3M7Wy+LzJ0sMO1IBixTscHnInnWUN4yE=";
+    hash = "sha256-7kjoOOetsHroQzLpu0+nvzZFVkNwxGz4qHBviNA0G8Y=";
   };
 
   build-system = [ setuptools ];
@@ -35,8 +33,6 @@ buildPythonPackage (finalAttrs: {
     chardet
     gitpython
     huggingface-hub
-    nh3
-    packaging
     pygithub
     rich
     toml

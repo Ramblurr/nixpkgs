@@ -29,14 +29,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ autoreconfHook ];
 
-  configureFlags = [
-    "ED=${lib.getExe ed}"
-  ]
-  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+  configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
     "ac_cv_func_strnlen_working=yes"
   ];
 
-  doCheck = true;
+  doCheck = stdenv.hostPlatform.libc != "musl";
+  nativeCheckInputs = [ ed ];
 
   strictDeps = true;
 

@@ -19,10 +19,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/src/time/";
 
-  nativeBuildInputs = with python3Packages; [
-    pyprojectVersionPatchHook
-  ];
-
   build-system = with python3Packages; [
     hatchling
   ];

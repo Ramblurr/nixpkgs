@@ -1,23 +1,21 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
-  flit-core,
+  fetchPypi,
+  setuptools,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "sphinxcontrib-jsmath";
-  version = "2.0.0";
+  version = "1.0.1";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "sphinx-doc";
-    repo = "sphinxcontrib-jsmath";
-    tag = finalAttrs.version;
-    hash = "sha256-CPM+el3nBc3RFZrtjannVXy9NHqXmUwxl9DQmMGzmNQ=";
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-qZJeSkWHJH7SGRoi319pcGVsuMor1ihDCVePIVPgxLg=";
   };
 
-  build-system = [ flit-core ];
+  build-system = [ setuptools ];
 
   # Check is disabled due to circular dependency of sphinx
   doCheck = false;

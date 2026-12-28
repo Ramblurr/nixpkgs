@@ -7,25 +7,21 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "uni-algo";
-  version = "1.7.0";
+  version = "1.2.0";
 
   src = fetchFromGitHub {
-    owner = "jhtrace";
+    owner = "uni-algo";
     repo = "uni-algo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Vqpb5w+abpn0ayUi2IZiwQqKi3VbV52rbXDE0DxfyAw=";
+    hash = "sha256-IyQrL/DWDj87GplSGJC4iQJAzNURLh9TRko5l+EIfuU=";
   };
 
   nativeBuildInputs = [ cmake ];
 
   meta = {
     description = "Unicode Algorithms Implementation for C/C++";
-    homepage = "https://github.com/jhtrace/uni-algo";
-    license = with lib.licenses; [
-      mit
-      unlicense
-      unicode-30
-    ];
+    homepage = "https://github.com/uni-algo/uni-algo";
+    license = lib.licenses.mit;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ typedrat ];
   };

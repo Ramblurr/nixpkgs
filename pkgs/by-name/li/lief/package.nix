@@ -16,7 +16,8 @@ let
   pyEnv = python3.withPackages (ps: [
     ps.setuptools
     ps.tomli
-    ps.installer
+    ps.pip
+    ps.setuptools
   ]);
 in
 stdenv.mkDerivation (finalAttrs: {
@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
       python
       build
       pathspec
+      pip
       pydantic
       scikit-build-core
     ];
@@ -72,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   postInstall = lib.optionalString withPython ''
     pushd ../api/python
-    ${pyEnv.interpreter} -m installer --prefix $py dist/*.whl
+    ${pyEnv.interpreter} -m pip install --prefix $py dist/*.whl
     popd
   '';
 

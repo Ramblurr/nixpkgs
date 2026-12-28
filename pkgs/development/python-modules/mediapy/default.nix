@@ -3,7 +3,7 @@
   bash,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core_3,
+  flit-core,
   ipython,
   matplotlib,
   numpy,
@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
       --replace-fail "/bin/bash" "${lib.getExe bash}"
   '';
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [
     ipython

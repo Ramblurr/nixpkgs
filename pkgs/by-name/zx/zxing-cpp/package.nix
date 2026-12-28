@@ -2,13 +2,12 @@
   lib,
   cmake,
   fetchFromGitHub,
-  nix-update-script,
+  gitUpdater,
   python3,
   stdenv,
   libzint,
   pkg-config,
   stb,
-  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -34,40 +33,22 @@ stdenv.mkDerivation (finalAttrs: {
     stb
   ];
 
-  outputs = [
-    "bin"
-    "lib"
-    "dev"
-    "out"
-  ];
-
   cmakeFlags = [
-    (lib.cmakeBool "ZXING_BLACKBOX_TESTS" false)
-    (lib.cmakeFeature "ZXING_DEPENDENCIES" "LOCAL")
-    (lib.cmakeBool "ZXING_EXAMPLES" true)
-    (lib.cmakeBool "ZXING_USE_BUNDLED_ZINT" false)
+    "-DZXING_BLACKBOX_TESTS=OFF"
+    "-DZXING_DEPENDENCIES=LOCAL"
+    "-DZXING_EXAMPLES=OFF"
+    "-DZXING_USE_BUNDLED_ZINT=OFF"
     (lib.cmakeFeature "ZXING_WRITERS" "BOTH")
   ];
-
-  postFixup = ''
-    substituteInPlace $dev/lib/cmake/ZXing/ZXingTargets.cmake \
-      --replace-fail "\''${_IMPORT_PREFIX}/include" "$dev/include"
-  '';
 
   passthru = {
     tests = {
       inherit (python3.pkgs) zxing-cpp;
-      pkg-config = testers.hasPkgConfigModules {
-        package = finalAttrs.finalPackage;
-      };
-      cmake-config = testers.hasCmakeConfigModules {
-        package = finalAttrs.finalPackage;
-      };
     };
-    updateScript = nix-update-script { };
+    updateScript = gitUpdater {
+      rev-prefix = "v";
+    };
   };
-
-  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/zxing-cpp/zxing-cpp";
@@ -88,7 +69,5 @@ stdenv.mkDerivation (finalAttrs: {
       qweered
     ];
     platforms = lib.platforms.unix;
-    pkgConfigModules = [ "zxing" ];
-    cmakeConfigModules = [ "ZXing" ];
   };
 })

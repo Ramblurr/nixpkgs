@@ -69,7 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "XR-ize your favorite OpenVR games";
     homepage = "https://github.com/Supreeeme/xrizer";
     license = lib.licenses.gpl3Only;
-    teams = with lib.teams; [ xr ];
+    maintainers = with lib.maintainers; [ Scrumplex ];
     platforms = builtins.attrNames platformPaths;
   };
 })

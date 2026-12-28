@@ -6,7 +6,6 @@
   # build-system
   hatch-fancy-pypi-readme,
   hatchling,
-  pyyaml,
 
   # dependencies
   awkward-cpp,
@@ -15,7 +14,6 @@
   packaging,
 
   # tests
-  lark,
   numba,
   numexpr,
   pandas,
@@ -26,26 +24,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "awkward";
-  version = "2.16.0";
+  version = "2.15.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scikit-hep";
     repo = "awkward";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jL+n6FetGkyu0rg95CrYQ7UisObuz9J/claYxUp2CxM=";
+    hash = "sha256-xRk+OCkEZsYD/CPcY8JKoL3YsdCXbCXgcl7nmMG7a3w=";
   };
 
   build-system = [
     hatch-fancy-pypi-readme
     hatchling
-    pyyaml
   ];
-
-  # The CUDA signature table is generated rather than tracked in the Git repository.
-  preBuild = ''
-    python dev/generate-kernel-signatures.py
-  '';
 
   dependencies = [
     awkward-cpp
@@ -60,12 +52,10 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     fsspec
-    lark
     numba
     numexpr
     pandas
     pyarrow
-    pyyaml
     pytest-xdist
     pytestCheckHook
   ];

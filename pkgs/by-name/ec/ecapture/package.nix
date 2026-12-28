@@ -21,23 +21,15 @@
   withNonBTF ? false,
   kernel ? null,
 }:
-let
-  libpcap' = libpcap.overrideAttrs (previousAttrs: {
-    configureFlags = previousAttrs.configureFlags ++ [
-      "--without-libnl"
-      # libibverbs does not have a static library and it causes linker errors here
-      "--disable-rdma"
-    ];
-  });
-in
-buildGoModule (finalAttrs: {
+
+buildGoModule rec {
   pname = "ecapture";
   version = "1.5.2";
 
   src = fetchFromGitHub {
     owner = "gojue";
     repo = "ecapture";
-    tag = "v${finalAttrs.version}";
+    tag = "v${version}";
     hash = "sha256-GWz+zlaP+kNF0G3hZJ2GJXusihGgEpxVdOlgAiHIH4s=";
     fetchSubmodules = true;
   };
@@ -50,8 +42,12 @@ buildGoModule (finalAttrs: {
     go-bindata
   ];
 
+  newlibpcap = libpcap.overrideAttrs (previousAttrs: {
+    configureFlags = previousAttrs.configureFlags ++ [ "--without-libnl" ];
+  });
+
   buildInputs = [
-    libpcap'
+    newlibpcap
     glibc.static
     glibc
   ];
@@ -134,11 +130,9 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
-  __structuredAttrs = true;
-
   meta = {
     description = "Capture SSL/TLS text content without CA certificate Using eBPF";
-    changelog = "https://github.com/gojue/ecapture/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/gojue/ecapture/releases/tag/v${version}";
     homepage = "https://ecapture.cc";
     platforms = [
       "x86_64-linux"
@@ -148,4 +142,4 @@ buildGoModule (finalAttrs: {
     maintainers = with lib.maintainers; [ bot-wxt1221 ];
     mainProgram = "ecapture";
   };
-})
+}

@@ -10,7 +10,7 @@
   asciidoc,
   xmlto,
   makeWrapper,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_45,
   libxslt,
   flex,
@@ -78,7 +78,7 @@ stdenv.mkDerivation {
       substituteInPlace $x --replace /usr/lib/debug /run/current-system/sw/lib/debug
     done
 
-    substituteInPlace python/flamegraph.py \
+    substituteInPlace scripts/python/flamegraph.py \
       --replace "/usr/share/d3-flame-graph/d3-flamegraph-base.html" \
       "${d3-flame-graph-templates}/share/d3-flame-graph/d3-flamegraph-base.html"
 
@@ -103,7 +103,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     asciidoc
     xmlto
-    docbook-xsl-nons
+    docbook_xsl
     docbook_xml_dtd_45
     libxslt
     flex

@@ -10,7 +10,7 @@
   perl,
   pkg-config,
   testers,
-  sox_ng,
+  sox,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeCheckInputs = [
     perl
-    sox_ng
+    sox
   ];
 
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;

@@ -5,7 +5,7 @@
   fetchFromGitHub,
   hatchling,
   lib,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   requests,
   responses,
 }:
@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     anyio
     dirty-equals
-    pytest9_1CheckHook
+    pytestCheckHook
     requests
     responses
   ];

@@ -36,7 +36,6 @@
   portaudio,
   portmidi,
   protobuf,
-  python3,
   rubberband,
   serd,
   sord,
@@ -52,13 +51,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mixxx";
-  version = "2.6.1";
+  version = "2.5.6";
 
   src = fetchFromGitHub {
     owner = "mixxxdj";
     repo = "mixxx";
     rev = finalAttrs.version;
-    hash = "sha256-nlXIxia5FEpL7dgrv+uovbqxe04Z0kyxtLhXv4rI1S4=";
+    hash = "sha256-G4jRr6MyXov6j6rtF9Lulk1HmyMXdmPq9JsoY6dyVXU=";
   };
 
   # Should be removed when bumping to 2.6.x
@@ -106,7 +105,6 @@ stdenv.mkDerivation (finalAttrs: {
     portaudio
     portmidi
     protobuf
-    python3
     kdePackages.qt5compat
     kdePackages.qtbase
     kdePackages.qtdeclarative

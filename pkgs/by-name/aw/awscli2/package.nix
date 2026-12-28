@@ -15,7 +15,7 @@
 }:
 
 let
-  python = python3 // {
+  py = python3 // {
     pkgs = python3.pkgs.overrideScope (
       final: prev: {
         # https://github.com/NixOS/nixpkgs/issues/449266
@@ -30,15 +30,13 @@ let
         # backends/build_system/utils.py cannot parse PEP 440 version
         # for python-dateutil 2.9.0.post0 (eg. post0)
         python-dateutil = prev.python-dateutil.overridePythonAttrs (prev: rec {
-          pname = "python-dateutil";
           version = "2.8.2";
-          src = fetchFromGitHub {
-            owner = "dateutil";
-            repo = "dateutil";
-            tag = version;
-            hash = "sha256-Mtmjk9ewNBubDUp3wYjhZdkCWqgFQdEJiHjn290es3A=";
+          format = "setuptools";
+          pyproject = null;
+          src = prev.src.override {
+            inherit version;
+            hash = "sha256-ASPKzBYnrhnd88J6XeW9Z+5FhvvdZEDZdI+Ku0g9PoY=";
           };
-          dependencies = [ final.six ];
           patches = [
             # https://github.com/dateutil/dateutil/pull/1285
             (fetchpatch {
@@ -54,16 +52,16 @@ let
   };
 
 in
-python.pkgs.buildPythonApplication (finalAttrs: {
+py.pkgs.buildPythonApplication (finalAttrs: {
   pname = "awscli2";
-  version = "2.39.4"; # N.B: if you change this, check if overrides are still up-to-date
+  version = "2.36.31"; # N.B: if you change this, check if overrides are still up-to-date
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "aws-cli";
     tag = finalAttrs.version;
-    hash = "sha256-W4xFaXqU0OYPHeKSFOFqz5+X/BJwaakNJ2psZn9UWtw=";
+    hash = "sha256-OTLezXSBAlgyrd7O8MGWsylBSOYxb01ljINbpLhLWDE=";
   };
 
   postPatch = ''
@@ -87,7 +85,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     # through PYTHONPATH
     sed -i '/pip>=/d' requirements/bootstrap.txt
 
-    cp -v ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt awscli/botocore/cacert.pem
+    ln -sf ${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt awscli/botocore/cacert.pem
     cat ${./system-ca-bundle.py} >> awscli/botocore/httpsession.py
   '';
 
@@ -95,11 +93,11 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     installShellFiles
   ];
 
-  build-system = with python.pkgs; [
+  build-system = with py.pkgs; [
     flit-core
   ];
 
-  dependencies = with python.pkgs; [
+  dependencies = with py.pkgs; [
     awscrt
     colorama
     distro
@@ -124,7 +122,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     "PYTHONPATH"
   ];
 
-  nativeCheckInputs = with python.pkgs; [
+  nativeCheckInputs = with py.pkgs; [
     addBinToPathHook
     jsonschema
     mock
@@ -167,15 +165,9 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     # Integration tests require networking
     "tests/integration"
 
-    # Needs localstub, a mock server that is not packaged
-    "tests/blackbox"
-
     # Disable slow tests (only run unit tests)
     "tests/backends"
     "tests/functional"
-
-    # missing localstub dependency
-    "tests/blackbox"
   ];
 
   disabledTests = [
@@ -183,41 +175,27 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     "test_is_socket"
     "test_is_special_file_warning"
 
-    # Creates an awscrt S3 client, which needs the system trust store
-    "test_upper_bound_matches_what_awscrt_accepts"
-
     # Disable slow tests
     "test_details_disabled_for_choice_wo_details"
-
-    # Fails to find CA bundle in test environment
-    # RuntimeError: 1173 (AWS_IO_TLS_ERROR_DEFAULT_TRUST_STORE_NOT_FOUND): Default TLS trust store not found on this system. Trusted CA certificates must be installed, or "override default trust store" must be used while creating the TLS context.
-    "test_upper_bound_matches_what_awscrt_accepts"
   ];
-
-  preCheck = ''
-    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-no-trust-rules-bundle.crt"
-  '';
 
   pythonImportsCheck = [
     "awscli"
   ];
 
   passthru = {
-    python = python; # for aws_shell
+    python = py; # for aws_shell
     updateScript = nix-update-script {
       # Excludes 1.x versions from the Github tags list
       extraArgs = [
         "--version-regex"
-        "^(2\\..*)"
+        "^(2\\.(.*))"
       ];
     };
   };
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
-
-  # the Python project is called awscli, not awscli2
-  dontCheckPythonMetadata = true;
 
   meta = {
     description = "Unified tool to manage your AWS services (AWS CLI v2)";

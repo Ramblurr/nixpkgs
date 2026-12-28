@@ -2,7 +2,7 @@
   stdenv,
   lib,
   fetchFromGitLab,
-  docbook-xsl-nons,
+  docbook_xsl,
   gettext,
   pkg-config,
   xfce4-dev-tools,
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     libxslt
-    docbook-xsl-nons
+    docbook_xsl
     gettext
     perl
     pkg-config

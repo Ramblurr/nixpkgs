@@ -11,7 +11,7 @@
   makeWrapper,
   python3,
   pkg-config,
-  sox_ng,
+  sox,
   vorbis-tools,
   which,
 }:
@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     lame
     libao
     libzakalwe
-    sox_ng
+    sox
     vorbis-tools
   ];
 
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
         lib.makeBinPath [
           flac
           lame
-          sox_ng
+          sox
           vorbis-tools
         ]
       }

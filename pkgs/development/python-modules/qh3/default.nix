@@ -9,7 +9,7 @@
   pkg-config,
   pytest-asyncio,
   pytest-mock,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   rustPlatform,
   stdenv,
 }:
@@ -58,7 +58,7 @@ buildPythonPackage (finalAttrs: {
     dnspython
     pytest-asyncio
     pytest-mock
-    pytest9_1CheckHook
+    pytestCheckHook
   ];
 
   __darwinAllowLocalNetworking = true;

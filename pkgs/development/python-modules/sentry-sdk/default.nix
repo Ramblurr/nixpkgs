@@ -56,11 +56,9 @@
   pip,
   pyrsistent,
   pysocks,
-  pytest-aiohttp,
   pytest-asyncio,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   pytest-forked,
-  pytest-httpx,
   pytest-localserver,
   pytest-xdist,
   pytest-watch,
@@ -71,14 +69,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sentry-sdk";
-  version = "2.74.0";
+  version = "2.70.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "getsentry";
     repo = "sentry-python";
     tag = finalAttrs.version;
-    hash = "sha256-LB8u5yuI47if9rsW9w0d/UsPtj2/6b9yvziaqqxp68E=";
+    hash = "sha256-8BpCtmzlW7eO6KKeFiqWZhjQBgaU4EnZtKuHTsf9Ea8=";
   };
 
   postPatch = ''
@@ -163,14 +161,12 @@ buildPythonPackage (finalAttrs: {
     executing
     jsonschema
     pip
-    pytest-aiohttp
     pytest-asyncio
     pytest-forked
-    pytest-httpx
     pytest-localserver
     pytest-xdist
     pytest-watch
-    pytest9_1CheckHook
+    pytestCheckHook
     socksio
   ]
   ++ finalAttrs.finalPackage.optional-dependencies.asyncio
@@ -226,8 +222,6 @@ buildPythonPackage (finalAttrs: {
     "test_logger_with_all_attributes"
     "test_span_templates_ai_dicts"
     "test_span_templates_ai_objects"
-    # AssertionError: assert {'sentry.orig...string'}, ...} == {'thread.id':...string'}, ...}
-    "test_default_attributes"
   ]
   ++ lib.optionals (pythonAtLeast "3.13" && stdenv.hostPlatform.isDarwin) [
     # profiler_id not populated on darwin

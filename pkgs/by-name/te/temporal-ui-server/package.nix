@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "temporal-ui-server";
-  version = "2.61.0";
+  version = "2.60.1";
 
   src = fetchFromGitHub {
     owner = "temporalio";
     repo = "ui-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hKpQRPxcRG6sNJPD2hppaUep/22irxu9Rg8xXWRTyfI=";
+    hash = "sha256-yRDjNrem1TlJ+/A4HJXLQMU2jUal+czVoK9zGp/7jhA=";
   };
 
   vendorHash = "sha256-hyhJCWyy9bUBGnyFR3cnxTkgtNSNn+Gde9S+ckmyvSk=";

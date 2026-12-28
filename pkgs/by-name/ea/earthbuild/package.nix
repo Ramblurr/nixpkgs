@@ -8,20 +8,20 @@
 
 buildGoModule (finalAttrs: {
   pname = "earthbuild";
-  version = "0.8.20";
+  version = "0.8.18";
 
   src = fetchFromGitHub {
     owner = "EarthBuild";
     repo = "earthbuild";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-wac99bUplPe1bfv3GiJGK+41rYYtPL8DTMeRUiUNokI=";
+    hash = "sha256-ydi649sjAnObI4PrbdwVQifWVHyTmJsj2qqJ54rXllQ=";
   };
 
-  vendorHash = "sha256-/CqjHK4ssnnFTdnCncrPI4xC7nm5cchT2DVbI5roAxM=";
+  vendorHash = "sha256-w5JnfSJ5yNtrc6IM2kCWXAJGbszpvA49rQQJ2+ynlg0=";
 
   __structuredAttrs = true;
   subPackages = [
-    "cmd/earth"
+    "cmd/earthly"
     "cmd/debugger"
   ];
 
@@ -47,9 +47,9 @@ buildGoModule (finalAttrs: {
   ];
 
   postInstall = ''
-    mv $out/bin/debugger $out/bin/earth-debugger
-    ln -s $out/bin/earth-debugger $out/bin/earthly-debugger
-    ln -s $out/bin/earth $out/bin/earthly
+    mv $out/bin/debugger $out/bin/earthly-debugger
+    ln -s $out/bin/earthly-debugger $out/bin/earth-debugger
+    ln -s $out/bin/earthly $out/bin/earth
   '';
 
   passthru = {

@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  rustPlatform,
+  rustPackages_1_100,
   fetchFromTangled,
   pkg-config,
   aws-lc,
@@ -12,7 +12,8 @@
   writableTmpDirAsHomeHook,
 }:
 
-rustPlatform.buildRustPackage (finalAttrs: {
+# tangled-sdk overflows the query depth limit with rustc 1.99
+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tangled-cli";
   version = "0.1.0";
   __structuredAttrs = true;

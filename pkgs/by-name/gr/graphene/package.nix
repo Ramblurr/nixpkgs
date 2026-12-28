@@ -19,7 +19,7 @@
     )
     && !stdenv.hostPlatform.isStatic,
   gtk-doc,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_43,
   buildPackages,
   gobject-introspection,
@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withDocumentation [
     docbook_xml_dtd_43
-    docbook-xsl-nons
+    docbook_xsl
     gtk-doc
   ]
   ++ lib.optionals (withDocumentation && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [

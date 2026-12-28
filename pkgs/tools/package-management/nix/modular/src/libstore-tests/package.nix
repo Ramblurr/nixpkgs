@@ -11,7 +11,6 @@
   sqlite,
 
   openssl,
-  python3,
 
   rapidcheck,
   gtest,
@@ -62,8 +61,7 @@ mkMesonExecutable (finalAttrs: {
             nativeBuildInputs = [
               writableTmpDirAsHomeHook
               (lib.getBin openssl)
-            ]
-            ++ lib.optional (lib.versionAtLeast version "2.37pre20261220") python3;
+            ];
           }
           ''
             export _NIX_TEST_UNIT_DATA=${data + "/src/libstore-tests/data"}

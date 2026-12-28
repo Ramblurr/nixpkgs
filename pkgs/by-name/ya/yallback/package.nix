@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "abathur";
     repo = "yallback";
-    tag = "v${finalAttrs.version}";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-t+fdnDJMFiFqN23dSY3TnsZsIDcravtwdNKJ5MiZosE=";
   };
 
@@ -22,9 +22,6 @@ stdenv.mkDerivation (finalAttrs: {
     bashInteractive
   ];
   nativeBuildInputs = [ makeWrapper ];
-
-  strictDeps = true;
-  __structuredAttrs = true;
 
   installPhase = ''
     install -Dv yallback $out/bin/yallback

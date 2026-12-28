@@ -1,19 +1,20 @@
 {
   lib,
+  stdenv,
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
   versionCheckHook,
   protobuf,
 }:
-rustPlatform.buildRustPackage (finalAttrs: {
+rustPlatform.buildRustPackage rec {
   pname = "chirpstack-mqtt-forwarder";
   version = "4.6.1";
 
   src = fetchFromGitHub {
     owner = "chirpstack";
     repo = "chirpstack-mqtt-forwarder";
-    tag = "v${finalAttrs.version}";
+    rev = "v${version}";
     hash = "sha256-xt94DxiDkyS0o9sSV6ye1vRi08ey4rmh1acpNI38fUE=";
   };
 
@@ -37,4 +38,4 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = [ lib.maintainers.stv0g ];
     mainProgram = "chirpstack-mqtt-forwarder";
   };
-})
+}

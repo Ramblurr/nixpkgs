@@ -38,7 +38,7 @@
   pytest-rerunfailures,
   pytest-timeout,
   pytest-xdist,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   versionCheckHook,
 }:
 
@@ -109,7 +109,7 @@ buildPythonPackage (finalAttrs: {
     pytest-rerunfailures
     pytest-timeout
     pytest-xdist
-    pytest9_1CheckHook
+    pytestCheckHook
     versionCheckHook
   ]
   ++ finalAttrs.passthru.optional-dependencies.array

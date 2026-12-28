@@ -41,10 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
-  postInstall = ''
-    ln $out/bin/{unrar-free,unrar}
-  '';
-
   meta = {
     description = "Free utility to extract files from RAR archives";
     longDescription = ''

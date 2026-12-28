@@ -11,7 +11,7 @@
   pytest-asyncio,
   pytest-cov-stub,
   pytest-freezegun,
-  pytest8_3CheckHook,
+  pytestCheckHook,
   xmltodict,
   yarl,
 }:
@@ -49,7 +49,7 @@ buildPythonPackage rec {
     pytest-asyncio
     pytest-cov-stub
     pytest-freezegun
-    pytest8_3CheckHook
+    pytestCheckHook
   ];
 
   disabledTests = [

@@ -1,10 +1,5 @@
 {
   lib,
-  aws-lc,
-  libgit2,
-  oniguruma,
-  sqlite,
-  zlib,
   nix-update-script,
   openssl,
   makeWrapper,
@@ -17,28 +12,23 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
   pname = "but";
-  version = "0.23.7";
+  version = "0.22.3";
   src = fetchFromGitHub {
     owner = "gitbutlerapp";
     repo = "gitbutler";
     tag = "release/${finalAttrs.version}";
-    hash = "sha256-2q7OBZmk7/R+uZ96k6PYIn3F1SyzN61D7/6p+LjYFbA=";
+    hash = "sha256-nW3yCbpbIhawLQVV+DptzGYiFBSKcyAP89NtDWHJM+0=";
   };
 
-  cargoHash = "sha256-8IJvzWCqHdP1DFCs0Uo5sjSjHn8Nfhd2j91dxcrljNk=";
+  cargoHash = "sha256-XRc2yok9K7f/vRAqgO78JUq/U36XSiUeOINupfOOSjw=";
 
   nativeBuildInputs = [
     pkg-config
     makeWrapper
   ];
   buildInputs = [
-    aws-lc
-    (libgit2.override { withExperimentalSha256 = true; })
     openssl
     dbus
-    oniguruma
-    sqlite
-    zlib
   ];
 
   nativeCheckInputs = [ git ];
@@ -49,6 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   env = {
+    OPENSSL_NO_VENDOR = true; # tell openssl-sys: use system OpenSSL, never vendor
     VERSION = finalAttrs.version;
   };
 
@@ -77,9 +68,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # (#[cfg(debug_assertions)] in but-api/src/open/program.rs), while nixpkgs
     # runs the test suite with --profile release (matching what ships).
     "command::open::"
-    # Expects the skill stub to carry `version: dev`, which only unversioned
-    # builds write; this package sets VERSION, so the stub carries the release.
-    "command::skill::serve::skill_check_update_keeps_a_stale_stub_a_stub"
   ];
   passthru.updateScript = nix-update-script {
     extraArgs = [

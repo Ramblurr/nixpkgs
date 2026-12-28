@@ -3,6 +3,7 @@
   aiofiles,
   aiohttp,
   anyio,
+  backoff,
   botocore,
   buildPythonPackage,
   fetchFromGitHub,
@@ -11,11 +12,10 @@
   parse,
   pytest-asyncio_0,
   pytest-console-scripts,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   requests,
   requests-toolbelt,
   setuptools,
-  tenacity,
   vcrpy,
   websockets,
   yarl,
@@ -23,22 +23,22 @@
 
 buildPythonPackage rec {
   pname = "gql";
-  version = "4.4.0";
+  version = "4.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "graphql-python";
     repo = "gql";
     tag = "v${version}";
-    hash = "sha256-JsW+bbMWa7lQcebbAczbfKS4uzmI8Q9uU/tvq6aoevE=";
+    hash = "sha256-bPdlFN6MRT6G9Mw2g2BBfsOGpQmT7pbRatpqa7CImSs=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
     anyio
+    backoff
     graphql-core
-    tenacity
     yarl
   ];
 
@@ -46,7 +46,7 @@ buildPythonPackage rec {
     parse
     pytest-asyncio_0
     pytest-console-scripts
-    pytest9_1CheckHook
+    pytestCheckHook
     vcrpy
   ]
   ++ optional-dependencies.all;

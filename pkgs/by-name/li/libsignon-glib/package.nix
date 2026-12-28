@@ -9,7 +9,7 @@
   vala,
   python3,
   gtk-doc,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_43,
   docbook_xml_dtd_412,
   glib,
@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
     check
     docbook_xml_dtd_412
     docbook_xml_dtd_43
-    docbook-xsl-nons
+    docbook_xsl
     gobject-introspection
     gtk-doc
     meson

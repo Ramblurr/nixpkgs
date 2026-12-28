@@ -3,7 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core_3,
+  flit-core,
   libGL,
   libGLU,
   libxxf86vm,
@@ -125,7 +125,7 @@ buildPythonPackage rec {
       EOF
     '';
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [ pillow ];
 

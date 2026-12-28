@@ -2,25 +2,22 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  flit-core_3,
-  attrs,
+  flit-core,
   pytestCheckHook,
 }:
 
 buildPythonPackage rec {
   pname = "affine";
-  version = "3.0.1";
+  version = "2.4.0";
 
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-4bPDjF1NPvUCShgqbRvx4MUasiGCV4HHQa600MB5p+I=";
+    hash = "sha256-ok2BjWqDbBMZdtIvjCe408oy0K9kwdjSnet7r6TaHuo=";
   };
 
-  build-system = [ flit-core_3 ];
-
-  dependencies = [ attrs ];
+  nativeBuildInputs = [ flit-core ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 

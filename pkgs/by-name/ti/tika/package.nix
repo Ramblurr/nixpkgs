@@ -1,11 +1,13 @@
 {
   lib,
+  stdenv,
   maven,
   jdk17,
   jre17_minimal,
   fetchFromGitHub,
+  fetchpatch,
   makeWrapper,
-  unzip,
+  mvnDepsHash ? null,
   enableGui ? true,
   enableOcr ? true,
   runCommand,
@@ -14,6 +16,16 @@
 }:
 
 let
+  mvnDepsHashes = {
+    "x86_64-linux" = "sha256-ZlGOxVXU63AKzfWeOLGPa2l8v+Rv8Bzr4H/Er62cxk8=";
+    "aarch64-linux" = "sha256-CrOYBEnp8cVpdF2PrpGQjmdYH8ZKupm9Jf1LVyNoObk=";
+    "aarch64-darwin" = "sha256-zvvko6wSJoc2cgMLl7XVmypq0vVTirrIpJiEdypPlrU=";
+  };
+
+  knownMvnDepsHash =
+    mvnDepsHashes.${stdenv.system}
+      or (lib.warn "This platform doesn't have a default mvnDepsHash value, you'll need to specify it manually" lib.fakeHash);
+
   jdk = jre17_minimal.override {
     modules = [
       "java.base"
@@ -22,48 +34,55 @@ let
       "java.management"
       "java.naming"
       "java.sql"
-      "jdk.charsets"
     ];
     jdk = jdk17;
   };
 in
 maven.buildMavenPackage rec {
   pname = "tika";
-  version = "4.3.0";
+  version = "2.9.3";
 
   src = fetchFromGitHub {
     owner = "apache";
     repo = "tika";
     tag = version;
-    hash = "sha256-CHRRwktbl51Wes8jPFDF4KQLweA6CLwCxbl4kl8hByc=";
+    hash = "sha256-nuiE+MWJNA4PLprAC0vDBadk34TFsVEDBcCZct1XRxo=";
   };
+
+  patches = [
+    (fetchpatch {
+      name = "CVE-2025-54988.patch";
+      url = "https://github.com/apache/tika/commit/bfee6d5569fe9197c4ea947a96e212825184ca33.patch";
+      hash = "sha256-LHM2SafZ85f53mWWSbA4ZQ/QSiDeiwNnzAbLGqGQqPM=";
+    })
+    # maven >= 3.10 rejects the duplicate org.apache.zookeeper:zookeeper
+    # dependencyManagement entry in tika-parent as a model validation error
+    ./remove-duplicate-zookeeper-dependency.patch
+  ];
 
   buildOffline = true;
 
   manualMvnArtifacts = [
-    "com.google.errorprone:error_prone_annotations:2.21.1"
-    "com.google.googlejavaformat:google-java-format:1.28.0"
-    "org.apache.apache.resources:apache-jar-resource-bundle:1.8"
-    "xerces:xercesImpl:2.12.2"
-    "xml-apis:xml-apis:2.0.2"
+    "org.objenesis:objenesis:2.1"
+    "org.apache.apache.resources:apache-jar-resource-bundle:1.5"
+    "org.apache.maven.surefire:surefire-junit-platform:3.1.2"
+    "org.junit.platform:junit-platform-launcher:1.10.0"
   ];
 
   mvnJdk = jdk17;
-  mvnHash = "sha256-JcYoaZ6Yk2vaY/JTCnk8kjIiWKiyvAcSMlDOP77YycA=";
+  mvnHash = if mvnDepsHash != null then mvnDepsHash else knownMvnDepsHash;
 
-  mvnParameters = toString [
-    "-DskipTests=true" # skip tests (out of memory exceptions)
-    "-Dreadability.skipUpstreamTests=true" # skip downloading optional readability test pages
-    "-Dossindex.skip" # skip dependency with vulnerability (recommended by upstream)
-    "-am"
-    # avoid tika-grpc which requires some extra dependencies and some file generation
-    "-pl :tika-server-standard${lib.optionalString enableGui ",:tika-app"}"
-  ];
+  mvnParameters = toString (
+    [
+      "-DskipTests=true" # skip tests (out of memory exceptions)
+      "-Dossindex.skip" # skip dependency with vulnerability (recommended by upstream)
+    ]
+    ++ lib.optionals (!enableGui) [
+      "-am -pl :tika-server-standard"
+    ]
+  );
 
-  nativeBuildInputs = [
-    makeWrapper
-    unzip
-  ];
+  nativeBuildInputs = [ makeWrapper ];
 
   installPhase =
     let
@@ -87,18 +106,18 @@ maven.buildMavenPackage rec {
     ''
       runHook preInstall
 
-      mkdir -p $out/share/tika
+      # Note: using * instead of version would match multiple files
     ''
     + lib.optionalString enableGui ''
-      unzip -q tika-app/target/tika-app-${version}.zip -d $out/share/tika/app
+      install -Dm644 tika-app/target/tika-app-${version}.jar $out/share/tika/tika-app.jar
       makeWrapper ${jdk}/bin/java $out/bin/tika-app \
-          --add-flags "${flags} -jar $out/share/tika/app/tika-app-${version}.jar"
+          --add-flags "${flags} -jar $out/share/tika/tika-app.jar"
     ''
     + ''
-      unzip -q tika-server/tika-server-standard/target/tika-server-standard-${version}.zip -d $out/share/tika/server
+      install -Dm644 tika-server/tika-server-standard/target/tika-server-standard-${version}.jar $out/share/tika/tika-server.jar
       makeWrapper ${jdk}/bin/java $out/bin/tika-server \
           --prefix PATH : ${binPath} \
-          --add-flags "-jar $out/share/tika/server/tika-server-standard-${version}.jar"
+          --add-flags "-jar $out/share/tika/tika-server.jar"
 
       runHook postInstall
     '';

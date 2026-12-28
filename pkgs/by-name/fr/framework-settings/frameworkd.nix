@@ -31,9 +31,5 @@ rustPlatform.buildRustPackage {
     license = lib.licenses.gpl3Plus;
     mainProgram = "frameworkd";
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [
-      LRFLEW
-      nolith
-    ];
   };
 }

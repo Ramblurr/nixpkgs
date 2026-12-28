@@ -20,7 +20,7 @@
   pytest-aiohttp,
   pytest-asyncio,
   pytest-lazy-fixture,
-  pytest9_1CheckHook,
+  pytestCheckHook,
   pytz,
   redis,
   uvloop,
@@ -71,7 +71,7 @@ buildPythonPackage (finalAttrs: {
     pytest-aiohttp
     pytest-asyncio
     pytest-lazy-fixture
-    pytest9_1CheckHook
+    pytestCheckHook
     pytz
   ]
   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);

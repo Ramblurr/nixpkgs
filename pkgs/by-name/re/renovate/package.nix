@@ -117,6 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
   disallowedRequisites = [
     python3
     pnpm
+    pnpm.nodejs-slim
   ];
 
   meta = {

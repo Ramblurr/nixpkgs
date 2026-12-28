@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromCodeberg,
+  fetchFromGitLab,
   meson,
   ninja,
   pkg-config,
@@ -13,13 +13,14 @@
 
 stdenv.mkDerivation {
   pname = "libhighscore";
-  version = "0-unstable-2026-12-02";
+  version = "0-unstable-2026-04-01";
 
-  src = fetchFromCodeberg {
-    owner = "alice-m";
+  src = fetchFromGitLab {
+    domain = "gitlab.gnome.org";
+    owner = "alicem";
     repo = "libhighscore";
-    rev = "ee5cd6d54fbd458affb68e0cead221ecb08954b6";
-    hash = "sha256-Y5VsZucHYeGY6xB8ahK3Ls/H27IUL6JJGv8fhMfM16I=";
+    rev = "a2fcebc004be977f45ecbe40e94a85d0c1690f43";
+    hash = "sha256-npJDapediUTpDgevwfsEskEWSObPD/0ERFL0JWzAvM0=";
   };
 
   nativeBuildInputs = [
@@ -42,7 +43,7 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Interface for porting emulators to Highscore";
-    homepage = "https://codeberg.org/alice-m/libhighscore";
+    homepage = "https://gitlab.gnome.org/alicem/libhighscore";
     license = lib.licenses.lgpl21Plus;
     maintainers = with lib.maintainers; [
       chuangzhu

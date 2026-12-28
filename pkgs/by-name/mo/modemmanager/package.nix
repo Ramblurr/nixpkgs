@@ -28,10 +28,9 @@
   withPolkit ? lib.meta.availableOn stdenv.hostPlatform polkit,
   systemdLibs,
   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-  testers,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation rec {
   pname = "modemmanager";
   version = "1.24.2";
 
@@ -39,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     domain = "gitlab.freedesktop.org";
     owner = "mobile-broadband";
     repo = "ModemManager";
-    tag = finalAttrs.version;
+    rev = version;
     hash = "sha256-rBLOqpx7Y2BB6/xvhIw+rDEXsLtePhHLBvfpSuJzQik=";
   };
 
@@ -122,19 +121,11 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstallCheck
   '';
 
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
-  __structuredAttrs = true;
-
   meta = {
     description = "WWAN modem manager, part of NetworkManager";
     homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
     license = lib.licenses.gpl2Plus;
     teams = [ lib.teams.freedesktop ];
     platforms = lib.platforms.linux;
-    pkgConfigModules = [
-      "mm-glib"
-      "ModemManager"
-    ];
   };
-})
+}

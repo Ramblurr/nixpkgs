@@ -4,7 +4,7 @@
   fetchFromGitHub,
   replaceVars,
   docbook_xml_dtd_42,
-  docbook-xsl-nons,
+  docbook_xsl,
   fontconfig,
   freetype,
   gdk-pixbuf,
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     docbook_xml_dtd_42
-    docbook-xsl-nons
+    docbook_xsl
     gettext
     gobject-introspection
     gperf

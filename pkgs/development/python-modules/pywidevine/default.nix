@@ -26,8 +26,6 @@ buildPythonPackage (finalAttrs: {
     ./construct-2.10-compatibility.patch
   ];
 
-  pythonRelaxDeps = [ "pycryptodome" ];
-
   build-system = [ poetry-core ];
 
   dependencies = [

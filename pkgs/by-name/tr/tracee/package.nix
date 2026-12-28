@@ -100,8 +100,6 @@ buildGoModule (finalAttrs: {
     };
   };
 
-  __structuredAttrs = true;
-
   meta = {
     homepage = "https://aquasecurity.github.io/tracee/latest/";
     changelog = "https://github.com/aquasecurity/tracee/releases/tag/v${finalAttrs.version}";

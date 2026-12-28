@@ -12,7 +12,7 @@
   nix-update-script,
   openssl,
   pkg-config,
-  rustPlatform,
+  rustPackages_1_100,
   vulkan-loader,
   wayland,
   xdg-utils,
@@ -22,7 +22,8 @@
   zstd,
 }:
 
-rustPlatform.buildRustPackage (finalAttrs: {
+# Cargo.toml has rust-version = "1.100"
+rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tiny-wii-backup-manager";
   version = "6.3.0";
 

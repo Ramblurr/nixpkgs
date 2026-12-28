@@ -16,7 +16,6 @@ let
       acl,
       autoconf,
       automake,
-      bashNonInteractive,
       bison,
       flex,
       libtool,
@@ -233,9 +232,6 @@ let
 
           inherit version;
 
-          strictDeps = true;
-          __structuredAttrs = true;
-
           enableParallelBuilding = true;
 
           nativeBuildInputs = [
@@ -249,11 +245,8 @@ let
           ];
 
           buildInputs =
-            # Used to patch shebangs
-            [ bashNonInteractive ]
-
             # PCRE extension
-            ++ [ pcre2 ]
+            [ pcre2 ]
 
             # Enable sapis
             ++ lib.optionals pearSupport [ libxml2.dev ]
@@ -267,7 +260,6 @@ let
 
           env = {
             CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++11";
-            PHP_BUILD_PROVIDER = "nix";
             SKIP_PERF_SENSITIVE = 1;
           };
 

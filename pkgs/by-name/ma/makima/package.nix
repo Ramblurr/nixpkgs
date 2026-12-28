@@ -4,7 +4,6 @@
   fetchFromGitHub,
   pkg-config,
   udev,
-  nixosTests,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -22,8 +21,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ udev ];
-
-  passthru.tests.nixos = nixosTests.makima;
 
   meta = {
     description = "Linux daemon to remap and create macros for keyboards, mice and controllers";

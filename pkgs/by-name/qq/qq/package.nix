@@ -29,7 +29,6 @@
   libssh2,
   libuuid,
   libxdamage,
-  nettle_3,
   nss,
   systemdLibs,
 

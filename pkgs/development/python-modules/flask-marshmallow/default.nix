@@ -4,7 +4,7 @@
   fetchFromGitHub,
   flask,
   flask-sqlalchemy,
-  flit-core_3,
+  flit-core,
   marshmallow,
   marshmallow-sqlalchemy,
   pytestCheckHook,
@@ -22,7 +22,7 @@ buildPythonPackage rec {
     hash = "sha256-uJDjpC1rs27d+8UtwUIQC9sx9ne3DW7cuZdbq+YYXXw=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [
     flask

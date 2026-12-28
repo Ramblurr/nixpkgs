@@ -174,6 +174,7 @@ in
         extraConfig = # nginx
           ''
             # disable in case it was configured on a higher level
+            keepalive_timeout 0;
             proxy_buffering off;
           '';
       };

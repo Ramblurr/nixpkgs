@@ -5,7 +5,7 @@
   cmake,
   aws-c-common,
   nix,
-  aws-lc,
+  openssl,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -16,33 +16,24 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "awslabs";
     repo = "aws-c-cal";
-    tag = "v${finalAttrs.version}";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-7oKJcvoMpHVsajVkBYkAypBn1IXsddylN9Sq9KDYLwM=";
   };
 
   nativeBuildInputs = [ cmake ];
 
-  buildInputs = [ aws-c-common ];
-
-  propagatedBuildInputs = [ aws-lc ]; # aws-c-cal-config has find_dependency(crypto).
-
-  strictDeps = true;
-
-  cmakeFlags = [
-    (lib.cmakeBool "BUILD_SHARED_LIBS" stdenv.hostPlatform.hasSharedLibraries)
+  buildInputs = [
+    aws-c-common
+    openssl
   ];
 
-  postPatch = ''
-    # Force consumers to look up aws-lc in config mode, lookup would fail otherwise
-    substituteInPlace cmake/aws-c-cal-config.cmake \
-      --replace-fail 'find_dependency(crypto)' 'find_dependency(crypto CONFIG)'
-  '';
+  cmakeFlags = [
+    "-DBUILD_SHARED_LIBS=ON"
+  ];
 
   passthru.tests = {
     inherit nix;
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "AWS Crypto Abstraction Layer";

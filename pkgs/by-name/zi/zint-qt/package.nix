@@ -8,7 +8,6 @@
   qt6,
   versionCheckHook,
   zlib,
-  testers,
   withGUI ? true,
 }:
 stdenv.mkDerivation (finalAttrs: {
@@ -54,9 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ZINT_QT6" true) # do not use Qt 5
   ];
 
-  strictDeps = true;
-  __structuredAttrs = true;
-
   doInstallCheck = true;
   nativeCheckInputs = [ versionCheckHook ];
 
@@ -65,8 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm644 -t $out/share/icons/hicolor/48x48/apps $src/zint-qt.png
     install -Dm644 -t $out/share/icons/hicolor/scalable/apps $src/frontend_qt/images/scalable/zint-qt.svg
   '';
-
-  passthru.tests.cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
 
   meta = {
     description = "Barcode generating tool and library";
@@ -81,7 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = [ lib.maintainers.azahi ];
     platforms = lib.platforms.all;
-    cmakeConfigModules = [ "zint" ];
     mainProgram = "zint${lib.optionalString withGUI "-qt"}";
   };
 })

@@ -1,7 +1,7 @@
 {
   fetchFromGitLab,
   lib,
-  nettle_3,
+  nettle,
   nix-update-script,
   rustPlatform,
   pkg-config,
@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     openssl
     sqlite
-    nettle_3
+    nettle
   ];
 
   # Needed for tests to be able to create a ~/.local/share/sequoia directory

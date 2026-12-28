@@ -13,16 +13,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubebuilder";
-  version = "4.16.0";
+  version = "4.15.0";
 
   src = fetchFromGitHub {
     owner = "kubernetes-sigs";
     repo = "kubebuilder";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-u31HsZzVevNkXUYz1Q6EhBamleRq8ZjSuUeu2nPIWAU=";
+    hash = "sha256-iTC5HY4E54YG+isSgW2515Kz83+khzANAml78z8EG88=";
   };
 
-  vendorHash = "sha256-E3Q+pVPFnqCzgJrX+AvM4IZNJitllRY4CV9vEDOgZfw=";
+  vendorHash = "sha256-7rXunagWkUWGL5v+xkmyLELwrIEuRVGPk4SK8/lotio=";
 
   subPackages = [
     "internal/cli/cmd"

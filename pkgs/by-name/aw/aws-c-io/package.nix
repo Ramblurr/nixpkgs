@@ -12,13 +12,13 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "aws-c-io";
   # nixpkgs-update: no auto update
-  version = "1.1.4";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "awslabs";
     repo = "aws-c-io";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-IIJvCMRIJDJOdXshUx/IuI2hTYHMBQOnvdSFtD/9wsY=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-gdu1v6ui9y5Y+tp0K0fpbE2e2O4Ky/WPEekphWbhUDQ=";
   };
 
   nativeBuildInputs = [ cmake ];
@@ -29,8 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
     s2n-tls
   ];
 
-  strictDeps = true;
-
   cmakeFlags = [
     "-DBUILD_SHARED_LIBS=ON"
   ];
@@ -38,8 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     inherit nix;
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "AWS SDK for C module for IO and TLS";

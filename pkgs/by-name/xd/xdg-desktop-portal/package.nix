@@ -6,7 +6,7 @@
   fuse3,
   bubblewrap,
   docutils,
-  systemdLibs,
+  systemdMinimal,
   geoclue2,
   glib,
   gsettings-desktop-schemas,
@@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
     geoclue2
   ]
   ++ lib.optionals enableSystemd [
-    systemdLibs # libsystemd
+    systemdMinimal # libsystemd
   ];
 
   nativeCheckInputs = [

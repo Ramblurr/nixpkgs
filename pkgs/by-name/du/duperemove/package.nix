@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   libbsd,
+  libgcrypt,
   xxhash,
   pkg-config,
   glib,
@@ -41,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     libbsd
+    libgcrypt
     glib
     linuxHeaders
     sqlite

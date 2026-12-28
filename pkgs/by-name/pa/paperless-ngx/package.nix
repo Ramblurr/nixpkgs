@@ -94,7 +94,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "filelock"
     "imap-tools"
     "ocrmypdf"
-    "python-dateutil"
     "rapidfuzz"
   ];
 
@@ -282,8 +281,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   ];
 
   doCheck = !stdenv.hostPlatform.isDarwin;
-
-  dontCheckPythonMetadata = true;
 
   passthru = {
     frontend = callPackage ./frontend.nix {

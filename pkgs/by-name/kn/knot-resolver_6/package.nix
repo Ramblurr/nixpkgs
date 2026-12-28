@@ -17,7 +17,7 @@
   lmdb,
   # optionals, in principle
   jemalloc,
-  systemdLibs,
+  systemdMinimal,
   libcap_ng,
   dns-root-data,
   nghttp2,
@@ -88,7 +88,7 @@ let
     ## the rest are optional dependencies
     ++ optionals stdenv.hostPlatform.isLinux [
       # lib
-      systemdLibs
+      systemdMinimal
       libcap_ng
     ]
     ++ [

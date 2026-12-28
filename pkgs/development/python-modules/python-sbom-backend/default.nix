@@ -6,25 +6,27 @@
   pytest-mock,
   pytestCheckHook,
   python-sbom,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-sbom-backend";
-  version = "0.1.2";
+  version = "0.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "python-sbom";
     tag = "python-sbom-backend/${finalAttrs.version}";
-    hash = "sha256-ZwOqMDjKfJu6zWKKFa9ekp+lMjOXFjzvsU0ZMUksq0g=";
+    hash = "sha256-4cHWuOm3nABz8Kx0XCG9GwZsdusHzFv17CMDZrwJvjc=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/python-sbom-backend";
 
-  build-system = [ flit-core ];
+  build-system = [ uv-build ];
 
   nativeCheckInputs = [
+    flit-core
     pytest-mock
     pytestCheckHook
   ];

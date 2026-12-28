@@ -1,6 +1,5 @@
 {
   lib,
-  anyascii,
   buildPythonPackage,
   fetchFromGitHub,
   pytestCheckHook,
@@ -9,37 +8,38 @@
   unidecode,
 }:
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage rec {
   pname = "python-slugify";
-  version = "9.1.3";
+  version = "8.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "un33k";
     repo = "python-slugify";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-bCOsExVFv+R4T6HQcJK3biyIHOXf5Ax8ZA9jQfno8v4=";
+    tag = "v${version}";
+    hash = "sha256-zReUMIkItnDot3XyYCoPUNHrrAllbClWFYcxdTy3A30=";
   };
 
-  build-system = [ setuptools ];
+  nativeBuildInputs = [ setuptools ];
 
-  dependencies = [ text-unidecode ];
+  propagatedBuildInputs = [ text-unidecode ];
 
   optional-dependencies = {
-    anyascii = [ anyascii ];
     unidecode = [ unidecode ];
   };
 
   nativeCheckInputs = [ pytestCheckHook ];
 
+  enabledTestPaths = [ "test.py" ];
+
   pythonImportsCheck = [ "slugify" ];
 
   meta = {
     description = "Python Slugify application that handles Unicode";
+    mainProgram = "slugify";
     homepage = "https://github.com/un33k/python-slugify";
-    changelog = "https://github.com/un33k/python-slugify/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/un33k/python-slugify/blob/v${version}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = [ ];
-    mainProgram = "slugify";
   };
-})
+}

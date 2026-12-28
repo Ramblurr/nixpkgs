@@ -36,7 +36,7 @@
   scdoc,
   sndio,
   spdlog,
-  systemdLibs,
+  systemdMinimal,
   udev,
   upower,
   versionCheckHook,
@@ -62,7 +62,7 @@
   rfkillSupport ? true,
   runTests ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
   sndioSupport ? true,
-  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
   traySupport ? true,
   udevSupport ? true,
   umbrielSupport ? true,
@@ -150,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional nlSupport libnl
   ++ lib.optional pulseSupport libpulseaudio
   ++ lib.optional sndioSupport sndio
-  ++ lib.optional systemdSupport systemdLibs
+  ++ lib.optional systemdSupport systemdMinimal
   ++ lib.optional traySupport libdbusmenu-gtk3
   ++ lib.optional udevSupport udev
   ++ lib.optional upowerSupport upower

@@ -75,11 +75,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
-  # doesn't ship .dist-info/METADATA
-  dontCheckPythonMetadata = true;
-
-  pythonImportsCheck = [ "blueprintcompiler" ];
-
   passthru = {
     tests = {
       version = testers.testVersion {

@@ -31,14 +31,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-sbom";
-  version = "0.7.1";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "python-sbom";
     tag = finalAttrs.version;
-    hash = "sha256-O9d9cxExp9Y7TT1cdKZR/z0il+R3JddPXeQZjAwREZA=";
+    hash = "sha256-w/ICGLbhNnLTKeImwalPAZmBa6AtX0ZR13aExOjNFWI=";
   };
 
   postPatch = ''
@@ -123,7 +123,7 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "python_sbom" ];
 
   meta = {
-    changelog = "https://github.com/tox-dev/python-sbom/blob/${finalAttrs.src.rev}/docs/changelog.rst";
+    changelog = "https://github.com/tox-dev/python-sbom/releases/tag/${finalAttrs.src.tag}";
     description = "SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels";
     homepage = "https://github.com/tox-dev/python-sbom";
     license =

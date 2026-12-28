@@ -11,7 +11,7 @@
   libsndfile,
   glib,
   flac,
-  sox_ng,
+  sox,
   util-linux,
   testers,
   whipper,
@@ -22,7 +22,7 @@ let
     libcdio-paranoia
     cdrdao
     flac
-    sox_ng
+    sox
     util-linux
   ];
 in

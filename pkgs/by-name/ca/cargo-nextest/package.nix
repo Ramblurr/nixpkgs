@@ -9,14 +9,19 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-nextest";
-  version = "0.9.152";
+  version = "0.9.151";
 
   src = fetchFromGitHub {
     owner = "nextest-rs";
     repo = "nextest";
     tag = "cargo-nextest-${finalAttrs.version}";
-    hash = "sha256-dhDHhvUkpuq9rPQNEAlNNLhECn74qAPytWpbduqrNDs=";
+    hash = "sha256-dSQu45aAZoI1l1YjK5f0RkRJxsQbGRaGhCfFsMuSMXc=";
   };
+
+  # FIXME: we don't support dtrace probe generation on macOS until we have a dtrace build: https://github.com/NixOS/nixpkgs/pull/392918
+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
+    ./no-dtrace-macos.patch
+  ];
 
   # Replace nextest-workspace-hack, otherwise we would still depend on aws-lc
   postPatch = ''
@@ -29,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     EOF
   '';
 
-  cargoHash = "sha256-RNfnqA4x1/Tb7IAYJtP5NhMiW5SahQ7AKldIIkz8sYs=";
+  cargoHash = "sha256-g9nr7TM7VSXnfewSJ6LGTeLmsgKwey/TcWE/hQOHSIA=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -41,13 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "-p"
     "cargo-nextest"
   ];
-
   # Upstream recommends this feature set for distributor builds:
   # https://github.com/nextest-rs/nextest/blob/cargo-nextest-0.9.149/cargo-nextest/Cargo.toml#L63-L65
   buildNoDefaultFeatures = true;
-  # FIXME: we don't support dtrace probe generation on macOS until we have a
-  # dtrace build: https://github.com/NixOS/nixpkgs/pull/392918
-  buildFeatures = lib.optionals (!stdenv.hostPlatform.isDarwin) [ "default-no-update" ];
+  buildFeatures = [ "default-no-update" ];
 
   cargoTestFlags = [
     "-p"

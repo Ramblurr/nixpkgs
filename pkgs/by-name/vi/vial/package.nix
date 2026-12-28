@@ -3,19 +3,23 @@
   fetchurl,
   appimageTools,
 }:
-
-appimageTools.wrapType2 (finalAttrs: {
-  pname = "Vial";
+let
   version = "0.7.5";
+  pname = "Vial";
 
   src = fetchurl {
-    url = "https://github.com/vial-kb/vial-gui/releases/download/v${finalAttrs.version}/Vial-v${finalAttrs.version}-x86_64.AppImage";
+    url = "https://github.com/vial-kb/vial-gui/releases/download/v${version}/${pname}-v${version}-x86_64.AppImage";
     hash = "sha256-sN8i/MOPhaLZ4iJNKz/MdpRIGTZVV/G5qD7o+ID8dAM=";
   };
 
+  appimageContents = appimageTools.extract { inherit pname version src; };
+in
+appimageTools.wrapType2 {
+  inherit pname version src;
+
   extraInstallCommands = ''
-    install -m 444 -D ${finalAttrs.contents}/Vial.desktop -t $out/share/applications
-    cp -r ${finalAttrs.contents}/usr/share/icons $out/share
+    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+    cp -r ${appimageContents}/usr/share/icons $out/share
 
     mkdir -p $out/etc/udev/rules.d/
     # https://get.vial.today/manual/linux-udev.html#universal-vial-udev-rule
@@ -31,4 +35,4 @@ appimageTools.wrapType2 (finalAttrs: {
     platforms = [ "x86_64-linux" ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
-})
+}

@@ -2,7 +2,7 @@
   buildPythonPackage,
   chardet,
   fetchPypi,
-  flit-core_3,
+  flit-core,
   lib,
   pytestCheckHook,
 }:
@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
   # expect chardet.detect to return None
   patches = [ ./chardet6-compat.patch ];
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [
     chardet

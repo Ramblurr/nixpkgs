@@ -4,7 +4,9 @@
   buildPythonPackage,
   domdf-python-tools,
   fetchFromGitHub,
-  flit-core_3,
+  flit-core,
+  pytestCheckHook,
+  setuptools,
   tomli-w,
 }:
 
@@ -20,7 +22,7 @@ buildPythonPackage rec {
     hash = "sha256-ukRnQecbgZBdTHhyEBIoHUwGTwQVJxo+u7Dqg4Kjvsw=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [ domdf-python-tools ];
 

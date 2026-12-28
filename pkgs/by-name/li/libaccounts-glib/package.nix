@@ -16,7 +16,7 @@
   libxslt,
   pkg-config,
   sqlite,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_43,
   gobject-introspection,
 }:
@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     check
     docbook_xml_dtd_43
-    docbook-xsl-nons
+    docbook_xsl
     glibcLocales
     gobject-introspection
     gtk-doc

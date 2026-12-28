@@ -13,23 +13,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "multidict";
-  version = "7.2.1";
+  version = "6.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aio-libs";
     repo = "multidict";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qxBtZg04UED64H5QRBb1Hw5O3pY4I/Jy/N7HamgwKzM=";
+    hash = "sha256-HOQRfSxf0+HeXsV4ShwfUDjNVyg2SjNuE157JLRlAL0=";
   };
 
   postPatch = ''
     # `python3 -I -c "import multidict"` fails with ModuleNotFoundError
     substituteInPlace tests/test_circular_imports.py \
       --replace-fail '"-I",' ""
-
-    substituteInPlace tests/test_leaks.py \
-      --replace-fail '"-m", "coverage", "run", ' ""
   '';
 
   build-system = [ setuptools ];

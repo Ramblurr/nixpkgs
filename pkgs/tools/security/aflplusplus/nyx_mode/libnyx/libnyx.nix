@@ -3,19 +3,22 @@
   stdenv,
   rustPlatform,
   aflplusplus,
+  python3,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
-  pname = "aflplusplus-libnyx";
-  inherit (aflplusplus) version src;
+  version = builtins.readFile (aflplusplus.src + "/nyx_mode/LIBNYX_VERSION");
+  pname = "libnyx";
 
-  sourceRoot = "${finalAttrs.src.name}/nyx_mode/libnyx/libnyx";
-
-  cargoLock.lockFile = ./Cargo.lock;
-
-  postPatch = ''
-    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
+  src = aflplusplus.src;
+  postUnpack = ''
+    sourceRoot="$sourceRoot/nyx_mode/libnyx/libnyx"
+    cp ${finalAttrs.cargoDeps.lockFile} "$sourceRoot/Cargo.lock"
   '';
+
+  cargoLock = {
+    lockFile = ./Cargo.lock;
+  };
 
   doCheck = false;
 

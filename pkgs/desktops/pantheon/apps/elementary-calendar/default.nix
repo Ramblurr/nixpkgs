@@ -7,30 +7,30 @@
   ninja,
   pkg-config,
   vala,
-  wrapGAppsHook4,
-  evolution-data-server-gtk4,
+  wrapGAppsHook3,
+  clutter,
+  evolution-data-server,
   folks,
   geoclue2,
   geocode-glib_2,
-  glib,
-  granite7,
-  gtk4,
-  libadwaita,
+  granite,
+  gtk3,
+  libchamplain_libsoup3,
   libgee,
+  libhandy,
   libical,
-  libportal-gtk4,
-  libshumate,
+  libportal-gtk3,
 }:
 
 stdenv.mkDerivation rec {
   pname = "elementary-calendar";
-  version = "9.0.0";
+  version = "8.0.2";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "calendar";
     tag = version;
-    hash = "sha256-oLyxHj8JakWb+D+6qZe/VJI+YQsU3qO2wGO87Oo2cuU=";
+    hash = "sha256-YFO+tMJsidp5Tq8mAobdc1VBHR2DuMJlEnwSg+mVScM=";
   };
 
   nativeBuildInputs = [
@@ -38,22 +38,22 @@ stdenv.mkDerivation rec {
     ninja
     pkg-config
     vala
-    wrapGAppsHook4
+    wrapGAppsHook3
   ];
 
   buildInputs = [
-    evolution-data-server-gtk4
+    clutter
+    evolution-data-server
     folks
     geoclue2
     geocode-glib_2
-    glib
-    granite7
-    gtk4
-    libadwaita
+    granite
+    gtk3
+    libchamplain_libsoup3
     libgee
+    libhandy
     libical
-    libportal-gtk4
-    libshumate
+    libportal-gtk3
   ];
 
   passthru = {

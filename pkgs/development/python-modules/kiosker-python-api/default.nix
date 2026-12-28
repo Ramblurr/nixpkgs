@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "kiosker-python-api";
-  version = "1.3.0";
+  version = "1.2.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Top-North";
     repo = "kiosker-python";
     tag = finalAttrs.version;
-    hash = "sha256-WVvZM20xWXQ1SZQICNXI5n27EyRCe1lm97J1+Beps7E=";
+    hash = "sha256-DGJ1lxi4pP4gyRWDpeUdyPGCKQmzpRaWw8bwHrFUKF0=";
   };
 
   build-system = [ hatchling ];

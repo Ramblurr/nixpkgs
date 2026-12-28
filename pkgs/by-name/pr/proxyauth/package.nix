@@ -4,6 +4,7 @@
   rustPlatform,
   pkg-config,
   openssl,
+  nettle,
   libmysqlclient,
   libpq,
   cacert,
@@ -31,6 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     openssl
+    nettle
     libmysqlclient
     libpq
   ];

@@ -5,16 +5,14 @@
   stdenv,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation rec {
   pname = "rubygems";
   version = "3.7.2";
 
   src = fetchurl {
-    url = "https://rubygems.org/rubygems/rubygems-${finalAttrs.version}.tgz";
+    url = "https://rubygems.org/rubygems/rubygems-${version}.tgz";
     hash = "sha256-7+zgEiWlMvS1LPh2TSCgDg0p7W+Fsz2TAt9IlqkPpas=";
   };
-
-  strictDeps = true;
 
   patches = [
     ./0001-add-post-extract-hook.patch
@@ -34,11 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
     ignoredVersions = "(pre|alpha|beta|rc|bundler).*";
   };
 
-  __structuredAttrs = true;
-
   meta = {
     description = "Package management framework for Ruby";
-    changelog = "https://github.com/rubygems/rubygems/blob/v${finalAttrs.version}/CHANGELOG.md";
+    changelog = "https://github.com/rubygems/rubygems/blob/v${version}/CHANGELOG.md";
     homepage = "https://rubygems.org/";
     license =
       with lib.licenses;
@@ -49,4 +45,4 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "gem";
     maintainers = with lib.maintainers; [ zimbatm ];
   };
-})
+}

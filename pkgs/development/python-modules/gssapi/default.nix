@@ -22,19 +22,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "gssapi";
-  version = "1.12.0";
+  version = "1.11.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pythongssapi";
     repo = "python-gssapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LgIHMpMallfj5Or3f998jY9WvP9Ic6r5/EM5IbTuYEw=";
+    hash = "sha256-E9rX5/7jTFR4nZ7ww2B083Tlz5vwl00yhakBQg75WZs=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "Cython == 3.3.0" Cython
+      --replace-fail "Cython == 3.2.4" Cython
     substituteInPlace setup.py \
       --replace-fail 'get_output(f"{kc} gssapi --prefix")' '"${lib.getDev krb5-c}"'
   '';

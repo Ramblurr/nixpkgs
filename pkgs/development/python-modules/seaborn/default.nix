@@ -4,7 +4,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   fetchpatch2,
-  flit-core_3,
+  flit-core,
   matplotlib,
   pytest-xdist,
   pytest8_3CheckHook,
@@ -47,7 +47,7 @@ buildPythonPackage (finalAttrs: {
     })
   ];
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [
     matplotlib

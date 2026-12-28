@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  flit-core_3,
+  flit-core,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -15,7 +15,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-mGUugOzsFDxg948OazQWMcqadWDt2N3fyGTAKQJhijk=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   doCheck = false;
 

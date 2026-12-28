@@ -5,7 +5,7 @@
   colorama,
   fetchFromGitHub,
   fetchpatch,
-  flit-core_3,
+  flit-core,
   freezegun,
   pytest-mypy-plugins,
   pytest-xdist,
@@ -32,7 +32,7 @@ buildPythonPackage rec {
     })
   ];
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   nativeCheckInputs = [
     pytestCheckHook

@@ -79,8 +79,6 @@ buildGoModule (finalAttrs: {
     updateScript = nix-update-script { };
   };
 
-  __structuredAttrs = true;
-
   meta = {
     description = "Web application that lets you save the readable content of web pages you want to keep forever";
     mainProgram = "readeck";

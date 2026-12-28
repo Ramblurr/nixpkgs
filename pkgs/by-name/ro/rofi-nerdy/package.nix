@@ -9,16 +9,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rofi-nerdy";
-  version = "0.0.10";
+  version = "0.0.9";
 
   src = fetchFromGitHub {
     owner = "Rolv-Apneseth";
     repo = "rofi-nerdy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VZmUbE4F1zO9IQLPbwWqdgvVlCkFQQW+rOeAsaBgUzU=";
+    hash = "sha256-FxMRUE4OKF0e1gNVFuEIGCbV83tUVj4ZNZFCjFqNb64=";
   };
 
-  cargoHash = "sha256-1hmI/f46Hi0xyXHLw9swUU1MFS1e4dQ2Jfx5RPnPZ/8=";
+  cargoHash = "sha256-z7pfVLlOZFKxoqk87cHFd//DOArCvTpPK83UmJwmdtw=";
 
   nativeBuildInputs = [ pkg-config ];
 

@@ -7,8 +7,8 @@
   glib,
   ncurses,
   libcap_ng,
-  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-  systemdLibs,
+  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
+  systemdMinimal,
   nixosTests,
 }:
 
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     libcap_ng
   ]
   ++ (lib.optionals enableSystemd [
-    systemdLibs
+    systemdMinimal
   ]);
 
   configureFlags = lib.optionals enableSystemd [

@@ -2,25 +2,22 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
-  nixosTests,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "webdav";
-  version = "6.0.0";
+  version = "5.18.0";
 
   src = fetchFromGitHub {
     owner = "hacdias";
     repo = "webdav";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uB2pTOTNKA1T+wmZCOtVOl+rSlTeeE+FK/rM2r1/BXQ=";
+    hash = "sha256-sG3q81B9Nj6dcCDWUiHG1f0k35Of5jcnTyKPMIWBCJE=";
   };
 
-  vendorHash = "sha256-CBNyrCmE1gGzG+z9HvkLl9vbpQm85IO6hbA1BjHIKxg=";
+  vendorHash = "sha256-j6SnaYOloE7l684DI9KyqPASbOuvq7DJN8IYNmm9GNg=";
 
   __darwinAllowLocalNetworking = true;
-
-  passthru.tests.nixos = nixosTests.webdav;
 
   meta = {
     description = "Simple WebDAV server";

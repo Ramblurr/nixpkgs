@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -11,7 +10,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "http://libmpeg2.sourceforge.net/files/libmpeg2-${finalAttrs.version}.tar.gz";
-    hash = "sha256-3uIuiTy1/Csrbr1guIR4q4VWyzuT+aDXzo87YYUYcdQ=";
+    sha256 = "1m3i322n2fwgrvbs1yck7g5md1dbg22bhq5xdqmjpz5m7j4jxqny";
   };
 
   patches = [
@@ -22,20 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
   # Otherwise clang fails with 'duplicate symbol ___sputc'
   buildFlags = lib.optional stdenv.hostPlatform.isDarwin "CFLAGS=-std=gnu89";
 
-  strictDeps = true;
-  __structuredAttrs = true;
-
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
   meta = {
     homepage = "http://libmpeg2.sourceforge.net/";
     description = "Free library for decoding mpeg-2 and mpeg-1 video streams";
     license = lib.licenses.gpl2;
     maintainers = [ ];
-    pkgConfigModules = [
-      "libmpeg2"
-      "libmpeg2convert"
-    ];
     platforms = with lib.platforms; unix;
   };
 })

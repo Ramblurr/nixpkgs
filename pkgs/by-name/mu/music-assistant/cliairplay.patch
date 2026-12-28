@@ -1,16 +1,16 @@
 diff --git a/music_assistant/providers/airplay/helpers.py b/music_assistant/providers/airplay/helpers.py
-index b005387..0c8394b 100644
+index e7f38aae7..ec81fe539 100644
 --- a/music_assistant/providers/airplay/helpers.py
 +++ b/music_assistant/providers/airplay/helpers.py
-@@ -10,6 +10,7 @@
- from dataclasses import dataclass
- from enum import StrEnum
+@@ -9,6 +9,7 @@
+ import re
+ import time
  from fnmatch import fnmatchcase
 +from shutil import which
- from typing import TYPE_CHECKING, Any
+ from typing import TYPE_CHECKING, Any, Final
  
  from aiohttp import ClientError, ClientTimeout
-@@ -465,14 +466,11 @@ async def get_cli_binary() -> str:
+@@ -291,14 +292,7 @@ async def get_cli_binary() -> str:
  
      :raises RuntimeError: If the binary cannot be found.
      """
@@ -19,34 +19,27 @@ index b005387..0c8394b 100644
 -    binary_name = _get_cli_binary_name(system, architecture)
 -    if binary_name is None:
 -        msg = f"Unsupported cliairplay platform: {system.lower()}/{architecture.lower()}"
-+    binary_name = "cliairplay"
-+    binary_path = which(binary_name)
-+    if binary_path is None:
-+        msg = f"Unable to locate {binary_name}"
-         raise RuntimeError(msg)
+-        raise RuntimeError(msg)
 -    base_path = os.path.join(os.path.dirname(__file__), "bin")
 -    binary_path = os.path.join(base_path, binary_name)
++    binary_path = which("cliairplay")
  
      try:
          returncode, output = await check_output(
-@@ -490,7 +488,7 @@ async def get_cli_binary() -> str:
+@@ -309,14 +303,14 @@ async def get_cli_binary() -> str:
+             return binary_path
+     except TimeoutError:
+         msg = (
+-            f"{binary_name} did not respond to --check within "
++            f"cliairplay did not respond to --check within "
+             f"{_CLI_BINARY_CHECK_TIMEOUT:.0f}s (first-run verification or a wedged binary)"
+         )
+         raise RuntimeError(msg) from None
      except OSError:
          pass
  
 -    msg = f"Unable to locate {binary_name} for {system.lower()}/{architecture.lower()}"
-+    msg = f"Unable to locate {binary_name}"
++    msg = "Unable to locate cliairplay"
      raise RuntimeError(msg)
  
  
-diff --git a/tests/providers/airplay/test_helpers.py b/tests/providers/airplay/test_helpers.py
-index 3784606..361d1dd 100644
---- a/tests/providers/airplay/test_helpers.py
-+++ b/tests/providers/airplay/test_helpers.py
-@@ -199,6 +199,7 @@ async def test_get_cli_binary_uses_release_asset_name(
- async def test_get_cli_binary_raises_when_check_times_out(monkeypatch: pytest.MonkeyPatch) -> None:
-     """A binary that never answers --check surfaces as RuntimeError, not a hang."""
-     check_output = AsyncMock(side_effect=TimeoutError)
-+    monkeypatch.setattr("music_assistant.providers.airplay.helpers.which", lambda _: "cliairplay")
-     monkeypatch.setattr(
-         "music_assistant.providers.airplay.helpers.platform.system", lambda: "Darwin"
-     )

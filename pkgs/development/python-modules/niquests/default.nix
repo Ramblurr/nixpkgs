@@ -12,21 +12,20 @@
   pytest-httpbin,
   pytestCheckHook,
   stdenv,
-  trustme,
   urllib3-future,
   wassima,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "niquests";
-  version = "3.21.6";
+  version = "3.21.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "niquests";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i6ZkKCl3hU93RDWgFOXi/P8/hMXeP+z0dNgI22CrDfQ=";
+    hash = "sha256-lOEuQpMJSzgKt8jw4swgxpmYoZAMROdF964/4nyxr6U=";
   };
 
   build-system = [ hatchling ];
@@ -70,13 +69,11 @@ buildPythonPackage (finalAttrs: {
     pytest-asyncio
     pytest-httpbin
     pytestCheckHook
-    trustme
   ]
   ++ finalAttrs.passthru.optional-dependencies.socks;
 
   disabledTestPaths = [
     # broken by python-socks v3
-    "tests/test_lowlevel.py::test_async_socks5_proxy_auth"
     "tests/test_lowlevel.py::test_use_proxy_from_environment"
     # tests connect to the internet
     "tests/test_requests.py"

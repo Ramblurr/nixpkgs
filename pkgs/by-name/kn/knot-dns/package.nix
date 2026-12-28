@@ -10,6 +10,7 @@
   libidn2,
   libunistring,
   systemdLibs,
+  nettle,
   libedit,
   zlib,
   libiconv,
@@ -72,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     liburcu
     libidn2
     libunistring
+    nettle
     libedit
     libiconv
     lmdb

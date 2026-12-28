@@ -83,7 +83,6 @@
             };
 
             reloadWithErrorsSystem.configuration = {
-              services.nginx.checkConfig.enable = false;
               services.nginx.package = lib.mkForce pkgs.nginxMainline;
               services.nginx.virtualHosts."!@$$(#*%".locations."~@#*$*!)".proxyPass = ";;;";
             };

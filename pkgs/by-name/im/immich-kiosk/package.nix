@@ -6,18 +6,17 @@
   fetchNpmDeps,
   npmHooks,
   go-task,
-  nixosTests,
 }:
 
 buildGo127Module rec {
   pname = "immich-kiosk";
-  version = "0.48.1";
+  version = "0.44.2";
 
   src = fetchFromGitHub {
     owner = "damongolding";
     repo = "immich-kiosk";
     tag = "v${version}";
-    hash = "sha256-0xaXD2R7aG27bR/iSwVCZNh6czAx0I+4NMEaSqKyHr8=";
+    hash = "sha256-E1emLQzXPRdhsQeoOjyVBZODXiSFbxVII2CWsdtrEw0=";
   };
 
   postPatch = ''
@@ -26,13 +25,13 @@ buildGo127Module rec {
     # immich-kiosk bumps go at a faster cadence than nixpkgs
     sed -i -E 's/^go 1\.27\.[0-9]+$/go 1.27/' go.mod
   '';
-  vendorHash = "sha256-BvPHB5qcwIsG/i4UIpgzchxk59rRU8sJNIv/EGlpRas=";
+  vendorHash = "sha256-2N5tk4xEW45cBQbdrGAdFJ9ovLBSCP1wx9z9R5OGQVQ=";
   proxyVendor = true;
 
   npmDeps = fetchNpmDeps {
     inherit src;
     sourceRoot = "${src.name}/frontend";
-    hash = "sha256-nCb0nkTxQbD2ciwEvHHH0eWole8tkOO9825f++oHUoU=";
+    hash = "sha256-eKKguY1nlStG86Iap4aSz2hi0LgXkInp8YDGyypYmlI=";
   };
   # Frontend is in a subdirectory
   npmRoot = "frontend";
@@ -69,8 +68,6 @@ buildGo127Module rec {
 
   # Tests require network access to an Immich server
   doCheck = false;
-
-  passthru.tests = { inherit (nixosTests) immich-kiosk; };
 
   meta = {
     description = "Lightweight slideshow for running on kiosk devices and browsers that uses Immich as a data source";

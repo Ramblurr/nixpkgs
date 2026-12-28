@@ -10,16 +10,16 @@
   zstd,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation rec {
   pname = "kexec-tools";
   version = "2.0.32";
 
   src = fetchurl {
     urls = [
-      "mirror://kernel/linux/utils/kernel/kexec/kexec-tools-${finalAttrs.version}.tar.xz"
-      "http://horms.net/projects/kexec/kexec-tools/kexec-tools-${finalAttrs.version}.tar.xz"
+      "mirror://kernel/linux/utils/kernel/kexec/${pname}-${version}.tar.xz"
+      "http://horms.net/projects/kexec/kexec-tools/${pname}-${version}.tar.xz"
     ];
-    hash = "sha256-j4FCKl/SNiz2ywAbUR5TVWXtDzLC9EUfteto/tZxCl0=";
+    sha256 = "sha256-j4FCKl/SNiz2ywAbUR5TVWXtDzLC9EUfteto/tZxCl0=";
   };
 
   patches = [
@@ -52,8 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
     zstd
   ];
 
-  strictDeps = true;
-
   enableParallelBuilding = true;
 
   passthru = {
@@ -64,8 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
       allowedVersions = "^([0-9]+\\.){2}[0-9]+$";
     };
   };
-
-  __structuredAttrs = true;
 
   meta = {
     homepage = "http://horms.net/projects/kexec/kexec-tools";
@@ -83,4 +79,4 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "kexec";
     maintainers = [ lib.maintainers.zowoq ];
   };
-})
+}

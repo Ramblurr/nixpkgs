@@ -55,7 +55,6 @@
   ajaSupport ? stdenv.hostPlatform.isLinux,
   libajantv2,
   decklinkSupport ? false,
-  webrtcSupport ? true,
   blackmagic-desktop-video,
   libdatachannel,
   libvpl,
@@ -237,7 +236,6 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ENABLE_PIPEWIRE" pipewireSupport)
     (lib.cmakeBool "ENABLE_AJA" ajaSupport)
     (lib.cmakeBool "ENABLE_BROWSER" browserSupport)
-    (lib.cmakeBool "ENABLE_WEBRTC" webrtcSupport)
     (lib.cmakeBool "CMAKE_COMPILE_WARNING_AS_ERROR" false)
   ]
   ++ optionals isLinux [

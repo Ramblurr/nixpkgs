@@ -10,10 +10,7 @@ let
     concatMap
     concatStringsSep
     getExe
-    isAttrs
-    isList
     maintainers
-    mapAttrs
     mkEnableOption
     mkIf
     mkOption
@@ -24,11 +21,6 @@ let
   inherit (lib.types)
     attrsOf
     bool
-    float
-    int
-    listOf
-    nullOr
-    oneOf
     path
     str
     submodule
@@ -37,10 +29,7 @@ let
   cfg = config.services.pocket-id;
 
   format = pkgs.formats.keyValue { };
-  jsonFormat = pkgs.formats.json { };
-  settingsFile = format.generate "pocket-id-env-vars" (
-    mapAttrs (_: v: if isAttrs v || isList v then builtins.toJSON v else v) cfg.settings
-  );
+  settingsFile = format.generate "pocket-id-env-vars" cfg.settings;
 
   exportCredentials =
     n: _: ''export ${n}="$(${config.systemd.package}/bin/systemd-creds cat ${n}_FILE)"'';
@@ -96,16 +85,7 @@ in
 
     settings = mkOption {
       type = submodule {
-        freeformType = attrsOf (
-          nullOr (oneOf [
-            bool
-            int
-            float
-            str
-            (attrsOf jsonFormat.type)
-            (listOf jsonFormat.type)
-          ])
-        );
+        freeformType = format.type;
 
         options = {
           APP_URL = mkOption {
@@ -138,21 +118,10 @@ in
 
       default = { };
 
-      example = {
-        APP_URL = "https://id.example.com";
-        TRUST_PROXY = true;
-        ENABLED_FEATURES = [ "cimd" ];
-        APPEARANCE = {
-          signInLayout = "card";
-        };
-      };
-
       description = ''
         Environment variables to be passed.
 
         See [PocketID environment variables](https://pocket-id.org/docs/configuration/environment-variables).
-
-        Attribute sets and lists are serialized to JSON.
       '';
     };
 

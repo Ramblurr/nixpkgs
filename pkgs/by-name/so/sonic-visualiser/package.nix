@@ -14,7 +14,7 @@
   libsndfile,
   pkg-config,
   libpulseaudio,
-  librdf_redland,
+  redland,
   rubberband,
   serd,
   sord,
@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
     opusfile
     qt6.qtbase
     qt6.qtsvg
-    librdf_redland
+    redland
     rubberband
     serd
     sord

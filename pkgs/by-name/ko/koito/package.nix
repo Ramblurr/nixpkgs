@@ -76,6 +76,5 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ iv-nn ];
     mainProgram = "koito";
-    knownVulnerabilities = [ "CVE-2026-72591" ];
   };
 })

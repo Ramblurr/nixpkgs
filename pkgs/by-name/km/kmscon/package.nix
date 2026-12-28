@@ -15,7 +15,7 @@
   zlib,
   pango,
   pkg-config,
-  docbook-xsl-nons,
+  docbook_xsl,
   docbook_xml_dtd_42,
   python3,
   ncurses,
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     meson
     ninja
-    docbook-xsl-nons
+    docbook_xsl
     pkg-config
     libxslt # xsltproc
     docbook_xml_dtd_42

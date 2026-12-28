@@ -37,7 +37,7 @@
   soundfont-path ? "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2",
 }:
 let
-  version = "0.41.1";
+  version = "0.40.4";
   buildType = "Release";
 in
 buildDotnetModule {
@@ -49,7 +49,7 @@ buildDotnetModule {
     owner = "space-wizards";
     repo = "SS14.Launcher";
     tag = "v${version}";
-    hash = "sha256-BnimTkMlCDmdGebX41uMYpNdohf7AmDKjF2bqq0t4Xk=";
+    hash = "sha256-yXgIc3jCeFJ4OdCifIccCO0v20r+EYsDhZZhqC/Vlmc=";
     fetchSubmodules = true;
   };
 

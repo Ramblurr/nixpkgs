@@ -2,9 +2,10 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  pythonOlder,
 
   # build-system
-  flit-core_3,
+  flit-core,
 
   # dependencies
   sphinx,
@@ -33,7 +34,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-NlAAIw8X2gW2ejeSHcFrxj7Jl6OgnpZIXPK16yzxxRQ=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [ sphinx ];
 

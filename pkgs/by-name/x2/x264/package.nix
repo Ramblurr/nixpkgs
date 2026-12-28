@@ -3,11 +3,10 @@
   lib,
   fetchFromGitLab,
   nasm,
-  testers,
   enableShared ? !stdenv.hostPlatform.isStatic,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation {
   pname = "x264";
   version = "0-unstable-2025-09-10";
 
@@ -26,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    substituteInPlace Makefile --replace-fail '$(if $(STRIP), $(STRIP) -x $@)' '$(if $(STRIP), $(STRIP) -S $@)'
+    substituteInPlace Makefile --replace '$(if $(STRIP), $(STRIP) -x $@)' '$(if $(STRIP), $(STRIP) -S $@)'
   '';
 
   enableParallelBuilding = true;
@@ -61,11 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = lib.optional stdenv.hostPlatform.isx86 nasm;
 
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
-  strictDeps = true;
-  __structuredAttrs = true;
-
   meta = {
     description = "Library for encoding H264/AVC video streams";
     mainProgram = "x264";
@@ -73,6 +67,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     maintainers = [ ];
-    pkgConfigModules = [ "x264" ];
   };
-})
+}

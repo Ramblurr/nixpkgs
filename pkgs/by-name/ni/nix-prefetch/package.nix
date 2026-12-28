@@ -7,7 +7,7 @@
   # nativeBuildInputs
   asciidoc,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   installShellFiles,
   libxml2,
   libxslt,
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     asciidoc
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
     installShellFiles
     libxml2
     libxslt

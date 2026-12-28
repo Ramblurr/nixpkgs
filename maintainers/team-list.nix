@@ -811,10 +811,6 @@ with lib.maintainers;
     enableFeatureFreezePing = true;
   };
 
-  xr = {
-    github = "xr";
-  };
-
   zig = {
     members = [
       RossComputerGuy

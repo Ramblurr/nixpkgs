@@ -6,7 +6,7 @@
   cunit,
   sphinx,
   autoreconfHook,
-  nettle_3,
+  nettle,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     sphinx
   ];
 
-  buildInputs = [ nettle_3 ];
+  buildInputs = [ nettle ];
 
   doCheck = true;
 

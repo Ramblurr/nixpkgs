@@ -18,19 +18,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ultimate-doom-builder";
-  version = "4353";
+  version = "4350";
 
   src = fetchFromGitHub {
     owner = "UltimateDoomBuilder";
     repo = "UltimateDoomBuilder";
     tag = "R${finalAttrs.version}";
-    hash = "sha256-e+6wDoj485ZMSXnK4rPa5WTcDLhQczej6XcCw92+bQI=";
+    hash = "sha256-tG2tg0j0J/lnX6CFTX27zuPf2HMCdXOqrhCzcTwznK0=";
     # The build embeds the commit count and short hash, which upstream reads from git
     deepClone = true;
-    leaveDotGit = false;
-    postCheckout = ''
+    postFetch = ''
       git -C "$out" rev-list --count HEAD > "$out/COMMIT_COUNT"
       git -C "$out" rev-parse --short=7 HEAD > "$out/COMMIT_HASH"
+      rm -rf "$out/.git"
     '';
   };
 

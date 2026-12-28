@@ -2,27 +2,27 @@
   lib,
   stdenvNoCC,
   fetchzip,
-  installFonts,
 }:
 
-stdenvNoCC.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation rec {
   pname = "theano";
   version = "2.0";
 
-  __structuredAttrs = true;
-  strictDeps = true;
-
   src = fetchzip {
-    url = "https://github.com/akryukov/theano/releases/download/v${finalAttrs.version}/theano-${finalAttrs.version}.otf.zip";
+    url = "https://github.com/akryukov/theano/releases/download/v${version}/theano-${version}.otf.zip";
     stripRoot = false;
     hash = "sha256-9wnwHcRHB+AToOvGwZSXvHkQ8hqMd7Sdl26Ty/IwbPw=";
   };
 
-  nativeBuildInputs = [ installFonts ];
+  installPhase = ''
+    runHook preInstall
 
-  postInstall = ''
-    mkdir -p $out/share/doc/theano-${finalAttrs.version}
-    cp *.txt $out/share/doc/theano-${finalAttrs.version}
+    mkdir -p $out/share/fonts/opentype
+    mkdir -p $out/share/doc/${pname}-${version}
+    cp *.otf $out/share/fonts/opentype
+    cp *.txt $out/share/doc/${pname}-${version}
+
+    runHook postInstall
   '';
 
   meta = {
@@ -35,4 +35,4 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     license = lib.licenses.ofl;
     platforms = lib.platforms.all;
   };
-})
+}

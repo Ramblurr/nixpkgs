@@ -14,7 +14,7 @@
 
   # tests
   moviepy,
-  box2d,
+  pybox2d,
   pygame,
   pytestCheckHook,
   opencv-python,
@@ -67,7 +67,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     moviepy
     opencv-python
-    box2d
+    pybox2d
     pygame
     pytestCheckHook
   ];

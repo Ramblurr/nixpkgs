@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation {
   pname = "pngloss";
-  version = "1.0-unstable-2020-11-25";
+  version = "unstable-2020-11-25";
 
   src = fetchFromGitHub {
     owner = "foobaz";

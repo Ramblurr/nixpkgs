@@ -54,8 +54,6 @@ buildGoModule (finalAttrs: {
     updateScript = nix-update-script { };
   };
 
-  __structuredAttrs = true;
-
   meta = {
     description = "SSH tunnel manager";
     homepage = "https://github.com/alebeck/boring";

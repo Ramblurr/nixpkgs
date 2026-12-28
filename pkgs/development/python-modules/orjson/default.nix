@@ -1,16 +1,21 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
 
   # build-system
-  flit-core,
+  rustPlatform,
 
-  # dependencies
-  meteorjson,
+  # native dependencies
+  libiconv,
 
   # tests
+  numpy,
+  psutil,
   pytestCheckHook,
+  python-dateutil,
+  pytz,
 
   # for passthru.tests
   falcon,
@@ -22,36 +27,39 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "orjson";
-  inherit (meteorjson) version;
+  version = "3.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "conda-forge";
-    repo = "orjson-feedstock";
-    # https://github.com/conda-forge/orjson-feedstock/pull/1
-    rev = "51622bfa44eb4ee01cab2403ca89cf4a498330c7";
-    hash = "sha256-5v/EDgETeUu7077eUUPn6K3MEx+UWNPdxeJuL5vE7FA=";
+    owner = "ijl";
+    repo = "orjson";
+    tag = finalAttrs.version;
+    hash = "sha256-AFHhZWHDAmSH1TFm4YOnUCpXaAmTgbjPus3GnMTSqA4=";
   };
 
-  sourceRoot = "${finalAttrs.src.name}/recipe/orjson-shim";
-
-  postPatch = ''
-    ls -al
-    substituteInPlace pyproject.toml \
-      --replace-fail 'flit_core>=3.4,<4' flit_core
-  '';
-
-  build-system = [ flit-core ];
-
-  dependencies = [ meteorjson ];
-
-  nativeCheckInputs = [
-    pytestCheckHook
+  patches = [
+    # fix missing target_arch checks for avx512 feature
+    ./cross-arch-compat.patch
   ];
 
-  enabledTestPaths = [
-    "../test_orjson_alias.py"
-    "../test_security_fixes.py"
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-2D+P3TyJkJuLexikbwJZ9Og9dIoQVEKTtIp3xPT2VYM=";
+  };
+
+  nativeBuildInputs = with rustPlatform; [
+    cargoSetupHook
+    maturinBuildHook
+  ];
+
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+
+  nativeCheckInputs = [
+    numpy
+    psutil
+    pytestCheckHook
+    python-dateutil
+    pytz
   ];
 
   pythonImportsCheck = [ "orjson" ];
@@ -67,8 +75,14 @@ buildPythonPackage (finalAttrs: {
   };
 
   meta = {
-    description = "Alias that makes `import orjson` load meteorjson";
-    license = lib.licenses.mpl20;
-    inherit (meteorjson.meta) changelog homepage maintainers;
+    description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy";
+    homepage = "https://github.com/ijl/orjson";
+    changelog = "https://github.com/ijl/orjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    license = with lib.licenses; [
+      asl20
+      mit
+    ];
+    platforms = lib.platforms.unix;
+    maintainers = with lib.maintainers; [ misuzu ];
   };
 })

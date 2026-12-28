@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  docbook-xsl-nons,
+  docbook_xsl,
   libxslt,
   meson,
   ninja,
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    docbook-xsl-nons
+    docbook_xsl
     libxslt
     meson
     ninja

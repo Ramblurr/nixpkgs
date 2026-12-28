@@ -5,7 +5,6 @@
   lib,
   makeSetupHook,
   rust,
-  rust-bindgen,
   stdenv,
   pkgsHostTarget,
   pkgsTargetTarget,
@@ -133,7 +132,9 @@
     substitutions = {
       libclang = (lib.getLib clang.cc);
       inherit clang;
-      inherit (rust-bindgen.passthru) targetFlags;
+      targetFlag = lib.optionalString (
+        !lib.systems.equals stdenv.targetPlatform stdenv.hostPlatform
+      ) "--target=${stdenv.targetPlatform.config}";
     };
     meta.license = lib.licenses.mit;
   } ./rust-bindgen-hook.sh;

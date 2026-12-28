@@ -59,11 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
-  # Android Clang links libunwind by default, even when building libunwind itself.
-  env = lib.optionalAttrs (stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.useAndroidPrebuilt) {
-    NIX_CFLAGS_LINK = "--unwindlib=none";
-  };
-
   cmakeFlags = [
     (lib.cmakeBool "LIBUNWIND_ENABLE_SHARED" enableShared)
     (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libunwind")

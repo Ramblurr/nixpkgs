@@ -1,7 +1,6 @@
 {
   lib,
   mkCoqDerivation,
-  fetchpatch,
   coq,
   stdlib,
   version ? null,
@@ -19,7 +18,7 @@ let
       in
       with lib.versions;
       lib.switch coq.coq-version [
-        (case (range "8.12" "9.3") "20260203")
+        (case (range "8.12" "9.2") "20260203")
         (case (range "8.7" "8.11") "20200624")
       ] null;
     release = {
@@ -48,14 +47,5 @@ MenhirLib.overrideAttrs (
   if oldAttrs.version <= "20211230" then
     { installPhase = "make TARGET=$out/lib/coq/${coq.coq-version}/user-contrib/MenhirLib install"; }
   else
-    lib.optionalAttrs (coq.coq-version == "9.3" && oldAttrs.version == "20260203") {
-      patches = (oldAttrs.patches or [ ]) ++ [
-        # Rocq 9.3 requires Proof to precede tactics.
-        (fetchpatch {
-          name = "menhirlib-rocq-9.3.patch";
-          url = "https://gitlab.inria.fr/fpottier/menhir/-/commit/6dedce5de5df8f139c42326f3bd95e7a1c878674.patch";
-          hash = "sha256-S0IwSS91RfkaLDKjVtNjLg+KCpm8cbex6UbE6pkLwKw=";
-        })
-      ];
-    }
+    { }
 )

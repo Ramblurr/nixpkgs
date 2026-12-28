@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core_3,
+  flit-core,
   pytestCheckHook,
 }:
 
@@ -19,7 +19,7 @@ buildPythonPackage rec {
   };
 
   build-system = [
-    flit-core_3
+    flit-core
   ];
 
   nativeCheckInputs = [

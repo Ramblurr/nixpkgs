@@ -72,7 +72,7 @@ test@{
           texinfo
           docbook5
           libxml2
-          docbook-xsl-ns
+          docbook_xsl_ns
           lndir
           documentation-highlighter
           perlPackages.ConfigIniFiles

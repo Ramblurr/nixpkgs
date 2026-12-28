@@ -118,10 +118,10 @@ buildPythonPackage (finalAttrs: {
   # Not adding optional-dependencies.viz because adding cartopy causes infinite
   # recursion, and doesn't cause more tests to be collected.
   ;
-  pytestFlags = [
+  pytestFlags = lib.optionals (!h5py.hdf5.szipSupport) [
     "-k"
-    # using hdf5 v2, they fail with
-    #     ValueError: compression='szip' only works if linked version of hdf5 has szip functionality enabled
+    # Our h5py is built with hdf5 that is built without szip support, so we
+    # skip these tests
     "not szip"
   ];
 

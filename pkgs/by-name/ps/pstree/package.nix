@@ -1,34 +1,42 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  fetchurl,
 }:
 
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation rec {
   pname = "pstree";
-  version = "2.40";
+  version = "2.39";
 
-  src = fetchFromGitHub {
-    owner = "FredHucht";
-    repo = "pstree";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-zp0HvpCyjY1PisXjPcsjZTpx2nIWSsKYhcwt1TaohxQ=";
+  src = fetchurl {
+    urls = [
+      "https://distfiles.macports.org/${pname}/${pname}-${version}.tar.gz"
+      "https://fossies.org/linux/misc/${pname}-${version}.tar.gz"
+      "ftp://ftp.thp.uni-duisburg.de/pub/source/${pname}-${version}.tar.gz"
+    ];
+    sha256 = "17s7v15c4gryjpi11y1xq75022nkg4ggzvjlq2dkmyg67ssc76vw";
   };
+
+  sourceRoot = ".";
+  buildPhase = ''
+    runHook preBuild
+    $CC $NIX_CFLAGS -o pstree pstree.c
+    runHook postBuild
+  '';
 
   installPhase = ''
     runHook preInstall
-    install -Dm0555 pstree -t $out/bin
-    install -Dm0444 pstree.1 -t $out/share/man/man1
+    install -Dm0555 ${pname} -t $out/bin
+    install -Dm0444 ${pname}.1 -t $out/share/man/man1
     runHook postInstall
   '';
 
   meta = {
     description = "Show the set of running processes as a tree";
-    homepage = "https://github.com/FredHucht/pstree";
-    license = lib.licenses.gpl3Only;
+    license = lib.licenses.gpl2;
     maintainers = [ lib.maintainers.booxter ];
     platforms = lib.platforms.unix;
-    priority = 10; # Prefer psmisc, which also provides pstree on Linux.
+    priority = 5; # Lower than psmisc also providing pstree on Linux platforms
     mainProgram = "pstree";
   };
-})
+}

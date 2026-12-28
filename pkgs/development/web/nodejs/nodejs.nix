@@ -658,8 +658,6 @@ let
             lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd
           ) lib.platforms.littleEndian)
           ++ [ "s390x-linux" ];
-        # Breaks constantly, should probably not be used
-        badPlatforms = [ "i686-linux" ];
         # This broken condition is likely too conservative. Feel free to loosen it if it works.
         broken =
           !canExecute && !canEmulate && (stdenv.buildPlatform.parsed.cpu != stdenv.hostPlatform.parsed.cpu);

@@ -1,17 +1,13 @@
 {
   lib,
-  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
   fetchurl,
   nix-update-script,
-
-  # build-time
-  pkg-config,
-
-  # run-time
+  fetchpatch2,
+  cython_3_2,
+  setuptools,
   alsa-lib,
-  bcg729,
   ffmpeg_7,
   libopus,
   libuuid,
@@ -19,25 +15,10 @@
   libvpx,
   opencore-amr,
   openssl,
+  pkg-config,
   sqlite,
   x264,
-  glib,
-  pipewire,
-
-  # build-system
-  cython_3_2,
-  setuptools,
-
-  # dependencies
-  dateutils,
-  dnspython,
-  lxml,
   python3-application,
-  python3-eventlib,
-  python3-gnutls,
-  python3-msrplib,
-  python3-xcaplib,
-  twisted,
 }:
 let
   applyPatchesWhenAvailable =
@@ -51,15 +32,24 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "python3-sipsimple";
-  version = "5.7.2";
+  version = "5.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AGProjects";
     repo = "python3-sipsimple";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-EeHyIbKBa25jh2DXQudtZRHb5upEeXxG8SbqMiqhxok=";
+    hash = "sha256-VNlIrij9MVVIYClt20+jBjGNSAWcUP87NgEJOGM+/Xo=";
   };
+
+  # TODO: remove on next release
+  patches = lib.optionals (lib.compareVersions finalAttrs.version "5.6.3" == -1) [
+    (fetchpatch2 {
+      name = "make-build-work-without-G729-headers.patch";
+      url = "https://github.com/AGProjects/python3-sipsimple/commit/99ffc170136b92c2b6989f1f33ae6b15dc1d44a3.patch?full_index=1";
+      hash = "sha256-emfRPQO+g5W6gsrnBNsAQNhCx0Xbep+eFjl1bcAQ9XM=";
+    })
+  ];
 
   postPatch = ''
     substituteInPlace get_dependencies.sh \
@@ -76,8 +66,6 @@ buildPythonPackage (finalAttrs: {
     "-Wno-error=int-conversion"
   ];
 
-  env.SIPSIMPLE_BCG729_PATH = lib.getDev bcg729;
-
   nativeBuildInputs = [
     pkg-config
   ];
@@ -89,7 +77,6 @@ buildPythonPackage (finalAttrs: {
 
   buildInputs = [
     alsa-lib
-    bcg729
     ffmpeg_7
     libopus
     libuuid
@@ -99,22 +86,10 @@ buildPythonPackage (finalAttrs: {
     openssl
     sqlite
     x264
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    glib
-    pipewire
   ];
 
   dependencies = [
-    dateutils
-    dnspython
-    lxml
     python3-application
-    python3-eventlib
-    python3-gnutls
-    python3-msrplib
-    python3-xcaplib
-    twisted
   ];
 
   preConfigure = ''
@@ -143,9 +118,9 @@ buildPythonPackage (finalAttrs: {
   passthru = {
     updateScript = nix-update-script {
       extraArgs = [
-        # "--version=branch"
-        "--version-regex"
-        "^release-(.*)$"
+        "--version=branch"
+        # "--version-regex"
+        # "^release-(.*)$"
       ];
     };
     extDeps = {

@@ -23,8 +23,8 @@
   libxslt,
   python3Packages,
   docbook5,
-  docbook-xsl-nons,
-  docbook-xsl-ns,
+  docbook_xsl,
+  docbook_xsl_ns,
   docbook_xml_dtd_42,
   docbook_xml_dtd_45,
   udevCheckHook,
@@ -67,8 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     libxslt.bin # xsltproc
     docbook5
-    docbook-xsl-nons
-    docbook-xsl-ns
+    docbook_xsl
+    docbook_xsl_ns
     docbook_xml_dtd_42
     docbook_xml_dtd_45 # needed for docbook without Internet
 

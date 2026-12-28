@@ -2,8 +2,7 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  # tests lock up with latest version
-  protobuf_36,
+  protobuf,
   git,
   testers,
   installShellFiles,
@@ -38,7 +37,7 @@ buildGoModule (finalAttrs: {
 
   nativeCheckInputs = [
     git # Required for TestGitCloner
-    protobuf_36 # Required for buftesting.GetProtocFilePaths
+    protobuf # Required for buftesting.GetProtocFilePaths
   ];
 
   checkFlags = [

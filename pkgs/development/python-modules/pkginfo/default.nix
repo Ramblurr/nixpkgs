@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pkginfo";
-  version = "2.0";
+  version = "1.13.3";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-97TyZ4gXhVgskjYxoPp+J1sNOQpcurVKpOwOzH7ds3U=";
+    hash = "sha256-rXTMgYSyi3ewbMzEk2H9D9xW/YfjB0Jc4cK3WW2+MYU=";
   };
 
   build-system = [ setuptools ];

@@ -47,7 +47,6 @@
   # for passthru.tests
   ffmpeg,
   gst_all_1,
-  testers,
 }:
 
 let
@@ -142,7 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "webmproject";
     repo = "libvpx";
-    tag = "v${finalAttrs.version}";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-1PBeHQSgBf5nT/IDL36VWBqiWLSHz/1XGM41gy49DsY=";
   };
 
@@ -157,8 +156,9 @@ stdenv.mkDerivation (finalAttrs: {
     # When cross-compiling (for aarch64-multiplatform), the compiler errors out on these flags.
     # Since they're 'just' warnings, it's fine to just remove them.
     substituteInPlace configure \
-      --replace-fail "check_add_cflags -Wparentheses-equality" "" \
-      --replace-fail "check_cflags -Wshorten-64-to-32 && add_cflags_only -Wshorten-64-to-32" ""
+      --replace "check_add_cflags -Wparentheses-equality" "" \
+      --replace "check_add_cflags -Wunreachable-code-loop-increment" "" \
+      --replace "check_cflags -Wshorten-64-to-32 && add_cflags_only -Wshorten-64-to-32" ""
   '';
 
   outputs = [
@@ -208,20 +208,8 @@ stdenv.mkDerivation (finalAttrs: {
     (enableFeature realtimeOnlySupport "realtime-only")
     (enableFeature ontheflyBitpackingSupport "onthefly-bitpacking")
     (enableFeature errorConcealmentSupport "error-concealment")
-  ]
-  # Shared libraries are only supported on ELF platforms
-  ++ (
-    if isDarwin || isCygwin then
-      [
-        "--enable-static"
-        "--disable-shared"
-      ]
-    else
-      [
-        "--enable-shared"
-      ]
-  )
-  ++ [
+    # Shared libraries are only supported on ELF platforms
+    (if isDarwin || isCygwin then "--enable-static --disable-shared" else "--enable-shared")
     (enableFeature smallSupport "small")
     (enableFeature postprocVisualizerSupport "postproc-visualizer")
     (enableFeature unitTestsSupport "unit-tests")
@@ -240,8 +228,10 @@ stdenv.mkDerivation (finalAttrs: {
       experimentalSpatialSvcSupport || experimentalFpMbStatsSupport || experimentalEmulateHardwareSupport
     ) "experimental")
   ]
-  ++ optional (target != null) "--target=${target}"
-  ++ optional (target != null && isCygwin) "--enable-static-msvcrt"
+  ++ optionals (target != null) [
+    "--target=${target}"
+    (lib.optionalString stdenv.hostPlatform.isCygwin "--enable-static-msvcrt")
+  ]
   # Experimental features
   ++ optional experimentalSpatialSvcSupport "--enable-spatial-svc"
   ++ optional experimentalFpMbStatsSupport "--enable-fp-mb-stats"
@@ -259,8 +249,6 @@ stdenv.mkDerivation (finalAttrs: {
       curl
     ];
 
-  strictDeps = true;
-
   env.NIX_LDFLAGS = toString [
     "-lpthread" # fixes linker errors
   ];
@@ -272,10 +260,7 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     inherit (gst_all_1) gst-plugins-good;
     ffmpeg = ffmpeg.override { withVpx = true; };
-    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
-
-  __structuredAttrs = true;
 
   meta = {
     description = "WebM VP8/VP9 codec SDK";
@@ -284,6 +269,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     maintainers = [ ];
     platforms = lib.platforms.all;
-    pkgConfigModules = [ "vpx" ];
   };
 })

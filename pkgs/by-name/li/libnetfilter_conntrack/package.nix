@@ -5,7 +5,6 @@
   pkg-config,
   libnfnetlink,
   libmnl,
-  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,9 +16,6 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-dp0+r1f6T72wXdEoc7bLmlvnhE2JN+Iitkc4HUQoSCA=";
   };
 
-  strictDeps = true;
-  __structuredAttrs = true;
-
   hardeningDisable = [ "trivialautovarinit" ];
 
   buildInputs = [ libmnl ];
@@ -27,8 +23,6 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   enableParallelBuilding = true;
-
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
   meta = {
     description = "Userspace library providing an API to the in-kernel connection tracking state table";
@@ -41,6 +35,5 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://netfilter.org/projects/libnetfilter_conntrack/";
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
-    pkgConfigModules = [ "libnetfilter_conntrack" ];
   };
 })

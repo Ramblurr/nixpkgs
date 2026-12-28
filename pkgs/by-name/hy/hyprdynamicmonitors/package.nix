@@ -37,8 +37,6 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/hyprdynamicmonitors completion zsh)
   '';
 
-  __structuredAttrs = true;
-
   meta = {
     description = "Dynamic monitor configuration for Hyprland";
     homepage = "https://github.com/fiffeek/hyprdynamicmonitors";

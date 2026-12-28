@@ -2,42 +2,40 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  uv-build,
-  anyio,
+  poetry-core,
   pytest-describe,
   pytest-asyncio,
-  pytest-timeout,
   pytestCheckHook,
 }:
 
 buildPythonPackage rec {
   pname = "graphql-core";
-  version = "3.3.1";
+  version = "3.2.13";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "graphql-python";
     repo = "graphql-core";
     tag = "v${version}";
-    hash = "sha256-oQwWSLt2KqFSYzsBNdavo51XBuYhXh3R4VrS7EO8gUU=";
+    hash = "sha256-06oxzqUVgmfEQXGmJLgMKw3/gCIMNyyXpwIO4rj7FYc=";
   };
 
   postPatch = ''
-    # avoid big pytest-benchmark dependency
     substituteInPlace pyproject.toml \
-      --replace-fail "addopts = \"--benchmark-disable\"" "" \
-      --replace-fail "uv_build>=0.12,<0.13" "uv_build"
+      --replace-fail ', "setuptools>=59,<85"' ""
+
+    # avoid big pytest-benchmark dependency
+    substituteInPlace setup.cfg \
+      --replace-fail "addopts = --benchmark-disable" ""
   '';
 
   build-system = [
-    uv-build
+    poetry-core
   ];
 
   nativeCheckInputs = [
-    anyio
     pytest-asyncio
     pytest-describe
-    pytest-timeout
     pytestCheckHook
   ];
 

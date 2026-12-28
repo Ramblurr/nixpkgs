@@ -2,7 +2,6 @@
   lib,
   arrow,
   blessed,
-  boto3,
   bson,
   buildPythonPackage,
   croniter,
@@ -11,7 +10,7 @@
   django-redis,
   fetchFromGitHub,
   hiredis,
-  uv-build,
+  poetry-core,
   pytest-django,
   pytestCheckHook,
   redisTestHook,
@@ -20,22 +19,18 @@
 
 buildPythonPackage rec {
   pname = "django-q2";
-  version = "1.11.1";
+  version = "1.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-q2";
     repo = "django-q2";
     tag = "v${version}";
-    hash = "sha256-GiheD09kKNhD2bhf/DTf7xTTQ9CSs1DbCiQ1bySpl+c=";
+    hash = "sha256-VwB3pvDAGsMvcKblRnmCYHzvEBCz8E13Qov4LjWEqxc=";
   };
 
-  postPatch = ''
-    sed -i 's/uv_build[<>=0-9.,]*[0-9]/uv_build/g' pyproject.toml
-  '';
-
   build-system = [
-    uv-build
+    poetry-core
   ];
 
   dependencies = [
@@ -47,7 +42,6 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     blessed
-    boto3
     croniter
     django-redis
     hiredis
@@ -66,8 +60,6 @@ buildPythonPackage rec {
   disabledTests = [
     # requires a running mongodb
     "test_mongo"
-    # botocore.exceptions.NoRegionError: You must specify a region.
-    "test_sqs"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # fails with an assertion

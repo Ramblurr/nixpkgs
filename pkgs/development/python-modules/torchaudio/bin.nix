@@ -9,7 +9,7 @@
   # buildInputs
   cudaPackages,
   ffmpeg_6,
-  sox_ng,
+  sox,
 
   # nativeBuildInputs
   addDriverRunpath,
@@ -36,7 +36,7 @@ buildPythonPackage (finalAttrs: {
   buildInputs = [
     # We need to patch lib/torio/_torio_ffmpeg6
     ffmpeg_6.dev
-    sox_ng
+    sox
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux (
     with cudaPackages;

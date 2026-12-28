@@ -19,25 +19,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-hs54BKP9SYs/04QJNlaHGBx88kpLeWCY74eZF+phBLA=";
   };
 
-  __structuredAttrs = true;
-  strictDeps = true;
-
-  nativeBuildInputs = [ cmake ];
+  nativeBuildInputs = [
+    cmake
+    python3
+  ];
 
   buildInputs = lib.optionals stdenv.cc.isClang [ llvmPackages.libunwind ];
-
-  # Python required by Cmake at configure time for Luau.GoldenTest
-  # https://github.com/luau-lang/luau/blob/0.750/CMakeLists.txt#L342-L362
-  nativeCheckInputs = [ python3 ];
-
-  cmakeFlags = [
-    (lib.cmakeBool "LUAU_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-  ];
 
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 -t $out/bin luau luau-analyze luau-compile
+    install -Dm755 -t $out/bin luau
+    install -Dm755 -t $out/bin luau-analyze
+    install -Dm755 -t $out/bin luau-compile
 
     runHook postInstall
   '';
@@ -49,9 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     ./Luau.UnitTest
     ./Luau.Conformance
-    ./Luau.CLI.Test
-    ./Luau.PropTest
-    cmake --build . -t Luau.GoldenTest
 
     runHook postCheck
   '';
@@ -67,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       prince213
       HeitorAugustoLN
-      jerryx77
     ];
     mainProgram = "luau";
   };

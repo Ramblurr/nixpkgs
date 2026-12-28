@@ -93,7 +93,6 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     "reportlab"
     "requests"
     "rules"
-    "urllib3"
     "whitenoise"
   ];
 

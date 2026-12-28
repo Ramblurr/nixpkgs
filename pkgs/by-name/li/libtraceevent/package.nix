@@ -6,7 +6,7 @@
   asciidoc,
   xmlto,
   docbook_xml_dtd_45,
-  docbook-xsl-nons,
+  docbook_xsl,
   meson,
   ninja,
   cunit,
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     asciidoc
     xmlto
     docbook_xml_dtd_45
-    docbook-xsl-nons
+    docbook_xsl
   ];
 
   ninjaFlags = [

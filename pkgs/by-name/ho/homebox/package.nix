@@ -94,8 +94,6 @@ buildGoModule {
     };
   };
 
-  __structuredAttrs = true;
-
   meta = {
     mainProgram = "api";
     homepage = "https://homebox.software/";

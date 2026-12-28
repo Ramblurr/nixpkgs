@@ -26,9 +26,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./system-plugins-env.patch
-    # Fix autostart path to use the binary name
-    # instead of nix store unwrapped path
-    ./autostart-path.patch
   ];
 
   nativeBuildInputs = [

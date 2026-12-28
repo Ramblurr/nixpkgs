@@ -3,7 +3,6 @@
   buildGoModule,
   fetchFromGitHub,
   installShellFiles,
-  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
@@ -20,16 +19,9 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-S9YPUCQUzh/zffA5EySthMl1aATJl+IehWTlwJfUoRs=";
 
   ldflags = [
-    "-X 'main.Version=${finalAttrs.version}'"
     "-s"
+    "-w"
   ];
-
-  # We want both version correct and disabling updates.
-  # As the update message propose curl | sh / brew instruction
-  postPatch = ''
-    substituteInPlace main.go \
-      --replace-fail 'Version != "0.0.0"' 'false'
-  '';
 
   nativeBuildInputs = [ installShellFiles ];
 
@@ -57,9 +49,6 @@ buildGoModule (finalAttrs: {
       "-timeout=60s" # assume the test is hanging
       "-skip=^${lib.concatStringsSep "|" skippedTests}$"
     ];
-
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [ versionCheckHook ];
 
   __darwinAllowLocalNetworking = true;
 

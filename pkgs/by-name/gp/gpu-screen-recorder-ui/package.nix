@@ -9,9 +9,7 @@
   gpu-screen-recorder,
   gpu-screen-recorder-notification,
   gsettings-desktop-schemas,
-  hwdata,
   libcap,
-  libdecor,
   libdrm,
   libglvnd,
   libpulseaudio,
@@ -34,13 +32,12 @@
   pkg-config,
   wayland,
   wayland-scanner,
-  xdg-utils,
   wrapperDir ? "/run/wrappers/bin",
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpu-screen-recorder-ui";
-  version = "2.0.4";
+  version = "2.0.3";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -48,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchgit {
     url = "https://repo.dec05eba.com/gpu-screen-recorder-ui";
     tag = finalAttrs.version;
-    hash = "sha256-YOzEkHt+to5WJyoAlVBMhnCKozZTD7BHNiQ73/ctvFw=";
+    hash = "sha256-O9NOBXfyZAZbg+80Iqfl1NGxNt5D/AC29CQVCsCpPww=";
   };
 
   depsBuildBuild = [ pkg-config ];
@@ -79,14 +76,12 @@ stdenv.mkDerivation (finalAttrs: {
     wayland
     pango
     libcap
-    libdecor
     gsettings-desktop-schemas
     gpu-screen-recorder.ffmpeg
     libva
   ];
 
   mesonBuildType = "release";
-
   mesonFlags = [
     # must be handled in the nixos module as extra file permissions are stripped in the nix store
     (lib.mesonBool "capabilities" false)
@@ -101,13 +96,11 @@ stdenv.mkDerivation (finalAttrs: {
     ''
       wrapProgram "$out/bin/gsr-ui" \
         --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
-        --suffix XDG_DATA_DIRS : "${hwdata}/share" \
         --prefix PATH : "${wrapperDir}" \
         --suffix PATH : "${
           lib.makeBinPath [
             gpu-screen-recorder-wrapped
             gpu-screen-recorder-notification
-            xdg-utils
           ]
         }"
     '';

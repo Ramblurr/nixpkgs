@@ -5,7 +5,7 @@
   dj-email-url,
   django-cache-url,
   fetchFromGitHub,
-  flit-core_3,
+  flit-core,
   marshmallow,
   pytestCheckHook,
   python-dotenv,
@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-uh3UPzdxHjhXpw0frpQZ8RURu0t4xqoEfM59FIQUrcY=";
   };
 
-  build-system = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
   dependencies = [
     marshmallow

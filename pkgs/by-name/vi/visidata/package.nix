@@ -20,14 +20,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "visidata";
-  version = "3.5.1";
+  version = "3.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "saulpw";
     repo = "visidata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FMP6Awyti+s5C56nh/Kp5YnDOuf+WC0EPMfgB+OPIDg=";
+    hash = "sha256-Lvs8BFgHdr51MCFtTbQVK4iFUwn5b5o/L6rmMGwA5To=";
   };
 
   postPatch = ''

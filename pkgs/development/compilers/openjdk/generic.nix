@@ -273,7 +273,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = [ setJavaClassPath ];
 
-  nativeInstallCheckInputs = lib.optionals atLeast11 [
+  nativeInstallCheckInputs = lib.optionals atLeast23 [
     versionCheckHook
   ];
 
@@ -301,17 +301,21 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-stdc++lib=dynamic"
     "--with-zlib=system"
     "--with-giflib=system"
-    "--with-vendor-name=NixOS"
-    "--with-vendor-url=https://nixos.org/"
-    "--with-vendor-bug-url=https://github.com/NixOS/nixpkgs/issues"
-    "--with-vendor-vm-bug-url=https://github.com/NixOS/nixpkgs/issues"
   ]
   ++ lib.optional (atLeast11 && isCross) "--with-build-jdk=${jdk-bootstrap'.home}"
   ++ (
-    if atLeast11 then
+    if atLeast23 then
       [
         "--with-version-string=${version}"
-        "--with-vendor-version-string=(NixOS)"
+        "--with-vendor-version-string=(nix)"
+      ]
+    else if atLeast11 then
+      lib.optionals atLeast17 [
+        "--with-version-build=${versionBuild}"
+        "--with-version-opt=nixos"
+      ]
+      ++ [
+        "--with-version-pre="
       ]
     else
       [
@@ -438,12 +442,12 @@ stdenv.mkDerivation (finalAttrs: {
     DISABLE_HOTSPOT_OS_VERSION_CHECK = "ok";
   };
 
-  versionCheckProgram = lib.optionalString atLeast11 "${placeholder "out"}/bin/java";
+  versionCheckProgram = lib.optionalString atLeast23 "${placeholder "out"}/bin/java";
 
   # Fails with "No rule to make target 'y'."
   doCheck = false;
 
-  doInstallCheck = atLeast11;
+  doInstallCheck = atLeast23;
 
   postPatch = ''
     chmod +x configure

@@ -107,7 +107,6 @@ let
     hdf5 = hdf5.override {
       inherit mpi mpiSupport;
       cppSupport = !mpiSupport;
-      apiVersion = "v114";
     };
     netcdf = self.callPackage netcdf.override { };
     catalyst = self.callPackage catalyst.override { };
@@ -129,11 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
   # The vendored pegtl module creates a `pegtl` CMake target, which clashes with the `pegtl` target
   # exported by openusd >= 26.05 when VTK::IOUSD calls find_package(pxr).
   # Rename the module VTK::pegtl -> VTK::vtkpegtl so that its target becomes `vtkpegtl`.
-  postPatch = ''
-    substituteInPlace ThirdParty/hdf5/CMakeLists.txt \
-      --replace-fail 'HDF5_IS_PARALLEL' 'HDF5_PROVIDES_PARALLEL'
-  ''
-  + lib.optionalString (lib.versionAtLeast version "9.6") ''
+  postPatch = lib.optionalString (lib.versionAtLeast version "9.6") ''
     substituteInPlace ThirdParty/pegtl/vtk.module Common/DataModel/vtk.module IO/MotionFX/vtk.module \
       --replace-fail \
         "VTK::pegtl" \
